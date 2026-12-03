@@ -73,7 +73,7 @@
       if(session&&session.user){
         var isAdmin=ADMIN_EMAILS.indexOf(session.user.email)!==-1;
         slot.innerHTML='<a class="nav-user" href="profile.html" title=""><span class="nav-avatar"></span><span class="nav-user-txt"></span></a>'+
-          (isAdmin?'<a class="nav-login" href="admin.html" id="navAdmin"></a>':'');
+          (isAdmin?'<a class="nav-login nav-dash-inline" href="admin.html" id="navAdmin"></a>':'');
         var nu=slot.querySelector('.nav-user');
         nu.title=session.user.email;
         nu.querySelector('.nav-user-txt').textContent=session.user.email;
@@ -83,7 +83,15 @@
           if(url&&/^https:\/\/[^"'()\\\s]+$/.test(url)){av.style.backgroundImage='url("'+url+'")';av.textContent='';}
           else{av.style.backgroundImage='none';av.textContent=initial;}
         });
-        if(isAdmin)slot.querySelector('#navAdmin').textContent=T.dashboard;
+        if(isAdmin){
+          slot.querySelector('#navAdmin').textContent=T.dashboard;
+          var nl=document.getElementById('navLinks');
+          if(nl&&!nl.querySelector('.nav-dash-menu')){
+            var dl=document.createElement('a');
+            dl.className='nav-dash-menu';dl.href='admin.html';dl.textContent=T.dashboard;
+            nl.insertBefore(dl,nl.firstChild);
+          }
+        }
       }else{
         slot.innerHTML='<a class="nav-login" href="login.html"></a>';
         slot.querySelector('.nav-login').textContent=T.login;
