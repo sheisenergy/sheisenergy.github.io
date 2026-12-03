@@ -22,7 +22,7 @@
     weak:'Password must be at least 8 characters with a letter and a number.',
     mismatch:"Passwords don't match.",taken:'That username is taken, try another.',
     baduser:'English letters, numbers and _ only, 3-20 characters.',
-    nouser:'No account with that username.',generic:'Something went wrong. Try again.',
+    nouser:'No account with that username.',generic:'Something went wrong. Try again.',bademail:'That email address won\'t work, try another one.',
     unconfirmed:'Confirm your email first: open the link we sent you, then log in.',
     checkEmail:'Your account is created! Check your inbox (and spam) and tap the confirmation link, then come log in.'
   }:{
@@ -33,7 +33,7 @@
     weak:'كلمة السر لازم تكون 8 حروف على الأقل وفيها حرف ورقم على الأقل.',
     mismatch:'كلمتا السر مش متطابقين.',taken:'اسم المستخدم ده متاخد، جربي غيره.',
     baduser:'حروف إنجليزية وأرقام و _ فقط، من 3 لـ 20 حرف.',
-    nouser:'مفيش حساب باسم المستخدم ده.',generic:'حصلت مشكلة. جربي تاني.',
+    nouser:'مفيش حساب باسم المستخدم ده.',generic:'حصلت مشكلة. جربي تاني.',bademail:'الإيميل ده مش شغال، جربي إيميل تاني.',
     unconfirmed:'لازم تأكدي إيميلك الأول: افتحي اللينك اللي اتبعتلك وبعدين سجلي دخولك.',
     checkEmail:'اتعمل حسابك! بصي على إيميلك (والسبام) ودوسي على لينك التأكيد، وبعدين تعالي سجلي دخولك.'
   };
@@ -142,6 +142,7 @@
               var m=(r.error.message||'').toLowerCase();
               if(m.indexOf('already registered')!==-1)return fail(T.exists);
               if(m.indexOf('database error')!==-1)return fail(T.taken);
+              if(m.indexOf('invalid')!==-1)return fail(T.bademail);
               return fail(T.generic);
             }
             // profile row is created by a database trigger; with email confirmation on there is no session yet
