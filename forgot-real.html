@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نسيت كلمة السر | هي طاقة</title>
+<meta name="description" content="أعيدي ضبط كلمة السر عبر إيميلك.">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@500;600;700;800&family=Noto+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="progress"></div>
+
+<nav>
+  <a class="nav-brand" href="index.html"><img src="assets/logo.svg" alt="شعار هي طاقة"><span>هي طاقة</span></a>
+  <span class="nav-auth" id="navAuth"></span>
+  <a class="lang-switch" href="en/forgot.html" hreflang="en" lang="en" dir="ltr">EN</a>
+  <button id="burger" aria-label="القائمة"><span></span><span></span><span></span></button>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html">الرئيسية</a>
+    <a href="platform.html">المنصة</a>
+    <a href="courses.html">الكورسات</a>
+    <a href="chatbots.html">الشات بوت</a>
+    <a href="community.html">الكوميونيتي</a>
+  </div>
+</nav>
+
+<header class="page-hero">
+  <div class="ring ring-a"></div>
+  <h1>نسيت كلمة السر</h1>
+  <div class="en-label">FORGOT PASSWORD</div>
+  <div class="bar"></div>
+</header>
+
+<main>
+  <section class="section auth-section">
+    <form class="auth-card rv" id="authForm" data-mode="forgot">
+      <p style="font-weight:500;font-size:16px">اكتبي إيميلك وهنبعتلك لينك تعيدي بيه ضبط كلمة السر.</p>
+      <label for="email">البريد الإلكتروني</label>
+      <input type="email" id="email" required dir="ltr" autocomplete="email">
+      <div class="auth-err" id="authErr"></div>
+      <div class="auth-ok" id="authOk"></div>
+      <button class="btn btn-solid" type="submit">ابعتي اللينك</button>
+      <p class="auth-alt"><a href="login.html">رجوع لتسجيل الدخول</a></p>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <img src="assets/logo.svg" alt="" class="footer-logo">
+  <div>هي طاقة</div>
+  <div class="en-line small">SHE IS ENERGY</div>
+  <div class="footer-links">
+    <a href="index.html">الرئيسية</a>
+    <a href="platform.html">المنصة</a>
+    <a href="courses.html">الكورسات</a>
+    <a href="chatbots.html">الشات بوت</a>
+    <a href="community.html">الكوميونيتي</a>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/main.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/account.js"></script>
+</body>
+</html>
