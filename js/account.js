@@ -130,59 +130,70 @@
         return;
       }
       root.innerHTML='<p class="lead" style="margin-top:0">'+(isEn?'Loading members...':'بتحميل الأعضاء...')+'</p>';
-      Promise.all([
-        sb.from('profiles').select('id,username,email,created_at').order('created_at',{ascending:false}),
-        sb.from('enrollments').select('user_id,course_slug')
-      ]).then(function(rs){
-        if(rs[0].error){root.innerHTML='<p class="lead">Error loading members.</p>';return;}
-        var profiles=rs[0].data||[],enr=rs[1].data||[],byUser={};
-        enr.forEach(function(e){(byUser[e.user_id]=byUser[e.user_id]||[]).push(e.course_slug);});
-        var html='<div class="admin-count">'+(isEn?'Members: ':'عدد الأعضاء: ')+profiles.length+'</div>';
-        html+='<p class="admin-hint">'+(isEn?'Tap any member to open their profile.':'دوسي على أي عضوة علشان تفتحي بروفايلها.')+'</p>';
-        html+='<div class="admin-wrap"><table class="admin-table"><thead><tr><th>'+(isEn?'Username':'اسم المستخدم')+'</th><th>'+(isEn?'Email':'الإيميل')+'</th><th>'+(isEn?'Joined':'اتسجل')+'</th><th>'+(isEn?'Courses':'الكورسات')+'</th><th></th></tr></thead><tbody>';
-        profiles.forEach(function(p){
-          var courses=(byUser[p.id]||[]).join(', ')||(isEn?'No courses yet':'لسه مفيش كورسات');
-          var d=new Date(p.created_at).toLocaleDateString(isEn?'en-GB':'ar-EG',{year:'numeric',month:'short',day:'numeric'});
-          html+='<tr data-uid="'+p.id+'"><td class="u"></td><td class="e" dir="ltr"></td><td>'+d+'</td><td class="c"></td><td class="del"><button type="button" class="admin-del">'+(isEn?'Delete':'حذف')+'</button></td></tr>';
-        });
-        html+='</tbody></table></div>';
-        html+='<div class="modal-overlay" id="delModal" hidden><div class="modal-card"><h3></h3><p class="modal-msg"></p><p class="modal-err"></p><div class="modal-btns"><button type="button" class="btn btn-danger" id="delYes"></button><button type="button" class="btn btn-outline" id="delNo"></button></div></div></div>';
-        root.innerHTML=html;
-        var rows=root.querySelectorAll('tbody tr');
-        var countEl=root.querySelector('.admin-count');
-        var modal=root.querySelector('#delModal'),mH=modal.querySelector('h3'),mM=modal.querySelector('.modal-msg'),mE=modal.querySelector('.modal-err'),yes=modal.querySelector('#delYes'),no=modal.querySelector('#delNo');
-        var pending=null;
-        function closeModal(){modal.hidden=true;pending=null;mE.textContent='';yes.disabled=false;}
-        no.addEventListener('click',closeModal);
-        modal.addEventListener('click',function(e){if(e.target===modal)closeModal();});
-        yes.addEventListener('click',function(){
-          if(!pending)return;
-          yes.disabled=true;mE.textContent='';
-          var row=pending.row,name=pending.name;
-          sb.rpc('admin_delete_user',{p_user_id:pending.id}).then(function(r){
-            if(r.error){mE.textContent=isEn?'Delete failed, try again.':'المسح فشل، جربي تاني.';yes.disabled=false;return;}
-            row.remove();
-            profiles=profiles.filter(function(x){return x.id!==pending.id;});
-            countEl.textContent=(isEn?'Members: ':'عدد الأعضاء: ')+profiles.length;
-            closeModal();
+      var showAll=false;
+      function load(){
+        Promise.all([
+          sb.from('profiles').select('id,username,email,created_at,confirmed').order('created_at',{ascending:false}),
+          sb.from('enrollments').select('user_id,course_slug')
+        ]).then(function(rs){
+          if(rs[0].error){root.innerHTML='<p class="lead">Error loading members.</p>';return;}
+          var all=rs[0].data||[],enr=rs[1].data||[],byUser={};
+          enr.forEach(function(e){(byUser[e.user_id]=byUser[e.user_id]||[]).push(e.course_slug);});
+          var ok=all.filter(function(p){return p.confirmed===true;});
+          var pending=all.filter(function(p){return p.confirmed!==true;});
+          var list=showAll?all:ok;
+          var html='<div class="admin-count">'+(isEn?'Members: ':'عدد الأعضاء: ')+ok.length+'</div>';
+          if(pending.length){
+            html+='<button type="button" class="admin-toggle" id="adminToggle">'+(showAll?(isEn?'Hide unconfirmed':'إخفاء غير المفعلين'):((isEn?'Show unconfirmed':'عرض غير المفعلين')+' ('+pending.length+')'))+'</button>';
+          }
+          html+='<p class="admin-hint">'+(isEn?'Tap any member to open their profile.':'دوسي على أي عضوة علشان تفتحي بروفايلها.')+'</p>';
+          html+='<div class="admin-wrap"><table class="admin-table"><thead><tr><th>'+(isEn?'Username':'اسم المستخدم')+'</th><th>'+(isEn?'Email':'الإيميل')+'</th><th>'+(isEn?'Joined':'اتسجل')+'</th><th>'+(isEn?'Courses':'الكورسات')+'</th><th></th></tr></thead><tbody></tbody></table></div>';
+          html+='<div class="modal-overlay" id="delModal" hidden><div class="modal-card"><h3></h3><p class="modal-msg"></p><p class="modal-err"></p><div class="modal-btns"><button type="button" class="btn btn-danger" id="delYes"></button><button type="button" class="btn btn-outline" id="delNo"></button></div></div></div>';
+          root.innerHTML=html;
+          var tbody=root.querySelector('tbody');
+          var modal=root.querySelector('#delModal'),mH=modal.querySelector('h3'),mM=modal.querySelector('.modal-msg'),mE=modal.querySelector('.modal-err'),yes=modal.querySelector('#delYes'),no=modal.querySelector('#delNo');
+          var pendingRow=null;
+          function closeModal(){modal.hidden=true;pendingRow=null;mE.textContent='';yes.disabled=false;}
+          no.addEventListener('click',closeModal);
+          modal.addEventListener('click',function(e){if(e.target===modal)closeModal();});
+          var toggle=root.querySelector('#adminToggle');
+          if(toggle)toggle.addEventListener('click',function(){showAll=!showAll;load();});
+          yes.addEventListener('click',function(){
+            if(!pendingRow)return;
+            yes.disabled=true;mE.textContent='';
+            sb.rpc('admin_delete_user',{p_user_id:pendingRow.id}).then(function(r2){
+              if(r2.error){mE.textContent=isEn?'Delete failed, try again.':'المسح فشل، جربي تاني.';yes.disabled=false;return;}
+              closeModal();load();
+            });
+          });
+          list.forEach(function(p){
+            var tr=document.createElement('tr');
+            tr.setAttribute('data-uid',p.id);
+            var tdU=document.createElement('td');tdU.className='u';
+            var nameSpan=document.createElement('span');nameSpan.textContent=p.username||p.email;tdU.appendChild(nameSpan);
+            if(p.confirmed!==true){var bd=document.createElement('span');bd.className='badge-pending';bd.textContent=isEn?'Unconfirmed':'غير مفعل';tdU.appendChild(bd);}
+            var tdE=document.createElement('td');tdE.className='e';tdE.setAttribute('dir','ltr');tdE.textContent=p.email;
+            var tdD=document.createElement('td');tdD.textContent=new Date(p.created_at).toLocaleDateString(isEn?'en-GB':'ar-EG',{year:'numeric',month:'short',day:'numeric'});
+            var tdC=document.createElement('td');tdC.className='c';tdC.textContent=(byUser[p.id]||[]).join(', ')||(isEn?'No courses yet':'لسه مفيش كورسات');
+            var tdDel=document.createElement('td');tdDel.className='del';
+            var delBtn=document.createElement('button');delBtn.type='button';delBtn.className='admin-del';delBtn.textContent=isEn?'Delete':'حذف';tdDel.appendChild(delBtn);
+            tr.appendChild(tdU);tr.appendChild(tdE);tr.appendChild(tdD);tr.appendChild(tdC);tr.appendChild(tdDel);
+            tr.addEventListener('click',function(){location.href='profile.html?u='+p.id;});
+            delBtn.addEventListener('click',function(e){
+              e.stopPropagation();
+              var nm=p.username||p.email;
+              pendingRow={id:p.id,row:tr};
+              mH.textContent=isEn?'Delete member permanently?':'تمسحي العضوة نهائيًا؟';
+              mM.textContent=isEn?('This permanently deletes '+nm+' account, profile and data. No undo.'):('ده هيشيل حساب "'+nm+'" وبروفايلها وبياناتها نهائيًا، ومفيش تراجع.');
+              yes.textContent=isEn?'Yes, delete permanently':'أيوه، امسحي نهائيًا';
+              no.textContent=isEn?'Cancel':'إلغاء';
+              modal.hidden=false;
+            });
+            tbody.appendChild(tr);
           });
         });
-        profiles.forEach(function(p,i){
-          rows[i].querySelector('.u').textContent=p.username;rows[i].querySelector('.e').textContent=p.email;
-          rows[i].querySelector('.c').textContent=(byUser[p.id]||[]).join(', ')||(isEn?'No courses yet':'لسه مفيش كورسات');
-          rows[i].addEventListener('click',function(){location.href='profile.html?u='+p.id;});
-          var delBtn=rows[i].querySelector('.admin-del');
-          delBtn.addEventListener('click',function(e){
-            e.stopPropagation();
-            pending={id:p.id,name:p.username,row:rows[i]};
-            mH.textContent=isEn?'Delete member permanently?':'تمسحي العضوة نهائيًا؟';
-            mM.textContent=isEn?('This permanently deletes '+p.username+'\'s account, profile and data. No undo.'):('ده هيشيل حساب "'+p.username+'" وبروفايلها وبياناتها نهائيًا، ومفيش تراجع.');
-            yes.textContent=isEn?'Yes, delete permanently':'أيوه، امسحي نهائيًا';
-            no.textContent=isEn?'Cancel':'إلغاء';
-            modal.hidden=false;
-          });
-        });
-      });
+      }
+      load();
     });
   }
 })();

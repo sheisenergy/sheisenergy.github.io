@@ -103,6 +103,57 @@
 
   function showErr(el,msg){el.textContent=msg;el.style.display='block';}
 
+  // post-signup confirmation card: shows the email, resend with 60s cooldown, start over
+  function showConfirmCard(form,email){
+    var redirect=location.origin+(isEn?'/en/confirmed.html':'/confirmed.html');
+    form.innerHTML=
+      '<div class="confirm-card">'+
+        '<div class="confirm-ico" aria-hidden="true">&#9993;</div>'+
+        '<h3 class="confirm-h">'+(isEn?'Check your email':'اتأكد من إيميلك')+'</h3>'+
+        '<p class="confirm-p">'+(isEn?'We sent a confirmation link to:':'بعتنا لينك تأكيد على:')+'</p>'+
+        '<p class="confirm-email" dir="ltr"></p>'+
+        '<p class="confirm-p">'+(isEn?'Open the email (check spam too), tap the link, then come back and log in.':'افتحي الإيميل (وشوفي السبام كمان)، دوسي على اللينك، وبعدين ارجعي سجلي دخولك.')+'</p>'+
+        '<button type="button" class="btn btn-solid" id="resendBtn">'+(isEn?'Resend the email':'ابعتي الإيميل تاني')+'</button>'+
+        '<p class="confirm-note" id="resendNote" role="status"></p>'+
+        '<p class="auth-alt">'+(isEn?'Wrong email? ':'الإيميل غلط؟ ')+'<a href="#" id="startOver">'+(isEn?'Start over':'ابدئي من جديد')+'</a></p>'+
+        '<p class="auth-alt">'+(isEn?'Already confirmed? ':'اتأكد خلاص؟ ')+'<a href="login.html">'+(isEn?'Log in':'سجلي دخولك')+'</a></p>'+
+      '</div>';
+    form.querySelector('.confirm-email').textContent=email;
+    var btn=form.querySelector('#resendBtn'), note=form.querySelector('#resendNote');
+    form.querySelector('#startOver').addEventListener('click',function(e){e.preventDefault();location.href=location.pathname;});
+    var left=0,timer=null;
+    function label(){
+      if(left>0){btn.disabled=true;btn.textContent=(isEn?'Resend in ':'ابعتي تاني بعد ')+left+(isEn?'s':' ث');}
+      else{btn.disabled=false;btn.textContent=(isEn?'Resend the email':'ابعتي الإيميل تاني');}
+    }
+    function cooldown(){
+      left=60;label();
+      if(timer)clearInterval(timer);
+      timer=setInterval(function(){left--;label();if(left<=0)clearInterval(timer);},1000);
+    }
+    btn.addEventListener('click',function(){
+      if(btn.disabled)return;
+      note.className='confirm-note';note.textContent=isEn?'Sending...':'بتبعت...';
+      sb.auth.resend({type:'signup',email:email,options:{emailRedirectTo:redirect}}).then(function(r){
+        var m=((r.error&&r.error.message)||'').toLowerCase();
+        if(r.error&&(m.indexOf('rate limit')!==-1||m.indexOf('too many')!==-1)){
+          note.className='confirm-note err';
+          note.textContent=isEn?'Too many emails just now, wait a bit.':'إيميلات كتير ورا بعض، استني شوية.';
+          cooldown();return;
+        }
+        if(r.error){
+          note.className='confirm-note err';
+          note.textContent=isEn?'Could not send it, try again in a minute.':'مقدرناش نبعت، جربي تاني بعد شوية.';
+          return;
+        }
+        note.className='confirm-note ok';
+        note.textContent=isEn?'Sent again. Check your inbox and spam.':'اتبعت تاني. بصي على إيميلك والسبام.';
+        cooldown();
+      });
+    });
+    cooldown();
+  }
+
   var form=document.getElementById('authForm');
   if(form){
     var mode=form.getAttribute('data-mode');
@@ -169,11 +220,7 @@
             // profile row is created by a database trigger
             // confirm email ON: no session -> tell them to check email. OFF: session exists -> log straight in
             if(r.data&&r.data.session){location.href='platform.html';return;}
-            btn.disabled=false;
-            var ok=document.getElementById('authOk');
-            ok.textContent=T.checkEmail;ok.style.display='block';
-            form.reset();
-            var stat=document.getElementById('userStat');if(stat){stat.className='auth-hint';stat.textContent='';}
+            showConfirmCard(form,email);
           });
         });
         return;
