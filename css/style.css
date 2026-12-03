@@ -275,3 +275,16 @@ html[dir="ltr"] .auth-card{text-align:left}
   .profile-avatar{width:88px;height:88px;font-size:34px}
   .profile-name{font-size:22px}
 }
+.admin-del{background:none;border:1.5px solid #B3372F;color:#B3372F;border-radius:999px;padding:4px 14px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit;transition:background .2s,color .2s}
+.admin-del:hover{background:#B3372F;color:var(--cream)}
+.modal-overlay{position:fixed;inset:0;background:rgba(11,46,46,.45);display:flex;align-items:center;justify-content:center;z-index:1200;padding:20px}
+.modal-overlay[hidden]{display:none}
+.modal-card{background:var(--cream-card);border-radius:18px;border:1px solid var(--teal-soft);max-width:420px;width:100%;padding:28px 24px;text-align:center;box-shadow:0 18px 50px rgba(11,46,46,.25)}
+.modal-card h3{margin:0 0 10px;color:#B3372F;font-size:20px}
+.modal-msg{font-weight:500;font-size:15px;line-height:1.8}
+.modal-err{color:#B3372F;font-weight:700;font-size:14px;margin-top:10px}
+.modal-err:empty{display:none}
+.modal-btns{display:flex;gap:12px;justify-content:center;margin-top:20px;flex-wrap:wrap}
+.btn-danger{background:#B3372F;border:2px solid #B3372F;color:var(--cream);border-radius:999px;padding:10px 22px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;transition:opacity .2s}
+.btn-danger:disabled{opacity:.5;cursor:default}
+.btn-danger:hover{opacity:.9}

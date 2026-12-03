@@ -130,18 +130,47 @@
         enr.forEach(function(e){(byUser[e.user_id]=byUser[e.user_id]||[]).push(e.course_slug);});
         var html='<div class="admin-count">'+(isEn?'Members: ':'عدد الأعضاء: ')+profiles.length+'</div>';
         html+='<p class="admin-hint">'+(isEn?'Tap any member to open their profile.':'دوسي على أي عضوة علشان تفتحي بروفايلها.')+'</p>';
-        html+='<div class="admin-wrap"><table class="admin-table"><thead><tr><th>'+(isEn?'Username':'اسم المستخدم')+'</th><th>'+(isEn?'Email':'الإيميل')+'</th><th>'+(isEn?'Joined':'اتسجل')+'</th><th>'+(isEn?'Courses':'الكورسات')+'</th></tr></thead><tbody>';
+        html+='<div class="admin-wrap"><table class="admin-table"><thead><tr><th>'+(isEn?'Username':'اسم المستخدم')+'</th><th>'+(isEn?'Email':'الإيميل')+'</th><th>'+(isEn?'Joined':'اتسجل')+'</th><th>'+(isEn?'Courses':'الكورسات')+'</th><th></th></tr></thead><tbody>';
         profiles.forEach(function(p){
           var courses=(byUser[p.id]||[]).join(', ')||(isEn?'No courses yet':'لسه مفيش كورسات');
           var d=new Date(p.created_at).toLocaleDateString(isEn?'en-GB':'ar-EG',{year:'numeric',month:'short',day:'numeric'});
-          html+='<tr data-uid="'+p.id+'"><td class="u"></td><td class="e" dir="ltr"></td><td>'+d+'</td><td>'+courses+'</td></tr>';
+          html+='<tr data-uid="'+p.id+'"><td class="u"></td><td class="e" dir="ltr"></td><td>'+d+'</td><td>'+courses+'</td><td class="del"><button type="button" class="admin-del">'+(isEn?'Delete':'حذف')+'</button></td></tr>';
         });
         html+='</tbody></table></div>';
+        html+='<div class="modal-overlay" id="delModal" hidden><div class="modal-card"><h3></h3><p class="modal-msg"></p><p class="modal-err"></p><div class="modal-btns"><button type="button" class="btn btn-danger" id="delYes"></button><button type="button" class="btn btn-outline" id="delNo"></button></div></div></div>';
         root.innerHTML=html;
         var rows=root.querySelectorAll('tbody tr');
+        var countEl=root.querySelector('.admin-count');
+        var modal=root.querySelector('#delModal'),mH=modal.querySelector('h3'),mM=modal.querySelector('.modal-msg'),mE=modal.querySelector('.modal-err'),yes=modal.querySelector('#delYes'),no=modal.querySelector('#delNo');
+        var pending=null;
+        function closeModal(){modal.hidden=true;pending=null;mE.textContent='';yes.disabled=false;}
+        no.addEventListener('click',closeModal);
+        modal.addEventListener('click',function(e){if(e.target===modal)closeModal();});
+        yes.addEventListener('click',function(){
+          if(!pending)return;
+          yes.disabled=true;mE.textContent='';
+          var row=pending.row,name=pending.name;
+          sb.rpc('admin_delete_user',{p_user_id:pending.id}).then(function(r){
+            if(r.error){mE.textContent=isEn?'Delete failed, try again.':'المسح فشل، جربي تاني.';yes.disabled=false;return;}
+            row.remove();
+            profiles=profiles.filter(function(x){return x.id!==pending.id;});
+            countEl.textContent=(isEn?'Members: ':'عدد الأعضاء: ')+profiles.length;
+            closeModal();
+          });
+        });
         profiles.forEach(function(p,i){
           rows[i].querySelector('.u').textContent=p.username;rows[i].querySelector('.e').textContent=p.email;
           rows[i].addEventListener('click',function(){location.href='profile.html?u='+p.id;});
+          var delBtn=rows[i].querySelector('.admin-del');
+          delBtn.addEventListener('click',function(e){
+            e.stopPropagation();
+            pending={id:p.id,name:p.username,row:rows[i]};
+            mH.textContent=isEn?'Delete member permanently?':'تمسحي العضوة نهائيًا؟';
+            mM.textContent=isEn?('This permanently deletes '+p.username+'\'s account, profile and data. No undo.'):('ده هيشيل حساب "'+p.username+'" وبروفايلها وبياناتها نهائيًا، ومفيش تراجع.');
+            yes.textContent=isEn?'Yes, delete permanently':'أيوه، امسحي نهائيًا';
+            no.textContent=isEn?'Cancel':'إلغاء';
+            modal.hidden=false;
+          });
         });
       });
     });
