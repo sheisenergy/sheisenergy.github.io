@@ -1,0 +1,112 @@
+/* هي طاقة — She Is Energy | brand tokens (from the approved logo and intro post) */
+:root{
+  --cream:#FFF8EA;      /* page background */
+  --cream-card:#FFFDF5; /* card background */
+  --teal:#0B6E6E;       /* primary text + mark */
+  --gold:#F2A900;       /* sun ring */
+  --gold-dark:#D99500;  /* English lockup line */
+  --font-ar:'Noto Kufi Arabic',sans-serif;
+}
+*{margin:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--cream);
+  color:var(--teal);
+  font-family:var(--font-ar);
+  direction:rtl;
+  line-height:1.8;
+}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;
+  overflow:hidden;
+  text-align:center;
+  padding:110px 24px 90px;
+}
+.ring{position:absolute;border-radius:50%;border:34px solid var(--gold);opacity:.14;pointer-events:none}
+.ring-a{width:420px;height:420px;top:-140px;left:-120px}
+.ring-b{width:560px;height:560px;bottom:-260px;right:-200px}
+.hero-logo{width:min(210px,46vw);height:auto;display:block;margin:0 auto;position:relative}
+.hero h1{font-weight:800;font-size:clamp(44px,7vw,72px);line-height:1.3;margin-top:30px;position:relative}
+.en-line{
+  direction:ltr;
+  font-weight:600;
+  letter-spacing:12px;
+  color:var(--gold-dark);
+  font-size:clamp(14px,2.2vw,20px);
+  margin-top:14px;
+}
+.en-line.small{letter-spacing:6px;font-size:12px;margin-top:8px}
+.tagline{font-weight:600;font-size:clamp(19px,2.8vw,26px);line-height:2;max-width:680px;margin:36px auto 0;position:relative}
+.tagline-sub{font-weight:800;font-size:clamp(17px,2.4vw,22px);color:var(--gold-dark);margin-top:22px;position:relative}
+
+/* ---------- sections ---------- */
+.section{max-width:1080px;margin:0 auto;padding:70px 24px;text-align:center}
+.section h2{font-weight:800;font-size:clamp(30px,4.5vw,44px);line-height:1.4}
+.en-label{
+  direction:ltr;
+  font-weight:600;
+  letter-spacing:8px;
+  color:var(--gold-dark);
+  font-size:13px;
+  margin-top:10px;
+}
+.bar{width:72px;height:6px;border-radius:3px;background:var(--gold);margin:22px auto 0}
+.lead{font-weight:500;font-size:clamp(18px,2.5vw,24px);line-height:2.1;max-width:760px;margin:34px auto 0}
+
+/* cards */
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:22px;
+  margin-top:44px;
+  text-align:right;
+}
+.card{
+  background:var(--cream-card);
+  border:1px solid rgba(11,110,110,.14);
+  border-radius:18px;
+  padding:28px 26px;
+  position:relative;
+}
+.card .dot{
+  width:16px;height:16px;border-radius:50%;
+  background:var(--gold);
+  margin-bottom:16px;
+}
+.card p{font-weight:500;font-size:17.5px;line-height:2}
+
+/* SDG chips */
+.chips{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;margin-top:38px}
+.chip{
+  display:flex;align-items:center;gap:14px;
+  background:var(--cream-card);
+  border:1px solid rgba(11,110,110,.14);
+  border-radius:999px;
+  padding:14px 28px;
+  font-weight:700;font-size:18px;
+}
+.chip-num{
+  direction:ltr;
+  display:inline-flex;align-items:center;justify-content:center;
+  width:44px;height:44px;border-radius:50%;
+  background:var(--gold);color:var(--cream);
+  font-weight:800;font-size:20px;
+}
+
+/* footer */
+footer{
+  border-top:1px solid rgba(11,110,110,.14);
+  margin-top:50px;
+  padding:56px 24px;
+  text-align:center;
+  font-weight:700;font-size:20px;
+}
+.footer-logo{width:64px;height:auto;display:block;margin:0 auto 16px;opacity:.9}
+
+@media (max-width:600px){
+  .hero{padding:80px 20px 64px}
+  .section{padding:52px 20px}
+  .cards{grid-template-columns:1fr}
+}
