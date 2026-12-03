@@ -53,6 +53,7 @@
     if(p.h<6) dt=new Date(dt.getTime()-86400000);
     return dt.toISOString().slice(0,10);
   }
+  var singleId=new URLSearchParams(location.search).get('post');
   var me=null,names={},member=false;
   var rows=[],shown=5,sortMode='new',searchQ='',searchTimer=null,loading=false;
 
@@ -82,6 +83,13 @@
   function isAdmin(){return me&&window.sbAdmin&&window.sbAdmin.indexOf(me.email)>-1;}
 
   function renderApp(app){
+    if(singleId){
+      app.innerHTML=
+        '<div class="cm-singlebar"><a class="cm-back" href="community.html">'+(isEn?'&larr; Back to the community':'&rarr; رجوع للكوميونيتي')+'</a></div>'+
+        '<div id="cmFeed"></div>';
+      loadFeed(true);
+      return;
+    }
     app.innerHTML=
       '<div class="cm-tabs">'+
         '<button type="button" class="cm-tab is-on" data-tab="posts">'+T.posts+'</button>'+
@@ -257,7 +265,49 @@
     }).join('')+'</div>';
   }
 
+  // one post, opened from a shared link: community.html?post=<id>
+  function loadSingle(){
+    var feed=document.getElementById('cmFeed');
+    if(!feed||loading) return;
+    loading=true;
+    feed.innerHTML='<div class="cm-box"><p class="cm-note">...</p></div>';
+    var cols='id,user_id,body,created_at,deleted,pinned,images';
+    sb.from('posts').select(cols).eq('id',singleId).maybeSingle().then(function(r){
+      if(r.error){
+        sb.from('posts').select('id,user_id,body,created_at,deleted,images').eq('id',singleId).maybeSingle().then(function(r2){go(r2.data);});
+        return;
+      }
+      go(r.data);
+    });
+    function go(p){
+      if(!p){
+        loading=false;
+        feed.innerHTML='<div class="cm-box"><p class="cm-note">'+(isEn?'This post is not available anymore.':'البوست ده مش موجود خلاص.')+'</p></div>';
+        return;
+      }
+      Promise.all([
+        sb.from('post_likes').select('post_id,user_id').eq('post_id',p.id),
+        sb.from('post_comments').select('id,post_id,user_id,body,created_at,deleted').eq('post_id',p.id).order('created_at',{ascending:true})
+      ]).then(function(rs){
+        var likes=rs[0].data||[], comments=rs[1].data||[];
+        loadNames([p.user_id].concat(comments.map(function(c){return c.user_id;}))).then(function(){
+          p._likes=likes; p._comments=comments;
+          p._score=likes.length+comments.filter(function(c){return !c.deleted;}).length;
+          rows=[p];
+          loading=false;
+          feed.innerHTML=postHtml(p);
+          var cl=feed.querySelector('.cm-comments');
+          if(cl) cl.classList.add('is-open');
+          bindFeed();
+          var nm=names[p.user_id]||(isEn?'Post':'بوست');
+          document.title=nm+(isEn?' — a post | She Is Energy':' — بوست | هي طاقة');
+        });
+      });
+    }
+  }
+
   function loadFeed(reset){
+    if(singleId) return loadSingle();
     var feed=document.getElementById('cmFeed');
     if(!feed||loading) return;
     loading=true;
@@ -479,7 +529,7 @@
         var head='<h2 class="cm-sec">'+(isEn?'Posts':'البوستات')+'</h2>';
         if(!posts.length){el.innerHTML=head+'<p class="cm-note">'+T.noPostsProfile+'</p>';return;}
         var tiles=posts.map(function(p,i){
-          var href=(isEn?'../posts.html':'posts.html')+'?u='+encodeURIComponent(id)+'&post='+encodeURIComponent(p.id);
+          var href=(isEn?'community.html':'community.html')+'?post='+encodeURIComponent(p.id);
           var first=(p.images&&p.images[0])||null;
           if(first) return '<a class="cm-tile has-img" href="'+href+'"><img src="'+esc(first)+'" alt="" loading="lazy"></a>';
           var txt=p.deleted?T.removed:(p.body||'');
