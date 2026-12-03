@@ -321,8 +321,8 @@ html[dir="ltr"] .auth-card{text-align:left}
   .nav-brand{font-size:11.5px;gap:6px;line-height:1.2;flex-shrink:0}
   .nav-brand img{width:26px}
   .nav-brand span{display:block;white-space:normal;line-height:1.2;text-align:start;word-break:keep-all}
-  html[lang="ar"] .nav-brand span{max-width:34px}
-  html[lang="en"] .nav-brand span{max-width:46px}
+  html[lang="ar"] .nav-brand span{max-width:26px}
+  html[lang="en"] .nav-brand span{max-width:42px}
   .nav-auth{gap:6px}
   .nav-auth a.nav-login{padding:3px 9px;font-size:11.5px}
   nav .lang-switch{padding:3px 9px;font-size:11.5px}
