@@ -83,7 +83,18 @@
           proot.querySelector('.profile-upload label').textContent=isEn?'Change profile picture':'غيّري صورة البروفايل';
           var lo=proot.querySelector('#pLogout');
           lo.textContent=isEn?'Log out':'تسجيل خروج';
-          lo.addEventListener('click',function(){if(!confirm(isEn?'Log out of your account?':'تسجيل خروج من حسابك؟'))return;sb.auth.signOut().then(function(){location.href='index.html';});});
+          lo.addEventListener('click',function(){
+            var ov=document.createElement('div');
+            ov.className='cm-modal';
+            ov.innerHTML='<div class="cm-modal-box"><p>'+(isEn?'Log out of your account?':'تسجيل خروج من حسابك؟')+'</p><div class="cm-modal-row">'+
+              '<button type="button" class="btn btn-solid cm-btn" data-yes>'+(isEn?'Yes, log out':'أيوه، اخرج')+'</button>'+
+              '<button type="button" class="btn btn-outline cm-btn" data-no>'+(isEn?'Cancel':'إلغاء')+'</button></div></div>';
+            document.body.appendChild(ov);
+            function close(){if(ov.parentNode)ov.parentNode.removeChild(ov);}
+            ov.querySelector('[data-no]').addEventListener('click',close);
+            ov.addEventListener('click',function(e){if(e.target===ov)close();});
+            ov.querySelector('[data-yes]').addEventListener('click',function(){close();sb.auth.signOut().then(function(){location.href='index.html';});});
+          });
         }
         function paintAvatar(url){
           var av=proot.querySelector('#pAvatar');

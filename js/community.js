@@ -43,6 +43,19 @@
     var p=key.split('-');
     return new Date(+p[0],+p[1]-1,+p[2]).toLocaleDateString(isEn?'en-GB':'ar-EG',{day:'numeric',month:'short'});
   }
+
+  function ask(msg,onYes){
+    var ov=document.createElement('div');
+    ov.className='cm-modal';
+    ov.innerHTML='<div class="cm-modal-box"><p>'+esc(msg)+'</p><div class="cm-modal-row">'+
+      '<button type="button" class="btn btn-solid cm-btn" data-yes>'+(isEn?'Yes, delete':'أيوه، امسح')+'</button>'+
+      '<button type="button" class="btn btn-outline cm-btn" data-no>'+(isEn?'Cancel':'إلغاء')+'</button></div></div>';
+    document.body.appendChild(ov);
+    function close(){ if(ov.parentNode) ov.parentNode.removeChild(ov); }
+    ov.querySelector('[data-no]').addEventListener('click',close);
+    ov.addEventListener('click',function(e){if(e.target===ov) close();});
+    ov.querySelector('[data-yes]').addEventListener('click',function(){close();onYes();});
+  }
   var me=null,names={},member=false,chatDay=null;
   function loginPrompt(){
     return '<div class="cm-box cm-join"><p class="cm-note">'+T.join+'</p>'+
@@ -226,14 +239,14 @@
     });
     feed.querySelectorAll('[data-del]').forEach(function(b){
       b.addEventListener('click',function(){
-        if(!confirm(T.delPostQ)) return;
-        sb.from('posts').update({deleted:true}).eq('id',b.getAttribute('data-del')).then(function(){loadFeed();});
+        var pid=b.getAttribute('data-del');
+        ask(T.delPostQ,function(){sb.from('posts').update({deleted:true}).eq('id',pid).then(function(){loadFeed();});});
       });
     });
     feed.querySelectorAll('[data-cdel]').forEach(function(b){
       b.addEventListener('click',function(){
-        if(!confirm(T.delCommentQ)) return;
-        sb.from('post_comments').update({deleted:true}).eq('id',b.getAttribute('data-cdel')).then(function(){loadFeed();});
+        var cid=b.getAttribute('data-cdel');
+        ask(T.delCommentQ,function(){sb.from('post_comments').update({deleted:true}).eq('id',cid).then(function(){loadFeed();});});
       });
     });
   }
@@ -274,8 +287,8 @@
       }).join('');
       list.querySelectorAll('[data-cdel]').forEach(function(b){
         b.addEventListener('click',function(){
-          if(!confirm(T.delMsgQ)) return;
-          sb.from('chat_messages').update({deleted:true}).eq('id',b.getAttribute('data-cdel')).then(function(){loadChat(true);});
+          var mid=b.getAttribute('data-cdel');
+          ask(T.delMsgQ,function(){sb.from('chat_messages').update({deleted:true}).eq('id',mid).then(function(){loadChat(true);});});
         });
       });
       list.scrollTop=list.scrollHeight;
