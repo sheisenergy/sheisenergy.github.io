@@ -4,7 +4,7 @@
   var SUPABASE_KEY='sb_publishable_vhVjc8FcwDKF61emyVlcNg_XwkTmyWF';
   if(!window.supabase) return;
   var sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-  var ADMIN_EMAIL='test3@sheisenergy.com';
+  var ADMIN_EMAIL='muhamadtestinstinct@gmail.com';
   var isEn=location.pathname.indexOf('/en/')!==-1;
   var T=isEn?{
     login:'Log in',logout:'Log out',dashboard:'Dashboard',
