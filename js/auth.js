@@ -18,7 +18,7 @@
     login:'Log in',logout:'Log out',dashboard:'Dashboard',
     ctaOutH:'Create your account',ctaOutP:'A free account keeps your place: certificates, progress, and community access when the platform launches.',
     ctaInH:'Welcome, ',ctaInP:'Your account is ready for launch day.',
-    wrong:'Wrong email/username or password.',exists:'This email already has an account. Try logging in.',
+    wrong:'Wrong email or password.',exists:'This email already has an account. Try logging in.',
     weak:'Password must be at least 8 characters with a letter and a number.',
     mismatch:"Passwords don't match.",taken:'That username is taken, try another.',
     baduser:'English letters, numbers and _ only, 3-20 characters.',
@@ -29,7 +29,7 @@
     login:'تسجيل الدخول',logout:'تسجيل خروج',dashboard:'لوحة التحكم',
     ctaOutH:'اعملي حسابك',ctaOutP:'حساب مجاني يحفظ مكانك: الشهادات والتقدم والكوميونيتي أول ما المنصة تنزل.',
     ctaInH:'أهلاً بيكي، ',ctaInP:'حسابك جاهز لما المنصة تنزل.',
-    wrong:'الإيميل/اليوزرنيم أو كلمة السر غلط.',exists:'البريد ده عليه حساب بالفعل. جربي تسجيل الدخول.',
+    wrong:'الإيميل أو كلمة السر غلط.',exists:'البريد ده عليه حساب بالفعل. جربي تسجيل الدخول.',
     weak:'كلمة السر لازم تكون 8 حروف على الأقل وفيها حرف ورقم على الأقل.',
     mismatch:'كلمتا السر مش متطابقين.',taken:'اسم المستخدم ده متاخد، جربي غيره.',
     baduser:'حروف إنجليزية وأرقام و _ فقط، من 3 لـ 20 حرف.',
@@ -249,15 +249,8 @@
           location.href='platform.html';
         });
       }
-      if(idf.indexOf('@')!==-1){doLogin(idf);}
-      else{
-        if(!window.sbUserOk(idf))return fail(T.baduser);
-        sb.rpc('email_for_username',{p_username:idf}).then(function(r){
-          if(r.error)return fail(T.generic);
-          if(!r.data)return fail(T.nouser);
-          doLogin(r.data);
-        });
-      }
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(idf))return fail(T.bademail);
+      doLogin(idf);
     });
   }
 })();
