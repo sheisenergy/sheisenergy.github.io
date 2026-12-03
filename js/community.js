@@ -84,6 +84,9 @@
 
   function renderApp(app){
     if(singleId){
+      // a shared link opens one post: the "posts & chat" heading does not apply
+      var hd=document.querySelector('#community .rv');
+      if(hd) hd.style.display='none';
       app.innerHTML=
         '<div class="cm-singlebar"><a class="cm-back" href="community.html">'+(isEn?'&larr; Back to the community':'&rarr; رجوع للكوميونيتي')+'</a></div>'+
         '<div id="cmFeed"></div>';
