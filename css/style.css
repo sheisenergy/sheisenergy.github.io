@@ -511,7 +511,7 @@ html[data-theme="dark"] .admin-table th,
 html[data-theme="dark"] .cm-tab.is-on,
 html[data-theme="dark"] .profile-avatar,
 html[data-theme="dark"] .nav-avatar,
-html[data-theme="dark"] .cm-chip.is-on{background:var(--solid);color:var(--on-solid)}
+html[data-theme="dark"] .cm-chip.is-on{background-color:var(--solid);color:var(--on-solid)}
 /* text sitting on gold */
 html[data-theme="dark"] .btn-solid,
 html[data-theme="dark"] .chip-num,
@@ -576,3 +576,6 @@ html[data-theme="dark"] .theme-toggle .ico-sun{display:block}
   .nav-brand span{font-size:11px;max-width:78px}
   html[lang="ar"] .nav-brand span{max-width:56px}
 }
+
+/* keep photo sizing on avatars in dark (background shorthand reset it) */
+html[data-theme="dark"] .profile-avatar,html[data-theme="dark"] .nav-avatar{background-size:cover;background-position:center}
