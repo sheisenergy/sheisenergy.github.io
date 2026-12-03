@@ -401,9 +401,9 @@ html[dir="ltr"] .auth-card{text-align:left}
 .cm-act{background:none;border:1.5px solid var(--teal-soft);border-radius:999px;padding:7px 15px;font-family:inherit;font-size:14px;font-weight:700;color:var(--teal);cursor:pointer}
 .cm-act.is-on{background:rgba(217,150,20,.16);border-color:var(--gold);color:#8A5B00}
 .cm-count{opacity:.75}
-.cm-singlebar{display:flex;justify-content:flex-start;margin:0 0 14px}
-.cm-back{font-size:13.5px;font-weight:700;color:var(--teal);opacity:.85}
-.cm-back:hover{color:var(--gold-dark);opacity:1}
+.cm-singlebar{display:flex;justify-content:flex-start;margin:0 0 16px}
+.cm-back{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--teal);border:1.5px solid var(--teal-soft);border-radius:999px;padding:7px 16px;background:var(--cream-card)}
+.cm-back:hover{border-color:var(--gold);color:var(--gold-dark)}
 .cm-comments{display:none;margin-top:14px;border-top:1px dashed var(--teal-soft);padding-top:12px}
 .cm-comments.is-open{display:block}
 .cm-c{margin-bottom:10px;font-size:14px}
