@@ -542,7 +542,7 @@ html[data-theme="dark"] .cursor-ring{border-color:rgba(231,243,237,.45)}
 /* the logo keeps its brand colours: a light plate keeps it readable on dark */
 html[data-theme="dark"] .nav-brand img,
 html[data-theme="dark"] .footer-logo{background:#FFF8EA;border-radius:50%;padding:3px}
-html[data-theme="dark"] .hero-logo{background:#FFF8EA;border-radius:50%;padding:16px;box-shadow:0 0 0 1px rgba(242,169,0,.35)}
+html[data-theme="dark"] .hero-logo{background:#FFF8EA;border-radius:30px;padding:22px 18px;box-shadow:0 0 0 1px rgba(242,169,0,.35)}
 /* theme toggle */
 .theme-toggle{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:2px solid var(--teal);border-radius:50%;background:none;color:var(--teal);padding:0;cursor:pointer;flex-shrink:0;transition:background .2s,border-color .2s,color .2s;margin-inline-start:10px}
 .theme-toggle:hover{background:var(--gold);border-color:var(--gold);color:#1B1305}
