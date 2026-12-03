@@ -42,6 +42,13 @@
   window.sbStrong=function(p){return p.length>=8&&/[A-Za-z]/.test(p)&&/[0-9]/.test(p);};
   window.sbUserOk=function(u){return /^[A-Za-z0-9_]{3,20}$/.test(u);};
 
+  // show the username everywhere; fall back to email until the profile loads
+  function displayName(user,cb){
+    var m=user.user_metadata&&user.user_metadata.username;
+    if(m){cb(m);return;}
+    sb.from('profiles').select('username').eq('id',user.id).single().then(function(r){cb((r.data&&r.data.username)||user.email);});
+  }
+
   function render(session){
     if(session&&session.user&&(document.getElementById('identifier')||document.getElementById('username'))){location.href='platform.html';return;}
     var slot=document.getElementById('navAuth');
@@ -49,15 +56,11 @@
       if(session&&session.user){
         var isAdmin=ADMIN_EMAILS.indexOf(session.user.email)!==-1;
         slot.innerHTML='<a class="nav-user" href="profile.html" title=""></a>'+
-          (isAdmin?'<a class="nav-login" href="admin.html" id="navAdmin"></a>':'')+
-          '<a class="nav-logout" href="#" id="navLogout"></a>';
-        slot.querySelector('.nav-user').textContent=session.user.email;
-        slot.querySelector('.nav-user').title=session.user.email;
+          (isAdmin?'<a class="nav-login" href="admin.html" id="navAdmin"></a>':'');
+        var nu=slot.querySelector('.nav-user');
+        nu.textContent=session.user.email;nu.title=session.user.email;
+        displayName(session.user,function(n){nu.textContent=n;});
         if(isAdmin)slot.querySelector('#navAdmin').textContent=T.dashboard;
-        slot.querySelector('#navLogout').textContent=T.logout;
-        slot.querySelector('#navLogout').addEventListener('click',function(e){
-          e.preventDefault();sb.auth.signOut().then(function(){location.href='index.html';});
-        });
       }else{
         slot.innerHTML='<a class="nav-login" href="login.html"></a>';
         slot.querySelector('.nav-login').textContent=T.login;
@@ -67,7 +70,9 @@
     if(cta){
       if(session&&session.user){
         cta.innerHTML='<div class="cta-box rv vis"><h3></h3><p></p></div>';
-        cta.querySelector('h3').textContent=T.ctaInH+session.user.email;
+        var h=cta.querySelector('h3');
+        h.textContent=T.ctaInH+session.user.email;
+        displayName(session.user,function(n){h.textContent=T.ctaInH+n;});
         cta.querySelector('p').textContent=T.ctaInP;
       }else{
         cta.innerHTML='<div class="cta-box rv vis"><h3></h3><p></p><a class="btn btn-solid" href="signup.html"></a></div>';

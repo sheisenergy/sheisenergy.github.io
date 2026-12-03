@@ -50,7 +50,11 @@
         proot.querySelector('.btn').textContent=isEn?'Log in':'تسجيل الدخول';
         return;
       }
-      var uid=s.user.id;
+      var myId=s.user.id;
+      var isAdmin=window.sbAdmin.indexOf(s.user.email)!==-1;
+      var viewId=new URLSearchParams(location.search).get('u');
+      var uid=(viewId&&isAdmin&&viewId!==myId)?viewId:myId;
+      var own=uid===myId;
       sb.from('profiles').select('username,email,created_at,avatar_url').eq('id',uid).single().then(function(pr){
         if(pr.error||!pr.data){proot.innerHTML='<p class="lead">'+(isEn?'Could not load the profile.':'مش قادرين نحمّل البروفايل.')+'</p>';return;}
         var p=pr.data;
@@ -58,21 +62,27 @@
         proot.innerHTML=
           '<div class="profile-top">'+
             '<div class="profile-avatar-wrap"><div class="profile-avatar" id="pAvatar"></div></div>'+
-            '<div class="profile-id"><h3 class="profile-name" id="pName"></h3><div class="profile-mail" id="pMail" dir="ltr"></div><div class="profile-joined" id="pJoined"></div></div>'+
+            '<div class="profile-id"><h3 class="profile-name" id="pName"></h3><div class="profile-joined" id="pJoined"></div></div>'+
           '</div>'+
-          '<div class="profile-upload"><label class="btn btn-outline" for="avatarFile"></label><input type="file" id="avatarFile" accept="image/*" hidden><div class="auth-hint" id="avatarStat"></div></div>'+
+          (own?'<div class="profile-upload"><label class="btn btn-outline" for="avatarFile"></label><input type="file" id="avatarFile" accept="image/*" hidden><div class="auth-hint" id="avatarStat"></div></div>':'')+
           '<div class="profile-sec"><h4>'+(isEn?'My certificates':'شهاداتي')+'</h4><span class="soon-chip">'+(isEn?'Coming soon':'قريبًا')+'</span></div>'+
-          '<div class="profile-sec"><h4>'+(isEn?'My courses':'كورساتي')+'</h4><span class="soon-chip">'+(isEn?'Coming soon':'قريبًا')+'</span></div>';
+          '<div class="profile-sec"><h4>'+(isEn?'My courses':'كورساتي')+'</h4><span class="soon-chip">'+(isEn?'Coming soon':'قريبًا')+'</span></div>'+
+          (own?'<div class="profile-logout"><button class="btn btn-outline" id="pLogout" type="button"></button></div>':'');
         proot.querySelector('#pName').textContent=p.username;
-        proot.querySelector('#pMail').textContent=p.email||s.user.email;
         proot.querySelector('#pJoined').textContent=(isEn?'Member since ':'عضوة من ')+d;
-        proot.querySelector('.profile-upload label').textContent=isEn?'Change profile picture':'غيّري صورة البروفايل';
+        if(own){
+          proot.querySelector('.profile-upload label').textContent=isEn?'Change profile picture':'غيّري صورة البروفايل';
+          var lo=proot.querySelector('#pLogout');
+          lo.textContent=isEn?'Log out':'خروج';
+          lo.addEventListener('click',function(){sb.auth.signOut().then(function(){location.href='index.html';});});
+        }
         function paintAvatar(url){
           var av=proot.querySelector('#pAvatar');
           if(url){av.innerHTML='';av.style.backgroundImage='url("'+url+'")';av.classList.add('has-img');av.textContent='';}
           else{av.style.backgroundImage='none';av.classList.remove('has-img');av.textContent=(p.username||'?').charAt(0).toUpperCase();}
         }
         paintAvatar(p.avatar_url);
+        if(!own)return;
         var fin=proot.querySelector('#avatarFile'),stat=proot.querySelector('#avatarStat');
         fin.addEventListener('change',function(){
           var f=fin.files&&fin.files[0];if(!f)return;
@@ -119,16 +129,20 @@
         var profiles=rs[0].data||[],enr=rs[1].data||[],byUser={};
         enr.forEach(function(e){(byUser[e.user_id]=byUser[e.user_id]||[]).push(e.course_slug);});
         var html='<div class="admin-count">'+(isEn?'Members: ':'عدد الأعضاء: ')+profiles.length+'</div>';
+        html+='<p class="admin-hint">'+(isEn?'Tap any member to open their profile.':'دوسي على أي عضوة علشان تفتحي بروفايلها.')+'</p>';
         html+='<div class="admin-wrap"><table class="admin-table"><thead><tr><th>'+(isEn?'Username':'اسم المستخدم')+'</th><th>'+(isEn?'Email':'الإيميل')+'</th><th>'+(isEn?'Joined':'اتسجل')+'</th><th>'+(isEn?'Courses':'الكورسات')+'</th></tr></thead><tbody>';
         profiles.forEach(function(p){
           var courses=(byUser[p.id]||[]).join(', ')||(isEn?'No courses yet':'لسه مفيش كورسات');
           var d=new Date(p.created_at).toLocaleDateString(isEn?'en-GB':'ar-EG',{year:'numeric',month:'short',day:'numeric'});
-          html+='<tr><td class="u"></td><td class="e" dir="ltr"></td><td>'+d+'</td><td>'+courses+'</td></tr>';
+          html+='<tr data-uid="'+p.id+'"><td class="u"></td><td class="e" dir="ltr"></td><td>'+d+'</td><td>'+courses+'</td></tr>';
         });
         html+='</tbody></table></div>';
         root.innerHTML=html;
         var rows=root.querySelectorAll('tbody tr');
-        profiles.forEach(function(p,i){rows[i].querySelector('.u').textContent=p.username;rows[i].querySelector('.e').textContent=p.email;});
+        profiles.forEach(function(p,i){
+          rows[i].querySelector('.u').textContent=p.username;rows[i].querySelector('.e').textContent=p.email;
+          rows[i].addEventListener('click',function(){location.href='profile.html?u='+p.id;});
+        });
       });
     });
   }
