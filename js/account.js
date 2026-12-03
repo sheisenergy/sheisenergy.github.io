@@ -98,7 +98,7 @@
         }
         function paintAvatar(url){
           var av=proot.querySelector('#pAvatar');
-          if(url&&/^https:\/\//i.test(url)){av.innerHTML='';av.style.backgroundImage='url("'+url+'")';av.classList.add('has-img');av.textContent='';}
+          if(url&&/^https:\/\/[^"'()\\\s]+$/.test(url)){av.innerHTML='';av.style.backgroundImage='url("'+url+'")';av.classList.add('has-img');av.textContent='';}
           else{av.style.backgroundImage='none';av.classList.remove('has-img');av.textContent=(p.username||'?').charAt(0).toUpperCase();}
         }
         paintAvatar(p.avatar_url);
