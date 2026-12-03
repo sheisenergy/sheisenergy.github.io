@@ -1,0 +1,96 @@
+// هي طاقة — interactions (scroll reveal, cursor, progress bar, nav, hero particles)
+(function(){
+  // scroll progress bar
+  var prog=document.getElementById('progress');
+  if(prog){
+    window.addEventListener('scroll',function(){
+      var h=document.documentElement;
+      prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+    },{passive:true});
+  }
+
+  // sticky nav state + burger
+  var nav=document.querySelector('nav');
+  if(nav){
+    window.addEventListener('scroll',function(){
+      nav.classList.toggle('scrolled',window.scrollY>24);
+    },{passive:true});
+  }
+  var burger=document.getElementById('burger');
+  var links=document.getElementById('navLinks');
+  if(burger&&links){
+    burger.addEventListener('click',function(){links.classList.toggle('open');});
+    links.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click',function(){links.classList.remove('open');});
+    });
+  }
+
+  // scroll reveal
+  if('IntersectionObserver' in window){
+    var obs=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){e.target.classList.add('vis');obs.unobserve(e.target);}
+      });
+    },{threshold:.08});
+    document.querySelectorAll('.rv').forEach(function(el){obs.observe(el);});
+  }else{
+    document.querySelectorAll('.rv').forEach(function(el){el.classList.add('vis');});
+  }
+
+  // custom cursor: dot follows instantly, ring eases behind
+  if(window.matchMedia('(pointer:fine)').matches){
+    var dot=document.createElement('div');dot.className='cursor-dot';
+    var ring=document.createElement('div');ring.className='cursor-ring';
+    document.body.appendChild(dot);document.body.appendChild(ring);
+    var mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;
+    document.addEventListener('mousemove',function(e){
+      mx=e.clientX;my=e.clientY;
+      dot.style.left=mx+'px';dot.style.top=my+'px';
+    });
+    (function loop(){
+      rx+=(mx-rx)*.12;ry+=(my-ry)*.12;
+      ring.style.left=rx+'px';ring.style.top=ry+'px';
+      requestAnimationFrame(loop);
+    })();
+  }
+
+  // hero particles: drifting gold/teal dots, gently pushed by the mouse
+  var canvas=document.getElementById('hero-canvas');
+  if(canvas){
+    var ctx=canvas.getContext('2d'),W,H,parts=[],mouse={x:-999,y:-999};
+    var COLORS=['rgba(242,169,0,','rgba(11,110,110,'];
+    function size(){W=canvas.width=canvas.offsetWidth;H=canvas.height=canvas.offsetHeight;}
+    function make(){
+      parts=[];
+      var n=Math.min(70,Math.floor(W*H/16000));
+      for(var i=0;i<n;i++){
+        parts.push({
+          x:Math.random()*W,y:Math.random()*H,
+          r:1.4+Math.random()*2.6,
+          vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,
+          c:COLORS[Math.random()<.5?0:1],a:.18+Math.random()*.3
+        });
+      }
+    }
+    size();make();
+    window.addEventListener('resize',function(){size();make();});
+    canvas.parentElement.addEventListener('mousemove',function(e){
+      var r=canvas.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top;
+    });
+    canvas.parentElement.addEventListener('mouseleave',function(){mouse.x=-999;mouse.y=-999;});
+    (function tick(){
+      ctx.clearRect(0,0,W,H);
+      for(var i=0;i<parts.length;i++){
+        var p=parts[i];
+        var dx=p.x-mouse.x,dy=p.y-mouse.y,d2=dx*dx+dy*dy;
+        if(d2<12000){var f=(12000-d2)/12000*.6;p.x+=dx/Math.sqrt(d2+1)*f*3;p.y+=dy/Math.sqrt(d2+1)*f*3;}
+        p.x+=p.vx;p.y+=p.vy;
+        if(p.x<-10)p.x=W+10;if(p.x>W+10)p.x=-10;
+        if(p.y<-10)p.y=H+10;if(p.y>H+10)p.y=-10;
+        ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.283);
+        ctx.fillStyle=p.c+p.a+')';ctx.fill();
+      }
+      requestAnimationFrame(tick);
+    })();
+  }
+})();
