@@ -7,12 +7,27 @@
   var resetForm=document.getElementById('resetForm');
   if(resetForm){
     var err=document.getElementById('authErr'),ok=document.getElementById('authOk'),
-        note=document.getElementById('resetNote'),btn=resetForm.querySelector('button[type=submit]');
-    function ready(){note.style.display='none';resetForm.style.display='block';}
-    function bad(){note.textContent=isEn?'This link is invalid or expired. Request a new one from the forgot-password page.':'اللينك ده مش شغال أو خلصت مُدته. اطلبي لينك جديد من صفحة نسيت كلمة السر.';}
-    sb.auth.onAuthStateChange(function(ev){if(ev==='PASSWORD_RECOVERY')ready();});
-    sb.auth.getSession().then(function(r){if(r.data.session)ready();});
-    setTimeout(function(){if(resetForm.style.display!=='block')bad();},6000);
+        note=document.getElementById('resetNote'),btn=resetForm.querySelector('button[type=submit]'),
+        retry=document.getElementById('resetRetry');
+    var linkFailed=/error=/.test(location.hash||'')||/error=/.test(location.search||'');
+    function ready(){
+      note.style.display='none';
+      resetForm.style.display='block';
+      if(retry)retry.style.display='none';
+    }
+    function expired(){
+      if(resetForm.style.display==='block')return;
+      note.style.display='block';
+      note.textContent=isEn?'This link has expired or was already used. Send yourself a new one.':'اللينك ده انتهى أو اتستخدم قبل كده. ابعتلي لينك جديد.';
+      if(retry)retry.style.display='inline-flex';
+    }
+    if(linkFailed){
+      expired();
+    }else{
+      sb.auth.onAuthStateChange(function(ev){if(ev==='PASSWORD_RECOVERY')ready();});
+      sb.auth.getSession().then(function(r){if(r.data.session)ready();});
+      setTimeout(function(){if(resetForm.style.display!=='block')expired();},5000);
+    }
     resetForm.addEventListener('submit',function(e){
       e.preventDefault();err.style.display='none';btn.disabled=true;
       var p1=document.getElementById('password').value,p2=document.getElementById('password2').value;
@@ -20,7 +35,18 @@
       if(!(p1.length>=8&&/[A-Za-z]/.test(p1)&&/[0-9]/.test(p1)))return fail(isEn?'Password must be at least 8 characters with a letter and a number.':'كلمة السر لازم تكون 8 حروف على الأقل وفيها حرف ورقم على الأقل.');
       if(p1!==p2)return fail(isEn?"Passwords don't match.":'كلمتا السر مش متطابقين.');
       sb.auth.updateUser({password:p1}).then(function(r){
-        if(r.error)return fail(isEn?'Something went wrong. Try again.':'حصلت مشكلة. جربي تاني.');
+        if(r.error){
+          if(/session|token|expired|jwt/i.test((r.error.message||'')+(r.error.code||''))){
+            err.style.display='none';btn.disabled=false;
+            resetForm.style.display='none';
+            resetForm.dataset.dead='1';
+            note.style.display='block';
+            note.textContent=isEn?'This link has expired or was already used. Send yourself a new one.':'اللينك ده انتهى أو اتستخدم قبل كده. ابعتلي لينك جديد.';
+            if(retry)retry.style.display='inline-flex';
+            return;
+          }
+          return fail(isEn?'Something went wrong. Try again.':'حصلت مشكلة. جربي تاني.');
+        }
         ok.textContent=isEn?'Password changed! Taking you to the platform...':'اتغيرت كلمة السر! بحولك للمنصة...';
         ok.style.display='block';
         setTimeout(function(){location.href='platform.html';},1500);
