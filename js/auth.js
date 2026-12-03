@@ -12,7 +12,7 @@
     removeItem:function(k){try{localStorage.removeItem(k);sessionStorage.removeItem(k);}catch(e){}}
   };
   var sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{storage:storageAdapter,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
-  var ADMIN_EMAILS=['janafarag895@gmail.com','muhamadruhoma@gmail.com','sietest9@mailinator.com'];
+  var ADMIN_EMAILS=['janafarag895@gmail.com','muhamadruhoma@gmail.com','sietest10@mailinator.com'];
   var isEn=location.pathname.indexOf('/en/')!==-1;
   var T=isEn?{
     login:'Log in',logout:'Log out',dashboard:'Dashboard',
