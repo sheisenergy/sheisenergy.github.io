@@ -26,7 +26,7 @@
     unconfirmed:'Confirm your email first: open the link we sent you, then log in.',
     checkEmail:'Your account is created! Check your inbox (and spam) and tap the confirmation link, then come log in.'
   }:{
-    login:'تسجيل الدخول',logout:'خروج',dashboard:'لوحة التحكم',
+    login:'تسجيل الدخول',logout:'تسجيل خروج',dashboard:'لوحة التحكم',
     ctaOutH:'اعملي حسابك',ctaOutP:'حساب مجاني يحفظ مكانك: الشهادات والتقدم والكوميونيتي أول ما المنصة تنزل.',
     ctaInH:'أهلاً بيكي، ',ctaInP:'حسابك جاهز لما المنصة تنزل.',
     wrong:'الإيميل/اليوزرنيم أو كلمة السر غلط.',exists:'البريد ده عليه حساب بالفعل. جربي تسجيل الدخول.',

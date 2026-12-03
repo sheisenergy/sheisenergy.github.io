@@ -82,8 +82,8 @@
         if(own){
           proot.querySelector('.profile-upload label').textContent=isEn?'Change profile picture':'غيّري صورة البروفايل';
           var lo=proot.querySelector('#pLogout');
-          lo.textContent=isEn?'Log out':'خروج';
-          lo.addEventListener('click',function(){sb.auth.signOut().then(function(){location.href='index.html';});});
+          lo.textContent=isEn?'Log out':'تسجيل خروج';
+          lo.addEventListener('click',function(){if(!confirm(isEn?'Log out of your account?':'تسجيل خروج من حسابك؟'))return;sb.auth.signOut().then(function(){location.href='index.html';});});
         }
         function paintAvatar(url){
           var av=proot.querySelector('#pAvatar');

@@ -409,3 +409,11 @@ html[dir="ltr"] .auth-card{text-align:left}
 .cm-join{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
 .cm-join .cm-btn{display:inline-block;text-decoration:none}
 .cm-joinline{margin:8px 0 0;font-size:14px;opacity:.8}
+
+/* community: soft delete + chat day selector */
+.cm-gone{opacity:.6;font-style:italic}
+.cm-post.is-gone,.cm-msg.is-gone{opacity:.85}
+.cm-daybar{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.cm-daybar .cm-note{font-size:13px;white-space:nowrap}
+.cm-daysel{max-width:190px;padding:6px 10px}
+.cm-c .cm-del{margin-inline-start:8px}

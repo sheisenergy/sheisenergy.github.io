@@ -1,5 +1,6 @@
 // هي طاقة — community: posts feed (like/comment/share) + general chat.
 // Reading is public; writing needs a confirmed member account.
+// Deletes are soft: the row stays and shows "اتمسحت".
 (function(){
   var sb=window.sbClient;
   if(!sb) return;
@@ -7,19 +8,25 @@
   var T=isEn?{
     posts:'Posts',chat:'General chat',composerPh:'Share something with the community...',post:'Post',
     share:'Share',send:'Send',chatPh:'Write a message...',
-    noPosts:'No posts yet. Be the first.',noChat:'No messages yet. Say hi.',
+    noPosts:'No posts yet. Be the first.',noChat:'No messages yet today. Say hi.',
     join:'Log in or sign up to post, like, comment and chat.',
     joinBtn:'Log in / Sign up',confirm:'Confirm your email to join the community.',
     copied:'Link copied',empty:'Write something first.',del:'Delete',addComment:'Add a comment...',
-    needAcc:'You need an account to do that.'
+    needAcc:'You need an account to do that.',removed:'Deleted',
+    delPostQ:'Delete this post?',delCommentQ:'Delete this comment?',delMsgQ:'Delete this message?',
+    today:'Today',older:'Earlier days',noPostsProfile:'No posts yet.',
+    delLogout:'Log out of your account?'
   }:{
     posts:'البوستات',chat:'الشات العام',composerPh:'شاركي حاجة مع الكوميونيتي...',post:'انشر',
     share:'شير',send:'ابعت',chatPh:'اكتبي رسالة...',
-    noPosts:'لسه مفيش بوستات. ابدئي إنتي.',noChat:'لسه مفيش رسائل. قولي أهلاً.',
+    noPosts:'لسه مفيش بوستات. ابدئي إنتي.',noChat:'لسه مفيش رسائل النهاردة. قولي أهلاً.',
     join:'سجلي دخولك أو اعملي حساب عشان تنشري وتعملي لايك وتعلقي وتشاركي في الشات.',
     joinBtn:'تسجيل الدخول / حساب جديد',confirm:'أكدي إيميلك الأول علشان تدخلي الكوميونيتي.',
     copied:'اتنسخ اللينك',empty:'اكتبي حاجة الأول.',del:'حذف',addComment:'اكتبي تعليق...',
-    needAcc:'محتاجة حساب عشان تعملي ده.'
+    needAcc:'محتاجة حساب عشان تعملي ده.',removed:'اتمسحت',
+    delPostQ:'تمسحي البوست ده؟',delCommentQ:'تمسحي التعليق ده؟',delMsgQ:'تمسحي الرسالة دي؟',
+    today:'النهاردة',older:'الأيام السابقة',noPostsProfile:'لسه مفيش بوستات.',
+    delLogout:'تسجيل خروج من حسابك؟'
   };
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   function when(iso){
@@ -29,7 +36,14 @@
     if(diff<1440) return Math.round(diff/60)+(isEn?'h ago':' س');
     return d.toLocaleDateString(isEn?'en-GB':'ar-EG',{day:'numeric',month:'short'});
   }
-  var me=null,names={},member=false;
+  function dayKey(iso){var d=new Date(iso);return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
+  function dayLabel(key){
+    var t=dayKey(new Date().toISOString());
+    if(key===t) return T.today;
+    var p=key.split('-');
+    return new Date(+p[0],+p[1]-1,+p[2]).toLocaleDateString(isEn?'en-GB':'ar-EG',{day:'numeric',month:'short'});
+  }
+  var me=null,names={},member=false,chatDay=null;
   function loginPrompt(){
     return '<div class="cm-box cm-join"><p class="cm-note">'+T.join+'</p>'+
       '<a class="btn btn-solid cm-btn" href="'+(isEn?'../login.html':'login.html')+'">'+T.joinBtn+'</a></div>';
@@ -57,7 +71,9 @@
         '<div id="cmFeed"></div>'+
       '</div>'+
       '<div id="cmChat" class="cm-pane" hidden>'+
-        '<div class="cm-box cm-chat"><div id="cmChatList" class="cm-chat-list"></div>'+
+        '<div class="cm-box cm-chat">'+
+          '<div class="cm-daybar"><label class="cm-note" for="cmDaySel">'+T.older+'</label><select id="cmDaySel" class="cm-input cm-daysel"></select></div>'+
+          '<div id="cmChatList" class="cm-chat-list"></div>'+
           (member?'<div class="cm-row"><input id="cmChatBody" class="cm-input" maxlength="1000" placeholder="'+T.chatPh+'"><button type="button" class="btn btn-solid cm-btn" id="cmSend">'+T.send+'</button></div>':loginPrompt())+
         '</div>'+
       '</div>';
@@ -77,6 +93,9 @@
       document.getElementById('cmSend').addEventListener('click',sendChat);
       document.getElementById('cmChatBody').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();sendChat();}});
     }
+    document.getElementById('cmDaySel').addEventListener('change',function(){
+      chatDay=this.value; renderChat();
+    });
     loadFeed();
     setInterval(function(){ var c=document.getElementById('cmChat'); if(c&&!c.hidden) loadChat(false); },5000);
   }
@@ -118,14 +137,14 @@
   function loadFeed(){
     var feed=document.getElementById('cmFeed');
     if(!feed) return;
-    sb.from('posts').select('id,user_id,body,created_at').order('created_at',{ascending:false}).limit(50).then(function(r){
+    sb.from('posts').select('id,user_id,body,created_at,deleted').order('created_at',{ascending:false}).limit(50).then(function(r){
       if(r.error){feed.innerHTML='<div class="cm-box"><p class="cm-note">'+(isEn?'Could not load posts.':'مقدرناش نجيب البوستات.')+'</p></div>';return;}
       var posts=r.data||[];
       if(!posts.length){feed.innerHTML='<div class="cm-box"><p class="cm-note">'+T.noPosts+'</p></div>';return;}
       var pids=posts.map(function(p){return p.id;});
       Promise.all([
         sb.from('post_likes').select('post_id,user_id').in('post_id',pids),
-        sb.from('post_comments').select('id,post_id,user_id,body,created_at').in('post_id',pids).order('created_at',{ascending:true})
+        sb.from('post_comments').select('id,post_id,user_id,body,created_at,deleted').in('post_id',pids).order('created_at',{ascending:true})
       ]).then(function(rs){
         var likes=rs[0].data||[],comments=rs[1].data||[];
         var ids=posts.map(function(p){return p.user_id;}).concat(comments.map(function(c){return c.user_id;}));
@@ -135,17 +154,28 @@
             var pl=likes.filter(function(l){return l.post_id===p.id;});
             var mine=member&&pl.some(function(l){return l.user_id===me.id;});
             var pc=comments.filter(function(c){return c.post_id===p.id;});
-            html+='<article class="cm-box cm-post" data-id="'+p.id+'">'+
-              '<div class="cm-head"><span class="cm-who">'+esc(names[p.user_id]||(isEn?'Member':'عضوة'))+'</span><span class="cm-time">'+when(p.created_at)+'</span>'+
-              ((member&&(p.user_id===me.id||isAdmin()))?'<button type="button" class="cm-del" data-del="'+p.id+'">'+T.del+'</button>':'')+'</div>'+
+            var canDel=member&&(p.user_id===me.id||isAdmin());
+            var head='<div class="cm-head"><span class="cm-who">'+esc(names[p.user_id]||(isEn?'Member':'عضوة'))+'</span><span class="cm-time">'+when(p.created_at)+'</span>'+
+              (canDel&&!p.deleted?'<button type="button" class="cm-del" data-del="'+p.id+'">'+T.del+'</button>':'')+'</div>';
+            if(p.deleted){
+              html+='<article class="cm-box cm-post is-gone" data-id="'+p.id+'">'+head+
+                '<p class="cm-text cm-gone">'+T.removed+'</p></article>';
+              return;
+            }
+            html+='<article class="cm-box cm-post" data-id="'+p.id+'">'+head+
               '<p class="cm-text">'+esc(p.body).replace(/\n/g,'<br>')+'</p>'+
               '<div class="cm-actions">'+
                 '<button type="button" class="cm-act'+(mine?' is-on':'')+'" data-like="'+p.id+'">'+(isEn?'Like':'لايك')+' <span class="cm-count">'+pl.length+'</span></button>'+
-                '<button type="button" class="cm-act" data-cmt="'+p.id+'">'+(isEn?'Comment':'تعليق')+' <span class="cm-count">'+pc.length+'</span></button>'+
+                '<button type="button" class="cm-act" data-cmt="'+p.id+'">'+(isEn?'Comment':'تعليق')+' <span class="cm-count">'+pc.filter(function(c){return !c.deleted;}).length+'</span></button>'+
                 '<button type="button" class="cm-act" data-share="'+p.id+'">'+T.share+'</button>'+
               '</div>'+
               '<div class="cm-comments" data-cl="'+p.id+'">'+
-                pc.map(function(c){return '<div class="cm-c"><span class="cm-who">'+esc(names[c.user_id]||(isEn?'Member':'عضوة'))+'</span> <span class="cm-time">'+when(c.created_at)+'</span><p>'+esc(c.body)+'</p></div>';}).join('')+
+                pc.map(function(c){
+                  var cCanDel=member&&(c.user_id===me.id||isAdmin());
+                  return '<div class="cm-c'+(c.deleted?' is-gone':'')+'"><span class="cm-who">'+esc(names[c.user_id]||(isEn?'Member':'عضوة'))+'</span> <span class="cm-time">'+when(c.created_at)+'</span>'+
+                    (cCanDel&&!c.deleted?'<button type="button" class="cm-del" data-cdel="'+c.id+'">'+T.del+'</button>':'')+
+                    '<p'+(c.deleted?' class="cm-gone"':'')+'>'+(c.deleted?T.removed:esc(c.body))+'</p></div>';
+                }).join('')+
                 (member?'<div class="cm-cform"><input class="cm-input cm-cinput" maxlength="1000" placeholder="'+T.addComment+'"><button type="button" class="cm-sendc" data-send="'+p.id+'">'+(isEn?'Send':'ابعت')+'</button></div>'
                       :'<p class="cm-note cm-joinline">'+T.join+'</p>')+
               '</div>'+
@@ -196,34 +226,59 @@
     });
     feed.querySelectorAll('[data-del]').forEach(function(b){
       b.addEventListener('click',function(){
-        if(!confirm(isEn?'Delete this post?':'تمسحي البوست ده؟')) return;
-        sb.from('posts').delete().eq('id',b.getAttribute('data-del')).then(function(){loadFeed();});
+        if(!confirm(T.delPostQ)) return;
+        sb.from('posts').update({deleted:true}).eq('id',b.getAttribute('data-del')).then(function(){loadFeed();});
+      });
+    });
+    feed.querySelectorAll('[data-cdel]').forEach(function(b){
+      b.addEventListener('click',function(){
+        if(!confirm(T.delCommentQ)) return;
+        sb.from('post_comments').update({deleted:true}).eq('id',b.getAttribute('data-cdel')).then(function(){loadFeed();});
       });
     });
   }
 
-  var lastChat=null;
+  var chatRows=[];
   function loadChat(force){
     var list=document.getElementById('cmChatList');
     if(!list) return;
-    sb.from('chat_messages').select('id,user_id,body,created_at').order('created_at',{ascending:false}).limit(50).then(function(r){
+    sb.from('chat_messages').select('id,user_id,body,created_at,deleted').order('created_at',{ascending:false}).limit(200).then(function(r){
       if(r.error) return;
-      var msgs=(r.data||[]).slice().reverse();
-      if(!msgs.length){list.innerHTML='<p class="cm-note">'+T.noChat+'</p>';return;}
-      var newest=msgs[msgs.length-1].id;
-      if(!force&&newest===lastChat) return;
-      lastChat=newest;
-      loadNames(msgs.map(function(m){return m.user_id;})).then(function(){
-        list.innerHTML=msgs.map(function(m){
-          var mine=member&&m.user_id===me.id;
-          return '<div class="cm-msg'+(mine?' is-me':'')+'"><span class="cm-who">'+esc(mine?(isEn?'You':'إنتي'):(names[m.user_id]||(isEn?'Member':'عضوة')))+'</span><span class="cm-bub">'+esc(m.body)+'</span><span class="cm-time">'+when(m.created_at)+'</span>'+
-            ((mine||isAdmin())?'<button type="button" class="cm-del" data-cdel="'+m.id+'">'+T.del+'</button>':'')+'</div>';
-        }).join('');
-        list.querySelectorAll('[data-cdel]').forEach(function(b){
-          b.addEventListener('click',function(){sb.from('chat_messages').delete().eq('id',b.getAttribute('data-cdel')).then(function(){loadChat(true);});});
+      var rows=r.data||[];
+      if(!force&&rows.length===chatRows.length&&rows.length&&rows[0].id===chatRows[0].id) return;
+      chatRows=rows;
+      var days=[],seen={};
+      rows.forEach(function(m){var k=dayKey(m.created_at); if(!seen[k]){seen[k]=1;days.push(k);}});
+      var today=dayKey(new Date().toISOString());
+      if(!days.length) days=[today];
+      if(!chatDay||days.indexOf(chatDay)===-1) chatDay=days[0];
+      var sel=document.getElementById('cmDaySel');
+      if(sel) sel.innerHTML=days.map(function(k){return '<option value="'+k+'"'+(k===chatDay?' selected':'')+'>'+dayLabel(k)+'</option>';}).join('');
+      renderChat();
+    });
+  }
+  function renderChat(){
+    var list=document.getElementById('cmChatList');
+    if(!list) return;
+    var msgs=chatRows.filter(function(m){return dayKey(m.created_at)===chatDay;}).slice().reverse();
+    if(!msgs.length){list.innerHTML='<p class="cm-note">'+T.noChat+'</p>';return;}
+    loadNames(msgs.map(function(m){return m.user_id;})).then(function(){
+      list.innerHTML=msgs.map(function(m){
+        var mine=member&&m.user_id===me.id;
+        var canDel=member&&(mine||isAdmin());
+        return '<div class="cm-msg'+(mine?' is-me':'')+(m.deleted?' is-gone':'')+'">'+
+          '<span class="cm-who">'+esc(mine?(isEn?'You':'إنتي'):(names[m.user_id]||(isEn?'Member':'عضوة')))+'</span>'+
+          '<span class="cm-bub'+(m.deleted?' cm-gone':'')+'">'+(m.deleted?T.removed:esc(m.body))+'</span>'+
+          '<span class="cm-time">'+when(m.created_at)+'</span>'+
+          (canDel&&!m.deleted?'<button type="button" class="cm-del" data-cdel="'+m.id+'">'+T.del+'</button>':'')+'</div>';
+      }).join('');
+      list.querySelectorAll('[data-cdel]').forEach(function(b){
+        b.addEventListener('click',function(){
+          if(!confirm(T.delMsgQ)) return;
+          sb.from('chat_messages').update({deleted:true}).eq('id',b.getAttribute('data-cdel')).then(function(){loadChat(true);});
         });
-        list.scrollTop=list.scrollHeight;
       });
+      list.scrollTop=list.scrollHeight;
     });
   }
   function sendChat(){
@@ -232,20 +287,29 @@
     var body=(inp.value||'').trim();
     if(!body) return;
     inp.value='';
-    sb.from('chat_messages').insert({user_id:me.id,body:body}).then(function(){loadChat(true);});
+    sb.from('chat_messages').insert({user_id:me.id,body:body}).then(function(){chatDay=null;loadChat(true);});
   }
 
   function mountProfilePosts(){
     var el=document.getElementById('profilePosts');
     if(!el) return;
     var uid=new URLSearchParams(location.search).get('u');
-    if(!uid){el.innerHTML='';return;}
-    sb.from('posts').select('id,user_id,body,created_at').eq('user_id',uid).order('created_at',{ascending:false}).limit(30).then(function(r2){
-      var posts=r2.data||[];
-      if(!posts.length){el.innerHTML='<h2 class="cm-sec">'+(isEn?'Posts':'البوستات')+'</h2><p class="cm-note">'+(isEn?'No posts yet.':'لسه مفيش بوستات.')+'</p>';return;}
-      el.innerHTML='<h2 class="cm-sec">'+(isEn?'Posts':'البوستات')+'</h2>'+posts.map(function(p){
-        return '<div class="cm-box cm-post"><div class="cm-head"><span class="cm-time">'+when(p.created_at)+'</span></div><p class="cm-text">'+esc(p.body).replace(/\n/g,'<br>')+'</p></div>';
-      }).join('');
+    var go=function(id){
+      sb.from('posts').select('id,user_id,body,created_at,deleted').eq('user_id',id).order('created_at',{ascending:false}).limit(30).then(function(r2){
+        var posts=r2.data||[];
+        var head='<h2 class="cm-sec">'+(isEn?'Posts':'البوستات')+'</h2>';
+        if(!posts.length){el.innerHTML=head+'<p class="cm-note">'+T.noPostsProfile+'</p>';return;}
+        el.innerHTML=head+posts.map(function(p){
+          return '<div class="cm-box cm-post'+(p.deleted?' is-gone':'')+'"><div class="cm-head"><span class="cm-time">'+when(p.created_at)+'</span></div>'+
+            '<p class="cm-text'+(p.deleted?' cm-gone':'')+'">'+(p.deleted?T.removed:esc(p.body).replace(/\n/g,'<br>'))+'</p></div>';
+        }).join('');
+      });
+    };
+    if(uid){go(uid);return;}
+    sb.auth.getSession().then(function(r){
+      var s=r.data.session;
+      if(!s){el.innerHTML='';return;}
+      me=s.user; go(s.user.id);
     });
   }
 
