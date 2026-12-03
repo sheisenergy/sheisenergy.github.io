@@ -72,7 +72,7 @@
         displayName(session.user,function(n){nu.querySelector('.nav-user-txt').textContent=n;nu.title=n;});
         var av=nu.querySelector('.nav-avatar');
         displayAvatar(session.user,function(url,initial){
-          if(url){av.style.backgroundImage='url("'+url+'")';av.textContent='';}
+          if(url&&/^https:\/\//i.test(url)){av.style.backgroundImage='url("'+url+'")';av.textContent='';}
           else{av.style.backgroundImage='none';av.textContent=initial;}
         });
         if(isAdmin)slot.querySelector('#navAdmin').textContent=T.dashboard;

@@ -87,7 +87,7 @@
         }
         function paintAvatar(url){
           var av=proot.querySelector('#pAvatar');
-          if(url){av.innerHTML='';av.style.backgroundImage='url("'+url+'")';av.classList.add('has-img');av.textContent='';}
+          if(url&&/^https:\/\//i.test(url)){av.innerHTML='';av.style.backgroundImage='url("'+url+'")';av.classList.add('has-img');av.textContent='';}
           else{av.style.backgroundImage='none';av.classList.remove('has-img');av.textContent=(p.username||'?').charAt(0).toUpperCase();}
         }
         paintAvatar(p.avatar_url);
@@ -143,7 +143,7 @@
         profiles.forEach(function(p){
           var courses=(byUser[p.id]||[]).join(', ')||(isEn?'No courses yet':'لسه مفيش كورسات');
           var d=new Date(p.created_at).toLocaleDateString(isEn?'en-GB':'ar-EG',{year:'numeric',month:'short',day:'numeric'});
-          html+='<tr data-uid="'+p.id+'"><td class="u"></td><td class="e" dir="ltr"></td><td>'+d+'</td><td>'+courses+'</td><td class="del"><button type="button" class="admin-del">'+(isEn?'Delete':'حذف')+'</button></td></tr>';
+          html+='<tr data-uid="'+p.id+'"><td class="u"></td><td class="e" dir="ltr"></td><td>'+d+'</td><td class="c"></td><td class="del"><button type="button" class="admin-del">'+(isEn?'Delete':'حذف')+'</button></td></tr>';
         });
         html+='</tbody></table></div>';
         html+='<div class="modal-overlay" id="delModal" hidden><div class="modal-card"><h3></h3><p class="modal-msg"></p><p class="modal-err"></p><div class="modal-btns"><button type="button" class="btn btn-danger" id="delYes"></button><button type="button" class="btn btn-outline" id="delNo"></button></div></div></div>';
@@ -169,6 +169,7 @@
         });
         profiles.forEach(function(p,i){
           rows[i].querySelector('.u').textContent=p.username;rows[i].querySelector('.e').textContent=p.email;
+          rows[i].querySelector('.c').textContent=(byUser[p.id]||[]).join(', ')||(isEn?'No courses yet':'لسه مفيش كورسات');
           rows[i].addEventListener('click',function(){location.href='profile.html?u='+p.id;});
           var delBtn=rows[i].querySelector('.admin-del');
           delBtn.addEventListener('click',function(e){
