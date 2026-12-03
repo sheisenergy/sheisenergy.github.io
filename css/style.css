@@ -232,3 +232,15 @@ html[dir="ltr"] .auth-card{text-align:left}
 .auth-cta p{font-weight:500;font-size:16.5px;margin-top:8px}
 .auth-cta .btn{margin-top:18px}
 @media (max-width:820px){.nav-auth .nav-user{max-width:110px}}
+
+/* ---------- auth extras + admin ---------- */
+.auth-hint.ok{color:#0B8A3E;font-weight:700}
+.auth-hint.taken{color:#B00000;font-weight:700}
+.auth-ok{display:none;background:rgba(11,138,62,.1);color:#0B8A3E;font-weight:700;font-size:14px;padding:10px 16px;border-radius:10px;margin-top:16px}
+.auth-alt .forgot{display:block;margin-top:10px;font-size:14px}
+.admin-wrap{overflow-x:auto;margin-top:26px}
+.admin-count{font-weight:800;font-size:19px;margin-top:8px}
+.admin-table{width:100%;border-collapse:collapse;background:var(--cream-card);border-radius:16px;overflow:hidden;border:1px solid var(--teal-soft);font-size:15.5px}
+.admin-table th{background:var(--teal);color:var(--cream);font-weight:700;padding:12px 16px;text-align:start;white-space:nowrap}
+.admin-table td{padding:12px 16px;border-top:1px solid var(--teal-soft);font-weight:500;text-align:start}
+.admin-table tr:hover td{background:rgba(242,169,0,.08)}

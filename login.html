@@ -38,14 +38,13 @@
 <main>
   <section class="section auth-section">
     <form class="auth-card rv" id="authForm" data-mode="login">
-      <label for="email">البريد الإلكتروني</label>
-      <input type="email" id="email" required autocomplete="email" dir="ltr">
+      <label for="identifier">اسم المستخدم أو البريد الإلكتروني</label>
+      <input type="text" id="identifier" required dir="ltr" autocomplete="username">
       <label for="password">كلمة السر</label>
-      <input type="password" id="password" required minlength="6" autocomplete="current-password" dir="ltr">
-      
+      <input type="password" id="password" required dir="ltr" autocomplete="current-password">
       <div class="auth-err" id="authErr"></div>
       <button class="btn btn-solid" type="submit">دخول</button>
-      <p class="auth-alt">لسه ماعندكيش حساب؟ <a href="signup.html">اعملي حساب</a></p>
+      <p class="auth-alt">لسه ماعندكيش حساب؟ <a href="signup.html">اعملي حساب</a><a class="forgot" href="forgot.html">نسيت كلمة السر؟</a></p>
     </form>
   </section>
 </main>
@@ -66,5 +65,6 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/main.js"></script>
 <script src="js/auth.js"></script>
+<script src="js/account.js"></script>
 </body>
 </html>

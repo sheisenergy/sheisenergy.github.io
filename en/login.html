@@ -38,14 +38,13 @@
 <main>
   <section class="section auth-section">
     <form class="auth-card rv" id="authForm" data-mode="login">
-      <label for="email">Email</label>
-      <input type="email" id="email" required autocomplete="email" dir="ltr">
+      <label for="identifier">Username or email</label>
+      <input type="text" id="identifier" required dir="ltr" autocomplete="username">
       <label for="password">Password</label>
-      <input type="password" id="password" required minlength="6" autocomplete="current-password" dir="ltr">
-      
+      <input type="password" id="password" required dir="ltr" autocomplete="current-password">
       <div class="auth-err" id="authErr"></div>
       <button class="btn btn-solid" type="submit">Log In</button>
-      <p class="auth-alt">New here? <a href="signup.html">Create an account</a></p>
+      <p class="auth-alt">New here? <a href="signup.html">Create an account</a><a class="forgot" href="forgot.html">Forgot password?</a></p>
     </form>
   </section>
 </main>
@@ -66,5 +65,6 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../js/main.js"></script>
 <script src="../js/auth.js"></script>
+<script src="../js/account.js"></script>
 </body>
 </html>

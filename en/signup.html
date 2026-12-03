@@ -38,11 +38,16 @@
 <main>
   <section class="section auth-section">
     <form class="auth-card rv" id="authForm" data-mode="signup">
+      <label for="username">Username</label>
+      <input type="text" id="username" required dir="ltr" autocomplete="username">
+      <div class="auth-hint" id="userStat">English letters, numbers and _ only, 3-20 characters.</div>
       <label for="email">Email</label>
-      <input type="email" id="email" required autocomplete="email" dir="ltr">
+      <input type="email" id="email" required dir="ltr" autocomplete="email">
       <label for="password">Password</label>
-      <input type="password" id="password" required minlength="6" autocomplete="current-password" dir="ltr">
-      <div class="auth-hint">At least 6 characters.</div>
+      <input type="password" id="password" required dir="ltr" autocomplete="new-password">
+      <div class="auth-hint">At least 8 characters, with a letter and a number.</div>
+      <label for="password2">Confirm password</label>
+      <input type="password" id="password2" required dir="ltr" autocomplete="new-password">
       <div class="auth-err" id="authErr"></div>
       <button class="btn btn-solid" type="submit">Sign Up</button>
       <p class="auth-alt">Already have an account? <a href="login.html">Log in</a></p>
@@ -66,5 +71,6 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../js/main.js"></script>
 <script src="../js/auth.js"></script>
+<script src="../js/account.js"></script>
 </body>
 </html>
