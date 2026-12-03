@@ -467,3 +467,5 @@ label.cm-photobtn{cursor:pointer;display:inline-flex;align-items:center;justify-
   .cm-media.n1{aspect-ratio:1/1}
   .cm-previtem{width:64px;height:64px}
 }
+/* the hidden attribute must win over class-based display rules */
+[hidden]{display:none !important}
