@@ -38,11 +38,15 @@
 
 <main>
   <section class="section auth-section">
-    <div class="auth-card rv" style="text-align:center">
-      <span class="badge">Temporarily under construction</span>
-      <p style="font-weight:500;font-size:16px;margin-top:18px">This page is temporarily under construction and will be back very soon.</p>
+    <form class="auth-card rv" id="authForm" data-mode="forgot">
+      <p style="font-weight:500;font-size:16px">Enter your email and we'll send you a link to reset your password.</p>
+      <label for="email">Email</label>
+      <input type="email" id="email" required dir="ltr" autocomplete="email">
+      <div class="auth-err" id="authErr"></div>
+      <div class="auth-ok" id="authOk"></div>
+      <button class="btn btn-solid" type="submit">Send the Link</button>
       <p class="auth-alt"><a href="login.html">Back to login</a></p>
-    </div>
+    </form>
   </section>
 </main>
 
