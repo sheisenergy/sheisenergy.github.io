@@ -404,3 +404,8 @@ html[dir="ltr"] .auth-card{text-align:left}
   .cm-btn{width:100%!important}
   .cm-bub{max-width:100%}
 }
+
+/* community: public read + join prompt */
+.cm-join{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.cm-join .cm-btn{display:inline-block;text-decoration:none}
+.cm-joinline{margin:8px 0 0;font-size:14px;opacity:.8}

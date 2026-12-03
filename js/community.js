@@ -1,4 +1,5 @@
-// هي طاقة — community: posts feed (like/comment/share) + general chat, confirmed members only
+// هي طاقة — community: posts feed (like/comment/share) + general chat.
+// Reading is public; writing needs a confirmed member account.
 (function(){
   var sb=window.sbClient;
   if(!sb) return;
@@ -7,14 +8,18 @@
     posts:'Posts',chat:'General chat',composerPh:'Share something with the community...',post:'Post',
     share:'Share',send:'Send',chatPh:'Write a message...',
     noPosts:'No posts yet. Be the first.',noChat:'No messages yet. Say hi.',
-    login:'Log in to join the community.',confirm:'Confirm your email to join the community.',
-    copied:'Link copied',empty:'Write something first.',del:'Delete',addComment:'Add a comment...'
+    join:'Log in or sign up to post, like, comment and chat.',
+    joinBtn:'Log in / Sign up',confirm:'Confirm your email to join the community.',
+    copied:'Link copied',empty:'Write something first.',del:'Delete',addComment:'Add a comment...',
+    needAcc:'You need an account to do that.'
   }:{
     posts:'البوستات',chat:'الشات العام',composerPh:'شاركي حاجة مع الكوميونيتي...',post:'انشر',
     share:'شير',send:'ابعت',chatPh:'اكتبي رسالة...',
     noPosts:'لسه مفيش بوستات. ابدئي إنتي.',noChat:'لسه مفيش رسائل. قولي أهلاً.',
-    login:'سجلي دخولك علشان تدخلي الكوميونيتي.',confirm:'أكدي إيميلك الأول علشان تدخلي الكوميونيتي.',
-    copied:'اتنسخ اللينك',empty:'اكتبي حاجة الأول.',del:'حذف',addComment:'اكتبي تعليق...'
+    join:'سجلي دخولك أو اعملي حساب عشان تنشري وتعملي لايك وتعلقي وتشاركي في الشات.',
+    joinBtn:'تسجيل الدخول / حساب جديد',confirm:'أكدي إيميلك الأول علشان تدخلي الكوميونيتي.',
+    copied:'اتنسخ اللينك',empty:'اكتبي حاجة الأول.',del:'حذف',addComment:'اكتبي تعليق...',
+    needAcc:'محتاجة حساب عشان تعملي ده.'
   };
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   function when(iso){
@@ -24,7 +29,11 @@
     if(diff<1440) return Math.round(diff/60)+(isEn?'h ago':' س');
     return d.toLocaleDateString(isEn?'en-GB':'ar-EG',{day:'numeric',month:'short'});
   }
-  var me=null,names={};
+  var me=null,names={},member=false;
+  function loginPrompt(){
+    return '<div class="cm-box cm-join"><p class="cm-note">'+T.join+'</p>'+
+      '<a class="btn btn-solid cm-btn" href="'+(isEn?'../login.html':'login.html')+'">'+T.joinBtn+'</a></div>';
+  }
   function loadNames(ids){
     var miss=ids.filter(function(i){return i&&!names[i];});
     if(!miss.length) return Promise.resolve();
@@ -34,55 +43,67 @@
   }
   function isAdmin(){return me&&window.sbAdmin&&window.sbAdmin.indexOf(me.email)>-1;}
 
+  function renderApp(app){
+    app.innerHTML=
+      '<div class="cm-tabs">'+
+        '<button type="button" class="cm-tab is-on" data-tab="posts">'+T.posts+'</button>'+
+        '<button type="button" class="cm-tab" data-tab="chat">'+T.chat+'</button>'+
+      '</div>'+
+      '<div id="cmPosts" class="cm-pane">'+
+        (member?'<div class="cm-box">'+
+          '<textarea id="cmBody" class="cm-input" rows="3" maxlength="2000" placeholder="'+T.composerPh+'"></textarea>'+
+          '<div class="cm-row"><button type="button" class="btn btn-solid cm-btn" id="cmPost">'+T.post+'</button><span class="cm-note" id="cmErr"></span></div>'+
+        '</div>':loginPrompt())+
+        '<div id="cmFeed"></div>'+
+      '</div>'+
+      '<div id="cmChat" class="cm-pane" hidden>'+
+        '<div class="cm-box cm-chat"><div id="cmChatList" class="cm-chat-list"></div>'+
+          (member?'<div class="cm-row"><input id="cmChatBody" class="cm-input" maxlength="1000" placeholder="'+T.chatPh+'"><button type="button" class="btn btn-solid cm-btn" id="cmSend">'+T.send+'</button></div>':loginPrompt())+
+        '</div>'+
+      '</div>';
+    var tabs=app.querySelectorAll('.cm-tab');
+    Array.prototype.forEach.call(tabs,function(t){
+      t.addEventListener('click',function(){
+        Array.prototype.forEach.call(tabs,function(x){x.classList.remove('is-on');});
+        t.classList.add('is-on');
+        var chat=t.getAttribute('data-tab')==='chat';
+        document.getElementById('cmPosts').hidden=chat;
+        document.getElementById('cmChat').hidden=!chat;
+        if(chat) loadChat(true);
+      });
+    });
+    if(member){
+      document.getElementById('cmPost').addEventListener('click',createPost);
+      document.getElementById('cmSend').addEventListener('click',sendChat);
+      document.getElementById('cmChatBody').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();sendChat();}});
+    }
+    loadFeed();
+    setInterval(function(){ var c=document.getElementById('cmChat'); if(c&&!c.hidden) loadChat(false); },5000);
+  }
+
   function mountCommunity(){
     var app=document.getElementById('communityApp');
     if(!app) return;
     sb.auth.getSession().then(function(r){
       var s=r.data.session;
-      if(!s){app.innerHTML='<div class="cm-box"><p class="cm-note">'+T.login+' <a href="login.html">'+(isEn?'Log in':'تسجيل الدخول')+'</a></p></div>';return;}
+      if(!s){me=null;member=false;renderApp(app);return;}
       me=s.user;
       sb.from('profiles').select('confirmed').eq('id',me.id).single().then(function(pr){
-        if(pr.data&&pr.data.confirmed===false){
-          app.innerHTML='<div class="cm-box"><p class="cm-note">'+T.confirm+'</p></div>';return;
+        member=!(pr.data&&pr.data.confirmed===false);
+        if(!member){
+          app.innerHTML='<div class="cm-box"><p class="cm-note">'+T.confirm+'</p></div>';
+          var host=document.createElement('div');
+          app.appendChild(host);
+          renderApp(host);
+          return;
         }
-        app.innerHTML=
-          '<div class="cm-tabs">'+
-            '<button type="button" class="cm-tab is-on" data-tab="posts">'+T.posts+'</button>'+
-            '<button type="button" class="cm-tab" data-tab="chat">'+T.chat+'</button>'+
-          '</div>'+
-          '<div id="cmPosts" class="cm-pane">'+
-            '<div class="cm-box">'+
-              '<textarea id="cmBody" class="cm-input" rows="3" maxlength="2000" placeholder="'+T.composerPh+'"></textarea>'+
-              '<div class="cm-row"><button type="button" class="btn btn-solid cm-btn" id="cmPost">'+T.post+'</button><span class="cm-note" id="cmErr"></span></div>'+
-            '</div>'+
-            '<div id="cmFeed"></div>'+
-          '</div>'+
-          '<div id="cmChat" class="cm-pane" hidden>'+
-            '<div class="cm-box cm-chat"><div id="cmChatList" class="cm-chat-list"></div>'+
-              '<div class="cm-row"><input id="cmChatBody" class="cm-input" maxlength="1000" placeholder="'+T.chatPh+'"><button type="button" class="btn btn-solid cm-btn" id="cmSend">'+T.send+'</button></div>'+
-            '</div>'+
-          '</div>';
-        var tabs=app.querySelectorAll('.cm-tab');
-        Array.prototype.forEach.call(tabs,function(t){
-          t.addEventListener('click',function(){
-            Array.prototype.forEach.call(tabs,function(x){x.classList.remove('is-on');});
-            t.classList.add('is-on');
-            var chat=t.getAttribute('data-tab')==='chat';
-            document.getElementById('cmPosts').hidden=chat;
-            document.getElementById('cmChat').hidden=!chat;
-            if(chat) loadChat(true);
-          });
-        });
-        document.getElementById('cmPost').addEventListener('click',createPost);
-        document.getElementById('cmSend').addEventListener('click',sendChat);
-        document.getElementById('cmChatBody').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();sendChat();}});
-        loadFeed();
-        setInterval(function(){ if(!document.getElementById('cmChat').hidden) loadChat(false); },5000);
+        renderApp(app);
       });
     });
   }
 
   function createPost(){
+    if(!member) return;
     var ta=document.getElementById('cmBody'), err=document.getElementById('cmErr');
     var body=(ta.value||'').trim();
     if(!body){err.textContent=T.empty;return;}
@@ -112,11 +133,11 @@
           var html='';
           posts.forEach(function(p){
             var pl=likes.filter(function(l){return l.post_id===p.id;});
-            var mine=pl.some(function(l){return l.user_id===me.id;});
+            var mine=member&&pl.some(function(l){return l.user_id===me.id;});
             var pc=comments.filter(function(c){return c.post_id===p.id;});
             html+='<article class="cm-box cm-post" data-id="'+p.id+'">'+
               '<div class="cm-head"><span class="cm-who">'+esc(names[p.user_id]||(isEn?'Member':'عضوة'))+'</span><span class="cm-time">'+when(p.created_at)+'</span>'+
-              ((p.user_id===me.id||isAdmin())?'<button type="button" class="cm-del" data-del="'+p.id+'">'+T.del+'</button>':'')+'</div>'+
+              ((member&&(p.user_id===me.id||isAdmin()))?'<button type="button" class="cm-del" data-del="'+p.id+'">'+T.del+'</button>':'')+'</div>'+
               '<p class="cm-text">'+esc(p.body).replace(/\n/g,'<br>')+'</p>'+
               '<div class="cm-actions">'+
                 '<button type="button" class="cm-act'+(mine?' is-on':'')+'" data-like="'+p.id+'">'+(isEn?'Like':'لايك')+' <span class="cm-count">'+pl.length+'</span></button>'+
@@ -125,7 +146,8 @@
               '</div>'+
               '<div class="cm-comments" data-cl="'+p.id+'">'+
                 pc.map(function(c){return '<div class="cm-c"><span class="cm-who">'+esc(names[c.user_id]||(isEn?'Member':'عضوة'))+'</span> <span class="cm-time">'+when(c.created_at)+'</span><p>'+esc(c.body)+'</p></div>';}).join('')+
-                '<div class="cm-cform"><input class="cm-input cm-cinput" maxlength="1000" placeholder="'+T.addComment+'"><button type="button" class="cm-sendc" data-send="'+p.id+'">'+(isEn?'Send':'ابعت')+'</button></div>'+
+                (member?'<div class="cm-cform"><input class="cm-input cm-cinput" maxlength="1000" placeholder="'+T.addComment+'"><button type="button" class="cm-sendc" data-send="'+p.id+'">'+(isEn?'Send':'ابعت')+'</button></div>'
+                      :'<p class="cm-note cm-joinline">'+T.join+'</p>')+
               '</div>'+
             '</article>';
           });
@@ -141,6 +163,7 @@
     if(!feed) return;
     feed.querySelectorAll('[data-like]').forEach(function(b){
       b.addEventListener('click',function(){
+        if(!member){alert(T.needAcc);return;}
         var id=b.getAttribute('data-like');
         var on=b.classList.contains('is-on');
         var q=on?sb.from('post_likes').delete().eq('post_id',id).eq('user_id',me.id)
@@ -156,6 +179,7 @@
     });
     feed.querySelectorAll('[data-send]').forEach(function(b){
       b.addEventListener('click',function(){
+        if(!member){alert(T.needAcc);return;}
         var id=b.getAttribute('data-send');
         var inp=feed.querySelector('[data-cl="'+id+'"] .cm-cinput');
         var body=(inp.value||'').trim();
@@ -191,7 +215,7 @@
       lastChat=newest;
       loadNames(msgs.map(function(m){return m.user_id;})).then(function(){
         list.innerHTML=msgs.map(function(m){
-          var mine=m.user_id===me.id;
+          var mine=member&&m.user_id===me.id;
           return '<div class="cm-msg'+(mine?' is-me':'')+'"><span class="cm-who">'+esc(mine?(isEn?'You':'إنتي'):(names[m.user_id]||(isEn?'Member':'عضوة')))+'</span><span class="cm-bub">'+esc(m.body)+'</span><span class="cm-time">'+when(m.created_at)+'</span>'+
             ((mine||isAdmin())?'<button type="button" class="cm-del" data-cdel="'+m.id+'">'+T.del+'</button>':'')+'</div>';
         }).join('');
@@ -203,6 +227,7 @@
     });
   }
   function sendChat(){
+    if(!member) return;
     var inp=document.getElementById('cmChatBody');
     var body=(inp.value||'').trim();
     if(!body) return;
@@ -215,15 +240,12 @@
     if(!el) return;
     var uid=new URLSearchParams(location.search).get('u');
     if(!uid){el.innerHTML='';return;}
-    sb.auth.getSession().then(function(r){
-      var s=r.data.session; if(!s) return; me=s.user;
-      sb.from('posts').select('id,user_id,body,created_at').eq('user_id',uid).order('created_at',{ascending:false}).limit(30).then(function(r2){
-        var posts=r2.data||[];
-        if(!posts.length){el.innerHTML='<h2 class="cm-sec">'+(isEn?'Posts':'البوستات')+'</h2><p class="cm-note">'+(isEn?'No posts yet.':'لسه مفيش بوستات.')+'</p>';return;}
-        el.innerHTML='<h2 class="cm-sec">'+(isEn?'Posts':'البوستات')+'</h2>'+posts.map(function(p){
-          return '<div class="cm-box cm-post"><div class="cm-head"><span class="cm-time">'+when(p.created_at)+'</span></div><p class="cm-text">'+esc(p.body).replace(/\n/g,'<br>')+'</p></div>';
-        }).join('');
-      });
+    sb.from('posts').select('id,user_id,body,created_at').eq('user_id',uid).order('created_at',{ascending:false}).limit(30).then(function(r2){
+      var posts=r2.data||[];
+      if(!posts.length){el.innerHTML='<h2 class="cm-sec">'+(isEn?'Posts':'البوستات')+'</h2><p class="cm-note">'+(isEn?'No posts yet.':'لسه مفيش بوستات.')+'</p>';return;}
+      el.innerHTML='<h2 class="cm-sec">'+(isEn?'Posts':'البوستات')+'</h2>'+posts.map(function(p){
+        return '<div class="cm-box cm-post"><div class="cm-head"><span class="cm-time">'+when(p.created_at)+'</span></div><p class="cm-text">'+esc(p.body).replace(/\n/g,'<br>')+'</p></div>';
+      }).join('');
     });
   }
 
