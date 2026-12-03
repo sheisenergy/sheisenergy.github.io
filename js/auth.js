@@ -4,7 +4,7 @@
   var SUPABASE_KEY='sb_publishable_vhVjc8FcwDKF61emyVlcNg_XwkTmyWF';
   if(!window.supabase) return;
   var sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-  var ADMIN_EMAIL='muhamadtestinstinct@gmail.com';
+  var ADMIN_EMAILS=['muhamadtestinstinct@gmail.com','janafarag895@gmail.com','muhamadruhoma@gmail.com'];
   var isEn=location.pathname.indexOf('/en/')!==-1;
   var T=isEn?{
     login:'Log in',logout:'Log out',dashboard:'Dashboard',
@@ -25,7 +25,7 @@
     baduser:'حروف إنجليزية وأرقام و _ فقط، من 3 لـ 20 حرف.',
     nouser:'مفيش حساب باسم المستخدم ده.',generic:'حصلت مشكلة. جربي تاني.'
   };
-  window.sbClient=sb;window.sbIsEn=isEn;window.sbAdmin=ADMIN_EMAIL;
+  window.sbClient=sb;window.sbIsEn=isEn;window.sbAdmin=ADMIN_EMAILS;
 
   window.sbStrong=function(p){return p.length>=8&&/[A-Za-z]/.test(p)&&/[0-9]/.test(p);};
   window.sbUserOk=function(u){return /^[A-Za-z0-9_]{3,20}$/.test(u);};
@@ -34,7 +34,7 @@
     var slot=document.getElementById('navAuth');
     if(slot){
       if(session&&session.user){
-        var isAdmin=session.user.email===ADMIN_EMAIL;
+        var isAdmin=ADMIN_EMAILS.indexOf(session.user.email)!==-1;
         slot.innerHTML='<span class="nav-user" title=""></span>'+
           (isAdmin?'<a class="nav-login" href="admin.html" id="navAdmin"></a>':'')+
           '<a class="nav-logout" href="#" id="navLogout"></a>';

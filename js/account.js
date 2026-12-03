@@ -39,7 +39,7 @@
         root.querySelector('.btn').textContent=isEn?'Log in':'تسجيل الدخول';
         return;
       }
-      if(s.user.email!==window.sbAdmin){
+      if(window.sbAdmin.indexOf(s.user.email)===-1){
         root.innerHTML='<div class="cta-box rv vis"><h3></h3></div>';
         root.querySelector('h3').textContent=isEn?'This page is for admins only.':'الصفحة دي للأدمن بس.';
         return;
