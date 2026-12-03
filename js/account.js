@@ -28,6 +28,72 @@
     });
   }
 
+  // ---------- email confirmed: sign out so the member logs in manually ----------
+  var croot=document.getElementById('confirmedRoot');
+  if(croot){
+    sb.auth.signOut().then(function(){
+      croot.innerHTML='<h3 style="margin-top:0"></h3><p style="font-weight:500"></p><a class="btn btn-solid" href="login.html"></a>';
+      croot.querySelector('h3').textContent=isEn?'Your email is confirmed ✓':'اتأكد إيميلك ✓';
+      croot.querySelector('p').textContent=isEn?'Now log in with the email/username and password you signed up with.':'دلوقتي سجلي دخولك بالإيميل/اليوزرنيم والباسورد اللي اتسجلتي بيهم.';
+      croot.querySelector('.btn').textContent=isEn?'Log in':'تسجيل الدخول';
+    });
+  }
+
+  // ---------- profile page ----------
+  var proot=document.getElementById('profileRoot');
+  if(proot){
+    sb.auth.getSession().then(function(r){
+      var s=r.data.session;
+      if(!s){
+        proot.innerHTML='<div class="cta-box rv vis"><h3></h3><a class="btn btn-solid" href="login.html"></a></div>';
+        proot.querySelector('h3').textContent=isEn?'Log in to see your profile.':'سجلي دخولك الأول علشان تشوفي بروفايلك.';
+        proot.querySelector('.btn').textContent=isEn?'Log in':'تسجيل الدخول';
+        return;
+      }
+      var uid=s.user.id;
+      sb.from('profiles').select('username,email,created_at,avatar_url').eq('id',uid).single().then(function(pr){
+        if(pr.error||!pr.data){proot.innerHTML='<p class="lead">'+(isEn?'Could not load the profile.':'مش قادرين نحمّل البروفايل.')+'</p>';return;}
+        var p=pr.data;
+        var d=new Date(p.created_at).toLocaleDateString(isEn?'en-GB':'ar-EG',{year:'numeric',month:'long',day:'numeric'});
+        proot.innerHTML=
+          '<div class="profile-top">'+
+            '<div class="profile-avatar-wrap"><div class="profile-avatar" id="pAvatar"></div></div>'+
+            '<div class="profile-id"><h3 class="profile-name" id="pName"></h3><div class="profile-mail" id="pMail" dir="ltr"></div><div class="profile-joined" id="pJoined"></div></div>'+
+          '</div>'+
+          '<div class="profile-upload"><label class="btn btn-outline" for="avatarFile"></label><input type="file" id="avatarFile" accept="image/*" hidden><div class="auth-hint" id="avatarStat"></div></div>'+
+          '<div class="profile-sec"><h4>'+(isEn?'My certificates':'شهاداتي')+'</h4><span class="soon-chip">'+(isEn?'Coming soon':'قريبًا')+'</span></div>'+
+          '<div class="profile-sec"><h4>'+(isEn?'My courses':'كورساتي')+'</h4><span class="soon-chip">'+(isEn?'Coming soon':'قريبًا')+'</span></div>';
+        proot.querySelector('#pName').textContent=p.username;
+        proot.querySelector('#pMail').textContent=p.email||s.user.email;
+        proot.querySelector('#pJoined').textContent=(isEn?'Member since ':'عضوة من ')+d;
+        proot.querySelector('.profile-upload label').textContent=isEn?'Change profile picture':'غيّري صورة البروفايل';
+        function paintAvatar(url){
+          var av=proot.querySelector('#pAvatar');
+          if(url){av.innerHTML='';av.style.backgroundImage='url("'+url+'")';av.classList.add('has-img');av.textContent='';}
+          else{av.style.backgroundImage='none';av.classList.remove('has-img');av.textContent=(p.username||'?').charAt(0).toUpperCase();}
+        }
+        paintAvatar(p.avatar_url);
+        var fin=proot.querySelector('#avatarFile'),stat=proot.querySelector('#avatarStat');
+        fin.addEventListener('change',function(){
+          var f=fin.files&&fin.files[0];if(!f)return;
+          if(f.size>2*1024*1024){stat.textContent=isEn?'Max 2MB, pick a smaller image.':'حد أقصى 2 ميجا، اختاري صورة أصغر.';return;}
+          stat.textContent=isEn?'Uploading...':'بيترفع...';
+          var ext=(f.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';
+          var path=uid+'/avatar.'+ext;
+          sb.storage.from('avatars').upload(path,f,{upsert:true,contentType:f.type||undefined}).then(function(up){
+            if(up.error){stat.textContent=isEn?'Upload failed, try again.':'الرفع فشل، جربي تاني.';return;}
+            var url=sb.storage.from('avatars').getPublicUrl(path).data.publicUrl+'?v='+Date.now();
+            sb.from('profiles').update({avatar_url:url}).eq('id',uid).then(function(u2){
+              if(u2.error){stat.textContent=isEn?'Upload failed, try again.':'الرفع فشل، جربي تاني.';return;}
+              paintAvatar(url);
+              stat.textContent=isEn?'Done ✓':'تمام ✓';
+            });
+          });
+        });
+      });
+    });
+  }
+
   // ---------- admin dashboard ----------
   var root=document.getElementById('adminRoot');
   if(root){

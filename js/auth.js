@@ -3,7 +3,15 @@
   var SUPABASE_URL='https://cpmdmotasgysalyhdjlq.supabase.co';
   var SUPABASE_KEY='sb_publishable_vhVjc8FcwDKF61emyVlcNg_XwkTmyWF';
   if(!window.supabase) return;
-  var sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+  // remember-me: session lives in localStorage when on, sessionStorage when off
+  var REMEMBER_KEY='sb_remember';
+  function rememberOn(){try{return localStorage.getItem(REMEMBER_KEY)!=='0';}catch(e){return true;}}
+  var storageAdapter={
+    getItem:function(k){return (rememberOn()?localStorage:sessionStorage).getItem(k);},
+    setItem:function(k,v){(rememberOn()?localStorage:sessionStorage).setItem(k,v);},
+    removeItem:function(k){try{localStorage.removeItem(k);sessionStorage.removeItem(k);}catch(e){}}
+  };
+  var sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{storage:storageAdapter,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
   var ADMIN_EMAILS=['muhamadtestinstinct@gmail.com','janafarag895@gmail.com','muhamadruhoma@gmail.com'];
   var isEn=location.pathname.indexOf('/en/')!==-1;
   var T=isEn?{
@@ -14,7 +22,9 @@
     weak:'Password must be at least 8 characters with a letter and a number.',
     mismatch:"Passwords don't match.",taken:'That username is taken, try another.',
     baduser:'English letters, numbers and _ only, 3-20 characters.',
-    nouser:'No account with that username.',generic:'Something went wrong. Try again.'
+    nouser:'No account with that username.',generic:'Something went wrong. Try again.',
+    unconfirmed:'Confirm your email first: open the link we sent you, then log in.',
+    checkEmail:'Your account is created! Check your inbox (and spam) and tap the confirmation link, then come log in.'
   }:{
     login:'تسجيل الدخول',logout:'خروج',dashboard:'لوحة التحكم',
     ctaOutH:'اعملي حسابك',ctaOutP:'حساب مجاني يحفظ مكانك: الشهادات والتقدم والكوميونيتي أول ما المنصة تنزل.',
@@ -23,7 +33,9 @@
     weak:'كلمة السر لازم تكون 8 حروف على الأقل وفيها حرف ورقم على الأقل.',
     mismatch:'كلمتا السر مش متطابقين.',taken:'اسم المستخدم ده متاخد، جربي غيره.',
     baduser:'حروف إنجليزية وأرقام و _ فقط، من 3 لـ 20 حرف.',
-    nouser:'مفيش حساب باسم المستخدم ده.',generic:'حصلت مشكلة. جربي تاني.'
+    nouser:'مفيش حساب باسم المستخدم ده.',generic:'حصلت مشكلة. جربي تاني.',
+    unconfirmed:'لازم تأكدي إيميلك الأول: افتحي اللينك اللي اتبعتلك وبعدين سجلي دخولك.',
+    checkEmail:'اتعمل حسابك! بصي على إيميلك (والسبام) ودوسي على لينك التأكيد، وبعدين تعالي سجلي دخولك.'
   };
   window.sbClient=sb;window.sbIsEn=isEn;window.sbAdmin=ADMIN_EMAILS;
 
@@ -36,7 +48,7 @@
     if(slot){
       if(session&&session.user){
         var isAdmin=ADMIN_EMAILS.indexOf(session.user.email)!==-1;
-        slot.innerHTML='<span class="nav-user" title=""></span>'+
+        slot.innerHTML='<a class="nav-user" href="profile.html" title=""></a>'+
           (isAdmin?'<a class="nav-login" href="admin.html" id="navAdmin"></a>':'')+
           '<a class="nav-logout" href="#" id="navLogout"></a>';
         slot.querySelector('.nav-user').textContent=session.user.email;
@@ -125,20 +137,19 @@
         sb.rpc('username_available',{p_username:u}).then(function(av){
           if(av.error)return fail(T.generic);
           if(av.data===false)return fail(T.taken);
-          sb.auth.signUp({email:email,password:pass,options:{data:{username:u}}}).then(function(r){
+          sb.auth.signUp({email:email,password:pass,options:{data:{username:u},emailRedirectTo:location.origin+(isEn?'/en/confirmed.html':'/confirmed.html')}}).then(function(r){
             if(r.error){
               var m=(r.error.message||'').toLowerCase();
-              return fail(m.indexOf('already registered')!==-1?T.exists:T.generic);
+              if(m.indexOf('already registered')!==-1)return fail(T.exists);
+              if(m.indexOf('database error')!==-1)return fail(T.taken);
+              return fail(T.generic);
             }
-            var uid=r.data.user&&r.data.user.id;
-            if(!uid)return fail(T.generic);
-            sb.from('profiles').insert({id:uid,username:u,email:email}).then(function(ins){
-              if(ins.error){
-                var im=(ins.error.message||'').toLowerCase();
-                return fail(im.indexOf('duplicate')!==-1?T.taken:T.generic);
-              }
-              location.href='platform.html';
-            });
+            // profile row is created by a database trigger; with email confirmation on there is no session yet
+            btn.disabled=false;
+            var ok=document.getElementById('authOk');
+            ok.textContent=T.checkEmail;ok.style.display='block';
+            form.reset();
+            var stat=document.getElementById('userStat');if(stat){stat.className='auth-hint';stat.textContent='';}
           });
         });
         return;
@@ -147,10 +158,14 @@
       // login: username or email
       var idf=document.getElementById('identifier').value.trim();
       function doLogin(email){
+        var rem=document.getElementById('remember');
+        try{localStorage.setItem(REMEMBER_KEY,(!rem||rem.checked)?'1':'0');}catch(e){}
         sb.auth.signInWithPassword({email:email,password:pass}).then(function(r){
           if(r.error){
             var m=(r.error.message||'').toLowerCase();
-            return fail(m.indexOf('invalid login')!==-1?T.wrong:T.generic);
+            if(m.indexOf('invalid login')!==-1)return fail(T.wrong);
+            if(m.indexOf('email not confirmed')!==-1)return fail(T.unconfirmed);
+            return fail(T.generic);
           }
           location.href='platform.html';
         });
