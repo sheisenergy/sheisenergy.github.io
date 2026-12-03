@@ -49,17 +49,32 @@
     sb.from('profiles').select('username').eq('id',user.id).single().then(function(r){cb((r.data&&r.data.username)||user.email);});
   }
 
+  // avatar (or initial) for the mobile nav chip
+  function displayAvatar(user,cb){
+    var m=user.user_metadata&&user.user_metadata.username;
+    sb.from('profiles').select('username,avatar_url').eq('id',user.id).single().then(function(r){
+      var d=r.data||{};
+      cb(d.avatar_url||'',(d.username||m||user.email||'?').charAt(0).toUpperCase());
+    });
+  }
+
   function render(session){
     if(session&&session.user&&(document.getElementById('identifier')||document.getElementById('username'))){location.href='platform.html';return;}
     var slot=document.getElementById('navAuth');
     if(slot){
       if(session&&session.user){
         var isAdmin=ADMIN_EMAILS.indexOf(session.user.email)!==-1;
-        slot.innerHTML='<a class="nav-user" href="profile.html" title=""></a>'+
+        slot.innerHTML='<a class="nav-user" href="profile.html" title=""><span class="nav-avatar"></span><span class="nav-user-txt"></span></a>'+
           (isAdmin?'<a class="nav-login" href="admin.html" id="navAdmin"></a>':'');
         var nu=slot.querySelector('.nav-user');
-        nu.textContent=session.user.email;nu.title=session.user.email;
-        displayName(session.user,function(n){nu.textContent=n;});
+        nu.title=session.user.email;
+        nu.querySelector('.nav-user-txt').textContent=session.user.email;
+        displayName(session.user,function(n){nu.querySelector('.nav-user-txt').textContent=n;nu.title=n;});
+        var av=nu.querySelector('.nav-avatar');
+        displayAvatar(session.user,function(url,initial){
+          if(url){av.style.backgroundImage='url("'+url+'")';av.textContent='';}
+          else{av.style.backgroundImage='none';av.textContent=initial;}
+        });
         if(isAdmin)slot.querySelector('#navAdmin').textContent=T.dashboard;
       }else{
         slot.innerHTML='<a class="nav-login" href="login.html"></a>';
