@@ -16,6 +16,7 @@
 
 <nav>
   <a class="nav-brand" href="index.html"><img src="assets/logo.svg" alt="شعار هي طاقة"><span>هي طاقة</span></a>
+  <span class="nav-auth" id="navAuth"></span>
   <a class="lang-switch" href="en/platform.html" hreflang="en" lang="en" dir="ltr">EN</a>
   <button id="burger" aria-label="القائمة"><span></span><span></span><span></span></button>
   <div class="nav-links" id="navLinks">
@@ -37,6 +38,8 @@
 </header>
 
 <main>
+
+  <div class="auth-cta" id="authCta"></div>
 
   <section class="section" id="what">
     <div class="rv">
@@ -111,6 +114,8 @@
   </div>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/main.js"></script>
+<script src="js/auth.js"></script>
 </body>
 </html>
