@@ -288,3 +288,6 @@ html[dir="ltr"] .auth-card{text-align:left}
 .btn-danger{background:#B3372F;border:2px solid #B3372F;color:var(--cream);border-radius:999px;padding:10px 22px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;transition:opacity .2s}
 .btn-danger:disabled{opacity:.5;cursor:default}
 .btn-danger:hover{opacity:.9}
+.consent-note{font-size:12.5px;font-weight:500;opacity:.75;margin-top:14px;line-height:1.8;text-align:center}
+.consent-note a{color:var(--teal);text-decoration:underline;font-weight:700}
+.footer-links a.privacy-link{font-size:12.5px;opacity:.8;text-decoration:underline}
