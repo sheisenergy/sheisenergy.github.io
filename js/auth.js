@@ -31,6 +31,7 @@
   window.sbUserOk=function(u){return /^[A-Za-z0-9_]{3,20}$/.test(u);};
 
   function render(session){
+    if(session&&session.user&&(document.getElementById('identifier')||document.getElementById('username'))){location.href='platform.html';return;}
     var slot=document.getElementById('navAuth');
     if(slot){
       if(session&&session.user){
