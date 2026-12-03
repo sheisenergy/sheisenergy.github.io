@@ -26,6 +26,23 @@
   var head=document.getElementById('memberPostsHead');
 
   function nameOf(id){return names[id]||(isEn?'Member':'عضوة');}
+  function openImg(u){
+    var ov=document.createElement('div');
+    ov.className='cm-lightbox';
+    ov.innerHTML='<img alt="" src="'+esc(u)+'"><button type="button" class="cm-lbx" aria-label="close">&times;</button>';
+    document.body.appendChild(ov);
+    function close(){ if(ov.parentNode) ov.parentNode.removeChild(ov); document.removeEventListener('keydown',k); }
+    function k(e){ if(e.key==='Escape') close(); }
+    ov.addEventListener('click',close);
+    document.addEventListener('keydown',k);
+  }
+  function mediaHtml(p){
+    var imgs=(p.images||[]).slice(0,4);
+    if(!imgs.length) return '';
+    return '<div class="cm-media n'+imgs.length+'">'+imgs.map(function(u){
+      return '<button type="button" class="cm-img" data-img="'+esc(u)+'"><img src="'+esc(u)+'" alt="" loading="lazy"></button>';
+    }).join('')+'</div>';
+  }
   function card(p){
     var pl=likes.filter(function(l){return l.post_id===p.id;});
     var pc=comments.filter(function(c){return c.post_id===p.id;});
@@ -36,6 +53,7 @@
     return '<article class="cm-box cm-post'+(isFocus?' is-focus':'')+'" id="post-'+p.id+'">'+
       '<div class="cm-head"><span class="cm-who">'+esc(nameOf(p.user_id))+'</span><span class="cm-time">'+when(p.created_at)+'</span></div>'+
       '<p class="cm-text">'+esc(p.body).replace(/\n/g,'<br>')+'</p>'+
+      mediaHtml(p)+
       '<div class="cm-actions"><span class="cm-act">'+(isEn?'Like':'لايك')+' <span class="cm-count">'+pl.length+'</span></span>'+
       '<span class="cm-act">'+(isEn?'Comment':'تعليق')+' <span class="cm-count">'+pc.filter(function(c){return !c.deleted;}).length+'</span></span></div>'+
       (pc.length?'<div class="cm-comments is-open">'+pc.map(function(c){
@@ -46,6 +64,9 @@
   function render(){
     if(!all.length){root.innerHTML='<div class="cm-box"><p class="cm-note">'+T.noPosts+'</p></div>';return;}
     root.innerHTML=all.slice(0,shown).map(card).join('');
+    root.querySelectorAll('[data-img]').forEach(function(b){
+      b.addEventListener('click',function(e){ e.preventDefault(); openImg(b.getAttribute('data-img')); });
+    });
     var more=all.length>shown;
     var b=document.getElementById('memberPostsMore');
     if(b){b.hidden=!more;b.textContent=T.more;}
@@ -63,7 +84,7 @@
     if(head) head.textContent=(isEn?nm+"'s posts":'بوستات '+nm);
     document.title=(isEn?nm+"'s posts":'بوستات '+nm)+' | '+(isEn?'She Is Energy':'هي طاقة');
   });
-  sb.from('posts').select('id,user_id,body,created_at,deleted').eq('user_id',uid).order('created_at',{ascending:false}).limit(200).then(function(r){
+  sb.from('posts').select('id,user_id,body,created_at,deleted,images').eq('user_id',uid).order('created_at',{ascending:false}).limit(200).then(function(r){
     if(r.error){root.innerHTML='<div class="cm-box"><p class="cm-note">'+T.loadFail+'</p></div>';return;}
     all=r.data||[];
     if(!all.length){render();return;}
