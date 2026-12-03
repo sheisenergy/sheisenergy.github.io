@@ -366,3 +366,41 @@ html[dir="ltr"] .auth-card{text-align:left}
 .admin-toggle{display:inline-block;margin:4px 0 10px;background:none;border:1.5px solid var(--teal-soft);color:var(--teal);border-radius:999px;padding:7px 16px;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer}
 .admin-toggle:hover{border-color:var(--gold);color:var(--gold)}
 .badge-pending{display:inline-block;margin-inline-start:8px;background:rgba(217,150,20,.16);color:#8A5B00;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;vertical-align:middle}
+
+/* community: posts feed + chat */
+.cm-app{max-width:760px;margin:0 auto}
+.cm-tabs{display:flex;gap:10px;margin-bottom:18px}
+.cm-tab{flex:1;background:none;border:1.5px solid var(--teal-soft);border-radius:999px;padding:11px 18px;font-family:inherit;font-weight:700;font-size:15px;color:var(--teal);cursor:pointer}
+.cm-tab.is-on{background:var(--teal);border-color:var(--teal);color:var(--cream)}
+.cm-box{background:var(--cream-card);border:1px solid var(--teal-soft);border-radius:18px;padding:18px;margin-bottom:14px}
+.cm-input{width:100%;border:1.5px solid var(--teal-soft);border-radius:12px;background:var(--cream);padding:12px 14px;font-family:inherit;font-size:16px;color:var(--teal);resize:vertical}
+.cm-input:focus{outline:none;border-color:var(--gold)}
+.cm-row{display:flex;align-items:center;gap:12px;margin-top:10px;flex-wrap:wrap}
+.cm-btn{width:auto!important;margin-top:0!important;padding:10px 26px;cursor:pointer;font-family:inherit}
+.cm-note{font-size:14px;opacity:.8;margin:0}
+.cm-head{display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.cm-who{font-weight:700;color:var(--teal)}
+.cm-time{font-size:12px;opacity:.6}
+.cm-del{margin-inline-start:auto;background:none;border:0;color:#B3372F;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.cm-text{margin:0 0 12px;line-height:1.85;font-size:15px;word-break:break-word}
+.cm-actions{display:flex;gap:8px;flex-wrap:wrap}
+.cm-act{background:none;border:1.5px solid var(--teal-soft);border-radius:999px;padding:7px 15px;font-family:inherit;font-size:14px;font-weight:700;color:var(--teal);cursor:pointer}
+.cm-act.is-on{background:rgba(217,150,20,.16);border-color:var(--gold);color:#8A5B00}
+.cm-count{opacity:.75}
+.cm-comments{display:none;margin-top:14px;border-top:1px dashed var(--teal-soft);padding-top:12px}
+.cm-comments.is-open{display:block}
+.cm-c{margin-bottom:10px;font-size:14px}
+.cm-c p{margin:2px 0 0;line-height:1.7}
+.cm-cform{display:flex;gap:8px;margin-top:8px}
+.cm-cform .cm-input{flex:1;font-size:14px;padding:9px 12px}
+.cm-sendc{background:var(--gold);border:0;border-radius:10px;color:var(--cream);font-family:inherit;font-weight:700;font-size:14px;padding:0 16px;cursor:pointer}
+.cm-chat-list{max-height:420px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.cm-msg{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:14px}
+.cm-msg.is-me .cm-bub{background:rgba(217,150,20,.16)}
+.cm-bub{background:rgba(11,110,110,.07);border-radius:12px;padding:7px 12px;line-height:1.6;max-width:80%;word-break:break-word}
+.cm-sec{font-size:20px;margin:26px 0 12px}
+@media(max-width:560px){
+  .cm-box{padding:14px;border-radius:14px}
+  .cm-btn{width:100%!important}
+  .cm-bub{max-width:100%}
+}
