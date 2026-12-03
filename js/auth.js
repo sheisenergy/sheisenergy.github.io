@@ -146,7 +146,9 @@
               if(m.indexOf('rate limit')!==-1)return fail(T.ratelimit);
               return fail(T.generic);
             }
-            // profile row is created by a database trigger; with email confirmation on there is no session yet
+            // profile row is created by a database trigger
+            // confirm email ON: no session -> tell them to check email. OFF: session exists -> log straight in
+            if(r.data&&r.data.session){location.href='platform.html';return;}
             btn.disabled=false;
             var ok=document.getElementById('authOk');
             ok.textContent=T.checkEmail;ok.style.display='block';
