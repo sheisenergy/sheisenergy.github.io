@@ -5,10 +5,10 @@
   var isEn=location.pathname.indexOf('/en/')!==-1;
   var T=isEn?{
     title:'Posts',more:'Show more',end:'That is everything.',noPosts:'No posts yet.',
-    removed:'Deleted',back:'Back to profile',loadFail:'Could not load posts.'
+    removed:'Deleted',back:'Back to profile',loadFail:'Could not load posts.',needLogin:'Log in to see your posts.'
   }:{
     title:'البوستات',more:'شوف المزيد',end:'ده كل اللي موجود.',noPosts:'لسه مفيش بوستات.',
-    removed:'اتمسحت',back:'رجوع للبروفايل',loadFail:'مقدرناش نجيب البوستات.'
+    removed:'اتمسحت',back:'رجوع للبروفايل',loadFail:'مقدرناش نجيب البوستات.',needLogin:'سجلي دخولك علشان تشوفي بوستاتك.'
   };
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   function when(iso){
@@ -77,7 +77,14 @@
       if(f) f.scrollIntoView({block:'center'});
     }
   }
-  if(!uid){root.innerHTML='';return;}
+  if(!uid){
+    sb.auth.getSession().then(function(r){
+      var s=r.data.session;
+      if(s&&s.user){ location.replace(location.pathname+'?u='+encodeURIComponent(s.user.id)); return; }
+      root.innerHTML='<div class="cm-box"><p class="cm-note">'+T.needLogin+'</p></div>';
+    });
+    return;
+  }
   sb.from('member_names').select('id,username').eq('id',uid).then(function(r){
     var nm=(r.data&&r.data[0])?r.data[0].username:(isEn?'Member':'عضوة');
     names[uid]=nm;
