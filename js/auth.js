@@ -16,8 +16,8 @@
   var isEn=location.pathname.indexOf('/en/')!==-1;
   var T=isEn?{
     login:'Log in',logout:'Log out',dashboard:'Dashboard',
-    ctaOutH:'Create your account',ctaOutP:'A free account keeps your place: certificates, progress, and community access when the platform launches.',
-    ctaInH:'Welcome, ',ctaInP:'Your account is ready for launch day.',
+    ctaOutH:'Create your account',ctaOutP:'A free account keeps your name and course progress, and gets you into the community.',
+    ctaInH:'Welcome, ',ctaInP:'Your account is ready: the community is live now, and courses will show up here as soon as they land.',
     wrong:'Wrong email or password.',exists:'This email already has an account. Try logging in.',
     weak:'Password must be at least 8 characters with a letter and a number.',
     mismatch:"Passwords don't match.",taken:'That username is taken, try another.',
@@ -27,8 +27,8 @@
     checkEmail:'Your account is created! Check your inbox (and spam) and tap the confirmation link, then come log in.'
   }:{
     login:'تسجيل الدخول',logout:'تسجيل خروج',dashboard:'لوحة التحكم',
-    ctaOutH:'اعملي حسابك',ctaOutP:'حساب مجاني يحفظ مكانك: الشهادات والتقدم والكوميونيتي أول ما المنصة تنزل.',
-    ctaInH:'أهلاً بيكي، ',ctaInP:'حسابك جاهز لما المنصة تنزل.',
+    ctaOutH:'اعملي حسابك',ctaOutP:'حساب مجاني بيحفظ اسمك وتقدمك في الكورسات، وبيدخلك الكوميونيتي.',
+    ctaInH:'أهلاً بيكي، ',ctaInP:'حسابك جاهز: الكوميونيتي شغالة دلوقتي، والكورسات هتلاقيها هنا أول ما تنزل.',
     wrong:'الإيميل أو كلمة السر غلط.',exists:'البريد ده عليه حساب بالفعل. جربي تسجيل الدخول.',
     weak:'كلمة السر لازم تكون 8 حروف على الأقل وفيها حرف ورقم على الأقل.',
     mismatch:'كلمتا السر مش متطابقين.',taken:'اسم المستخدم ده متاخد، جربي غيره.',
