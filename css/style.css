@@ -357,6 +357,7 @@ html[dir="ltr"] .auth-card{text-align:left}
 /* ---------- contact page ---------- */
 .contact-wrap{width:100%;max-width:960px;margin:0 auto}
 .contact-grid{display:grid;width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:880px;margin:26px auto 0}
+.contact-grid > .contact-card:last-child:nth-child(odd){grid-column:1/-1;max-width:431px;justify-self:center}
 .contact-card{background:var(--cream-card);border:1px solid var(--teal-soft);border-radius:20px;padding:26px 24px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;transition:border-color .2s,transform .2s,box-shadow .2s}
 .contact-card:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:0 14px 30px rgba(11,110,110,.08)}
 .cc-icon{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--gold);color:var(--teal)}
