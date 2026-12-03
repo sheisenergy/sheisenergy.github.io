@@ -93,4 +93,15 @@
       requestAnimationFrame(tick);
     })();
   }
+
+  // theme: device default, manual choice remembered
+  (function(){
+    var root=document.documentElement, btn=document.getElementById('themeToggle'), KEY='sie-theme';
+    var mq=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;
+    function stored(){try{var v=localStorage.getItem(KEY);return (v==='dark'||v==='light')?v:null;}catch(e){return null;}}
+    function apply(t){root.setAttribute('data-theme',t);if(btn){btn.setAttribute('aria-pressed',t==='dark'?'true':'false');}}
+    if(btn){btn.addEventListener('click',function(){var next=root.getAttribute('data-theme')==='dark'?'light':'dark';try{localStorage.setItem(KEY,next);}catch(e){}apply(next);});}
+    if(mq){var onSys=function(e){if(!stored()){apply(e.matches?'dark':'light');}};
+      if(mq.addEventListener){mq.addEventListener('change',onSys);}else if(mq.addListener){mq.addListener(onSys);}}
+  })();
 })();
