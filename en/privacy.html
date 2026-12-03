@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@500;600;700;800&family=Noto+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=39">
+<link rel="stylesheet" href="/css/style.css?v=40">
 </head>
 <body>
 
@@ -28,17 +28,29 @@
       <h2 style="font-size:18px;margin-top:16px">Who we are</h2>
       <p>She Is Energy is a community initiative. This page explains how we handle your data when you create an account on our platform.</p>
 
-      <h2 style="font-size:18px;margin-top:16px">What we collect</h2>
-      <p>At signup: your username and email address. Optionally: a profile picture. We do not collect payment data or phone numbers.</p>
+      <h2 style="font-size:18px;margin-top:16px">What we collect at signup</h2>
+      <p>Your username, your email address, and your password. The password is stored encrypted by Supabase, and nobody on the initiative's team can see it.</p>
 
-      <h2 style="font-size:18px;margin-top:16px">How we use it</h2>
-      <p>To run your account and sign you in, and to send essential emails such as account confirmation and password reset. We never sell or share your data with third parties for marketing.</p>
+      <h2 style="font-size:18px;margin-top:16px">Email confirmation</h2>
+      <p>After you sign up we email you a confirmation link, and you need to open it before you can log in. If you forget your password we email you a link to set a new one.</p>
+
+      <h2 style="font-size:18px;margin-top:16px">What gets stored</h2>
+      <p>Beyond your account details, we store what you write or upload yourself: posts, comments, chat messages in the community, your profile picture, and the images you attach to your posts. When the courses launch we will also store your progress and quiz results so you can pick up where you left off and get your certificate.</p>
+
+      <h2 style="font-size:18px;margin-top:16px">Who can see what</h2>
+      <p>The community, posts and chat, is visible to signed-in members only, not to anyone browsing the site. Your username and profile picture appear to members next to your posts and comments. Your email address is not shown to other members. Account details such as your email and confirmation status are visible only to the admin who manages members.</p>
+
+      <h2 style="font-size:18px;margin-top:16px">Emails</h2>
+      <p>We only send essential emails: account confirmation and password reset. No marketing.</p>
+
+      <h2 style="font-size:18px;margin-top:16px">We don't sell your data</h2>
+      <p>We never sell your data or share it with third parties for marketing, and there are no ads or ad tracking on the site.</p>
 
       <h2 style="font-size:18px;margin-top:16px">Where data is stored</h2>
-      <p>Account data is stored on Supabase, and emails are sent through an external email delivery service.</p>
+      <p>Accounts and content are stored on Supabase (database and images), the site itself is hosted on GitHub Pages, and emails are delivered through an external email service. To keep you signed in, the site stores your login session in your browser; that is not tracking, and it is cleared when you log out.</p>
 
       <h2 style="font-size:18px;margin-top:16px">Your rights</h2>
-      <p>You can edit your details or picture anytime from your profile page, or ask us to delete your account permanently at <a href="mailto:she.is.energy.info@gmail.com">she.is.energy.info@gmail.com</a>.</p>
+      <p>You can change your username or picture anytime from your profile page, and you can delete your own posts and comments. To delete your account and all of your data (posts, images, comments) permanently, email us at <a href="mailto:she.is.energy.info@gmail.com">she.is.energy.info@gmail.com</a> from the address you signed up with and we will remove the account and its data.</p>
 
       <h2 style="font-size:18px;margin-top:16px">Changes</h2>
       <p>If this policy changes, we will update the date above.</p>
@@ -49,30 +61,29 @@
 </main>
 
 <footer>
-  <img src="/assets/logo.svg" alt="" class="footer-logo">
-  <div>She Is Energy</div>
-  <div class="en-line small">هي طاقة</div>
-  <div class="footer-links">
-    <a href="/en/index.html">Home</a>
-    <a href="/en/platform.html">Platform</a>
-    <a href="/en/courses.html">Courses</a>
-    <a href="/en/chatbots.html">Chatbot</a>
-    <a href="/en/community.html">Community</a>
-  
-    <a href="privacy.html" class="privacy-link">Privacy Policy</a>
-    <a href="contact.html">Contact info</a>
+  <img src="../assets/logo.svg" alt="" class="footer-logo">
+  <div class="f-brand">She Is Energy</div>
+  <div class="en-line small ar">هي طاقة</div>
+  <nav class="f-nav" aria-label="Site links">
+    <a href="../index.html">Home</a>
+    <a href="../platform.html">Platform</a>
+    <a href="../courses.html">Courses</a>
+    <a href="../chatbots.html">Chatbot</a>
+    <a href="../community.html">Community</a>
+    <a href="../contact.html">Contact</a>
+  </nav>
+  <div class="f-social" aria-label="Contact us">
+    <a href="mailto:she.is.energy.info@gmail.com" aria-label="Email" title="Email" dir="ltr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m3.5 6.5 8.5 6 8.5-6"/></svg></a>
+    <a href="https://www.instagram.com/she.is.energy_/" aria-label="Instagram" title="Instagram" target="_blank" rel="noopener" dir="ltr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+    <a href="https://www.facebook.com/profile.php?id=61596927700761" aria-label="Facebook" title="Facebook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.6l.4-3h-3V9.2c0-.9.25-1.5 1.5-1.5H16.7V5.1c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.2V11H8v3h2.3v7h3.2z"/></svg></a>
+    <a href="https://chat.whatsapp.com/LvVDCulRuKIGxz2nemg1Yx" aria-label="WhatsApp" title="WhatsApp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a9.9 9.9 0 0 0-8.5 15L2 22l5.2-1.4A9.9 9.9 0 1 0 12 2zm0 1.9a8 8 0 1 1-4.1 14.9l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 0 1 12 3.9zm-3.1 3.6c-.2 0-.5.1-.7.4-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.9 4.5 3.9 2.2.9 2.7.7 3.2.7.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3l-1.7-.8c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.3.1-.4l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.4z"/></svg></a>
   </div>
-  <div class="footer-contact">
-    <div class="fc-title">Contact us</div>
-    <div class="fc-row">
-      <a class="fc-item" href="mailto:she.is.energy.info@gmail.com" dir="ltr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m3.5 6.5 8.5 6 8.5-6"/></svg><span>Email</span></a>
-      <a class="fc-item" href="https://www.instagram.com/she.is.energy_/" target="_blank" rel="noopener" dir="ltr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a>
-      <a class="fc-item" href="https://www.facebook.com/profile.php?id=61596927700761" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.6l.4-3h-3V9.2c0-.9.25-1.5 1.5-1.5H16.7V5.1c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.2V11H8v3h2.3v7h3.2z"/></svg><span>Facebook</span></a>
-      <a class="fc-item" href="https://chat.whatsapp.com/LvVDCulRuKIGxz2nemg1Yx" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a9.9 9.9 0 0 0-8.5 15L2 22l5.2-1.4A9.9 9.9 0 1 0 12 2zm0 1.9a8 8 0 1 1-4.1 14.9l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 0 1 12 3.9zm-3.1 3.6c-.2 0-.5.1-.7.4-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.9 4.5 3.9 2.2.9 2.7.7 3.2.7.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3l-1.7-.8c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.3.1-.4l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.4z"/></svg><span>WhatsApp</span></a>
-    </div>
+  <div class="f-bottom">
+    <span>© 2026 She Is Energy. All rights reserved.</span>
+    <a href="../privacy.html">Privacy Policy</a>
   </div>
 </footer>
 
-<script src="/js/main.js?v=39"></script>
+<script src="/js/main.js?v=40"></script>
 </body>
 </html>
