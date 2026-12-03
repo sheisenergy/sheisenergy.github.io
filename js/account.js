@@ -70,6 +70,15 @@
           (own?'<div class="profile-logout"><button class="btn btn-outline" id="pLogout" type="button"></button></div>':'');
         proot.querySelector('#pName').textContent=p.username;
         proot.querySelector('#pJoined').textContent=(isEn?'Member since ':'عضوة من ')+d;
+        if(!own){
+          var hero=document.querySelector('.page-hero');
+          if(hero){
+            var h1=hero.querySelector('h1'),el=hero.querySelector('.en-label');
+            if(h1)h1.textContent=isEn?p.username+"'s profile":'بروفايل '+p.username;
+            if(el)el.textContent=isEn?'MEMBER PROFILE':'MEMBER PROFILE';
+          }
+          document.title=(isEn?p.username+"'s profile":'بروفايل '+p.username)+' | '+(isEn?'She Is Energy':'هي طاقة');
+        }
         if(own){
           proot.querySelector('.profile-upload label').textContent=isEn?'Change profile picture':'غيّري صورة البروفايل';
           var lo=proot.querySelector('#pLogout');
