@@ -633,3 +633,8 @@ nav{flex-wrap:nowrap}
   .nav-auth .nav-user .nav-user-txt{display:none}
   .nav-auth .nav-user .nav-avatar{display:flex}
 }
+
+/* ---------- header: the account shows the avatar, not the username text ---------- */
+.nav-auth .nav-user .nav-user-txt{display:none}
+.nav-auth .nav-user .nav-avatar{display:flex}
+.nav-auth .nav-user{max-width:none;min-width:0}
