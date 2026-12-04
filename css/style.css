@@ -638,3 +638,6 @@ nav{flex-wrap:nowrap}
 .nav-auth .nav-user .nav-user-txt{display:none}
 .nav-auth .nav-user .nav-avatar{display:flex}
 .nav-auth .nav-user{max-width:none;min-width:0}
+
+/* tablet / small-laptop header: keep the icon controls apart */
+@media (min-width:821px) and (max-width:1080px){nav{gap:14px}}
