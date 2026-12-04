@@ -598,8 +598,9 @@ nav{flex-wrap:nowrap}
   nav{padding:8px 8px;gap:3px}
   .nav-brand{gap:6px;font-size:14px;max-width:42%}
   .nav-brand img{width:26px}
-  .nav-brand span{max-width:96px;font-size:12px}
-  html[lang="ar"] .nav-brand span{max-width:80px}
+  .nav-brand{max-width:none;overflow:visible}
+  .nav-brand span{max-width:none;font-size:12px}
+  html[lang="ar"] .nav-brand span{max-width:none}
   .lang-switch{min-width:30px;padding:2px 7px;font-size:11px}
   nav .lang-switch{margin-inline-start:5px;margin-inline-end:4px}
   .theme-toggle{width:26px;height:26px;margin-inline-start:4px}
