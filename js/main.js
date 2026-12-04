@@ -42,10 +42,12 @@
     var dot=document.createElement('div');dot.className='cursor-dot';
     var ring=document.createElement('div');ring.className='cursor-ring';
     document.body.appendChild(dot);document.body.appendChild(ring);
-    var mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;
+    dot.style.opacity='0';ring.style.opacity='0';
+    var mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my,shown=false;
     document.addEventListener('mousemove',function(e){
       mx=e.clientX;my=e.clientY;
       dot.style.left=mx+'px';dot.style.top=my+'px';
+      if(!shown){shown=true;dot.style.opacity='1';ring.style.opacity='1';}
     });
     (function loop(){
       rx+=(mx-rx)*.12;ry+=(my-ry)*.12;
