@@ -523,6 +523,7 @@ html[data-theme="dark"] .cm-chip.is-on{background-color:var(--solid);color:var(-
 html[data-theme="dark"] .btn-solid,
 html[data-theme="dark"] .chip-num,
 html[data-theme="dark"] .cm-sendc{color:#1B1305}
+html[data-theme="dark"] footer .en-line.small{opacity:.85}
 /* reds and greens */
 html[data-theme="dark"] .auth-err{background:rgba(255,110,100,.14);color:#FF9A90}
 html[data-theme="dark"] .auth-hint.taken,html[data-theme="dark"] .modal-err,html[data-theme="dark"] .cm-del,html[data-theme="dark"] .modal-card h3{color:#FF9A90}
