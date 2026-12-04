@@ -613,3 +613,23 @@ nav{flex-wrap:nowrap}
   .nav-auth a.nav-dash-inline{display:none}
   .nav-links .nav-dash-menu{display:block}
 }
+
+/* ---------- desktop header: brand | links | controls, with real spacing ---------- */
+@media (min-width:1081px){
+  nav{display:flex;align-items:center;justify-content:flex-start;gap:26px;padding:14px 4%}
+  .nav-brand{order:1;flex-shrink:0;margin-inline-end:6px;min-width:0;overflow:visible}
+  .nav-brand span{max-width:none}
+  .nav-links{order:2;display:flex;gap:24px;margin-inline-end:auto;position:static;background:none;box-shadow:none;inset:auto;padding:0}
+  .nav-auth{order:3;margin-inline-start:0;margin-inline-end:0;gap:12px;flex-shrink:1;min-width:0}
+  .nav-auth .nav-user{max-width:160px;min-width:0}
+  .lang-switch{order:4;margin-inline-start:0;margin-inline-end:0;flex-shrink:0}
+  .theme-toggle{order:5;margin-inline-start:0;flex-shrink:0}
+  #burger{order:6}
+}
+@media (min-width:1081px) and (max-width:1260px){
+  nav{gap:14px;padding:14px 3%}
+  .nav-links{gap:16px;font-size:15px}
+  .nav-auth .nav-user{max-width:none}
+  .nav-auth .nav-user .nav-user-txt{display:none}
+  .nav-auth .nav-user .nav-avatar{display:flex}
+}
