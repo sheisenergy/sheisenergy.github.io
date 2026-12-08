@@ -92,7 +92,7 @@
           '</div>'+
           (own?'<div class="profile-upload"><label class="btn btn-outline" for="avatarFile"></label><input type="file" id="avatarFile" accept="image/*" hidden><div class="auth-hint" id="avatarStat"></div></div>':'')+
           '<div class="profile-sec"><h4>'+(isEn?'My certificates':'شهاداتي')+'</h4><span class="soon-chip">'+(isEn?'Coming soon':'قريبًا')+'</span></div>'+
-          '<div class="profile-sec"><h4>'+(isEn?'My courses':'كورساتي')+'</h4><span class="soon-chip">'+(isEn?'Coming soon':'قريبًا')+'</span></div>'+
+          (own?'<div class="profile-sec"><h4>'+(isEn?'My courses':'كورساتي')+'</h4></div><div id="myCourses"></div>':'')+
           (own?'<div class="profile-logout"><button class="btn btn-outline" id="pLogout" type="button"></button></div>':'');
         proot.querySelector('#pName').textContent=p.username;
         proot.querySelector('#pJoined').textContent=(isEn?'Member since ':'عضوة من ')+d;

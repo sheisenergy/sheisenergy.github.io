@@ -1,0 +1,121 @@
+/* هي طاقة — الكورسات: كارتالوج، صفحة الكورس، صفحة الدرس، كورساتي.
+   كل الألوان من متغيرات style.css، فالنمط الغامق بيشتغل لوحده. */
+
+/* ---------- كارتالوج ---------- */
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px;margin-top:44px;text-align:right}
+.cat-card{
+  display:flex;flex-direction:column;background:var(--cream-card);
+  border:1px solid var(--teal-soft);border-radius:20px;overflow:hidden;
+  transition:transform .3s ease,box-shadow .3s ease,border-color .3s;
+}
+.cat-card:hover{transform:translateY(-6px);box-shadow:0 16px 34px rgba(11,110,110,.13);border-color:var(--gold)}
+.cat-card.is-enrolled{border-color:var(--gold)}
+.cat-video{
+  position:relative;aspect-ratio:16/9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  background:linear-gradient(135deg,rgba(11,110,110,.10),rgba(242,169,0,.14));
+  border-bottom:1px solid var(--teal-soft);text-align:center;padding:18px;
+}
+.cat-video b{font-size:16px;font-weight:800}
+.cat-video i{font-size:12px;font-style:normal;font-weight:600;opacity:.65}
+.cat-play{
+  width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:var(--gold);color:#1B1305;margin-bottom:4px;
+}
+.cat-play svg{width:26px;height:26px}
+.cat-body{display:flex;flex-direction:column;gap:12px;padding:24px 24px 26px;flex:1}
+.cat-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.cat-kicker{font-size:13px;font-weight:700;letter-spacing:.4px;color:var(--gold-dark)}
+.cat-head .badge{margin-top:0}
+.badge-ok{background:rgba(11,110,110,.14);color:var(--teal)}
+.cat-body h3{font-size:22px;font-weight:800;line-height:1.5}
+.cat-body p{font-size:16px;font-weight:500;line-height:1.95;opacity:.9}
+.cat-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+.cat-chips .chip{padding:6px 14px;font-size:13px;font-weight:700;border-radius:999px;background:rgba(11,110,110,.07);border:1px solid var(--teal-soft);gap:6px}
+.cat-foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:auto;padding-top:6px}
+.cat-foot .btn{padding:11px 26px;font-size:16px;cursor:pointer;font-family:inherit;border:2px solid var(--gold)}
+.cat-foot .btn.btn-outline{border-color:var(--teal-soft)}
+.btn.is-off,.btn:disabled,.lr-go.is-locked{opacity:.55;cursor:not-allowed;pointer-events:none}
+.btn-sm{padding:9px 20px!important;font-size:15px!important}
+.start-row{margin:0 0 26px}
+
+/* ---------- صفحة الكورس ---------- */
+.course-sec,.lesson-sec{max-width:900px;text-align:right}
+.course-sec h2,.lesson-sec h2{font-size:clamp(22px,3.4vw,30px)}
+.panel{
+  background:var(--cream-card);border:1px solid var(--teal-soft);border-radius:18px;padding:24px 26px;margin-bottom:22px;
+}
+.panel.notice h2{font-size:22px;margin-bottom:8px}
+.panel.notice p{font-size:16px;font-weight:500;opacity:.9}
+.panel.notice .cat-foot{padding-top:14px}
+.progress-panel{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.progress-panel>div:first-child{display:flex;flex-direction:column;min-width:150px}
+.progress-panel b{font-size:15px;font-weight:800}
+.progress-panel span{font-size:13px;font-weight:600;opacity:.75}
+.pbar{flex:1;min-width:120px;height:10px;border-radius:999px;background:rgba(11,110,110,.12);overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--gold);border-radius:999px;transition:width .5s ease}
+.pnum{font-weight:800;font-size:15px;color:var(--gold-dark)}
+.unit-block{margin:30px 0}
+.unit-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:14px}
+.unit-head .step-num{flex:0 0 auto}
+.unit-head h3{font-size:20px;font-weight:800;line-height:1.6}
+.unit-head p{font-size:15px;font-weight:500;opacity:.85}
+.lesson-list{display:flex;flex-direction:column;gap:10px}
+.lesson-row{
+  display:flex;align-items:center;gap:14px;background:var(--cream-card);
+  border:1px solid var(--teal-soft);border-radius:14px;padding:14px 18px;
+}
+.lesson-row.is-locked{opacity:.62}
+.lesson-row.is-done{border-color:rgba(242,169,0,.55)}
+.lesson-row.is-task,.lesson-row.is-quiz{background:transparent;border-style:dashed}
+.lr-ico{
+  flex:0 0 34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:13px;background:rgba(11,110,110,.08);border:1px solid var(--teal-soft);
+}
+.lesson-row.is-done .lr-ico{background:var(--gold);color:#1B1305;border-color:var(--gold)}
+.lr-main{display:flex;flex-direction:column;flex:1;min-width:0}
+.lr-main b{font-size:16px;font-weight:800}
+.lr-main i{font-style:normal;font-size:13px;font-weight:600;opacity:.7}
+.lr-go{font-size:14px;font-weight:800;color:var(--gold-dark);white-space:nowrap}
+
+/* ---------- صفحة الدرس ---------- */
+.crumbs{display:flex;flex-wrap:wrap;gap:8px;font-size:13px;font-weight:600;opacity:.75;margin-bottom:14px}
+.crumbs span:last-child{opacity:.9}
+.lesson-h1{font-size:clamp(26px,4.4vw,38px);font-weight:800;line-height:1.45;margin-bottom:10px}
+.lesson-meta{display:flex;flex-wrap:wrap;gap:10px;font-size:13px;font-weight:700;margin-bottom:22px}
+.lesson-meta span{background:rgba(11,110,110,.07);border:1px solid var(--teal-soft);border-radius:999px;padding:5px 14px}
+.lesson-meta .is-done-tag{background:rgba(242,169,0,.16);color:var(--gold-dark);border-color:rgba(242,169,0,.4)}
+.lesson-sec .cat-video{border:1px solid var(--teal-soft);border-radius:18px;margin-bottom:24px}
+.inlesson{background:rgba(11,110,110,.06);border:1px solid var(--teal-soft);border-radius:16px;padding:20px 24px;margin-bottom:26px}
+.inlesson b{display:block;font-size:15px;font-weight:800;margin-bottom:8px}
+.inlesson ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+.inlesson li{font-size:15px;font-weight:500;padding-inline-start:22px;position:relative}
+.inlesson li::before{content:"";position:absolute;inset-inline-start:0;top:11px;width:9px;height:9px;border-radius:50%;background:var(--gold)}
+.lesson-h2{font-size:20px;font-weight:800;margin:26px 0 8px}
+.lesson-p{font-size:17px;font-weight:500;line-height:2.05;opacity:.92}
+.discuss{border-inline-start:4px solid var(--gold);background:var(--cream-card);border-radius:12px;padding:16px 20px;margin:26px 0}
+.discuss b{font-size:14px;font-weight:800;color:var(--gold-dark)}
+.discuss p{font-size:16px;font-weight:500;margin-top:4px}
+.complete-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  border:1px solid var(--teal-soft);border-radius:16px;padding:18px 22px;margin:26px 0;
+}
+.complete-bar.is-done{border-color:rgba(242,169,0,.5);background:rgba(242,169,0,.07)}
+.complete-bar>div{display:flex;flex-direction:column}
+.complete-bar b{font-size:16px;font-weight:800}
+.complete-bar i{font-style:normal;font-size:14px;font-weight:600;opacity:.8}
+.complete-bar .btn{padding:11px 26px;font-size:16px;cursor:pointer;font-family:inherit;border:2px solid var(--gold)}
+.lesson-nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.lesson-nav .btn{padding:10px 24px;font-size:15px}
+
+/* ---------- كورساتي في البروفايل ---------- */
+.my-course{border:1px solid var(--teal-soft);border-radius:14px;padding:16px 18px;margin-top:14px;background:rgba(11,110,110,.03)}
+.mc-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.mc-top b{font-size:16px;font-weight:800}
+.mc-pct{font-size:13px;font-weight:800;color:var(--gold-dark)}
+.mc-meta{font-size:13px;font-weight:600;opacity:.75;margin-top:8px}
+.my-course .cat-foot{padding-top:12px}
+.profile-empty{font-size:15px;font-weight:600;opacity:.8;margin-top:8px}
+.profile-empty a{color:var(--gold-dark);font-weight:800}
+
+/* الدرس: مساحة فوق علشان الناف الثابتة */
+body > main > .section.lesson-sec{padding-top:132px}
