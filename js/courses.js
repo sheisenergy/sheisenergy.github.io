@@ -252,7 +252,7 @@
     else if (nx) h += '<a class="btn btn-solid" href="lesson.html?c=' + esc(c.slug) + '&l=' + esc(nx.id) + '">' + esc(T.next) + '</a>';
     h += '</div>';
     h += '<div class="lesson-nav">' + (idx > 0 ? '<a class="btn btn-outline" href="lesson.html?c=' + esc(c.slug) + '&l=' + esc(all[idx - 1].id) + '">' + esc(T.prev) + '</a>' : '<a class="btn btn-outline" href="course.html?c=' + esc(c.slug) + '">' + esc(T.backCourse) + '</a>') +
-      (nx ? (done ? '<a class="btn btn-outline" href="lesson.html?c=' + esc(c.slug) + '&l=' + esc(nx.id) + '">' + esc(T.next) + '</a>' : '<span class="btn btn-outline is-off">' + esc(T.next) + '</span>') : '') + '</div>';
+      (idx > 0 ? '<a class="btn btn-outline" href="course.html?c=' + esc(c.slug) + '">' + esc(T.backCourse) + '</a>' : '') + '</div>';
     root.innerHTML = h;
     var db = $('doneBtn');
     if (db) db.addEventListener('click', function () { complete(c.slug, l.id, db); });
