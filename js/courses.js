@@ -24,7 +24,7 @@
     quizLockedUnit: 'This quiz opens after you finish the unit\'s lessons.', quizLockedFinal: 'The final quiz opens after you pass all three unit quizzes.',
     quizIntro2: 'Every question is multiple choice.', quizPassRule: 'Pass mark {n}%.', quizAlreadyPassed: 'You already passed this quiz.',
     quizPassed: 'Passed', quizFailed: 'Not enough correct answers — review the lesson and try again.', unitPassed: 'You passed the unit quiz.',
-    finalPassed: 'You finished the whole course.', certTitle: 'Certificate', certSoon: 'Being designed — it appears here when ready.', ready: 'Ready', passedTag: 'Passed'
+    finalPassed: 'You finished the whole course.', certTitle: 'Certificate', certSoon: 'Being designed — it appears here when ready.', ready: 'Ready', passedTag: 'Passed', quizMissing: 'This quiz does not exist.'
   } : {
     register: 'سجّلي في الكورس', registered: 'مسجّلة', goProfile: 'روحي لبروفايلي',
     openCourse: 'افتحي الكورس', soon: 'قريبًا', soonBtn: 'التسجيل هيفتح قريبًا',
@@ -47,7 +47,7 @@
     quizLockedUnit: 'الاختبار بيفتح بعد ما تخلّصي دروس الوحدة.', quizLockedFinal: 'الاختبار النهائي بيفتح بعد ما تنجحي في اختبارات الوحدات التلاتة.',
     quizIntro2: 'كل الأسئلة اختيار من متعدد.', quizPassRule: 'النجاح من {n}٪.', quizAlreadyPassed: 'إنتي نجحتي في الاختبار ده قبل كده.',
     quizPassed: 'نجحتي', quizFailed: 'محتاجة تجاوبي صح أكتر — راجعي الدرس وجرّبي تاني.', unitPassed: 'نجحتي في اختبار الوحدة.',
-    finalPassed: 'خلصتي الكورس كله.', certTitle: 'الشهادة', certSoon: 'بتتصمم — هتظهر هنا أول ما تخلص.', ready: 'جاهز', passedTag: 'نجحتي'
+    finalPassed: 'خلصتي الكورس كله.', certTitle: 'الشهادة', certSoon: 'بتتصمم — هتظهر هنا أول ما تخلص.', ready: 'جاهز', passedTag: 'نجحتي', quizMissing: 'الاختبار ده مش موجود.'
   };
   var AR = '٠١٢٣٤٥٦٧٨٩';
   function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return AR[+d]; }); }
@@ -226,18 +226,18 @@
         h += '<div class="lesson-row' + (lock ? ' is-locked' : '') + (done ? ' is-done' : '') + '">' +
           '<span class="lr-ico">' + (done ? '✓' : lock ? '🔒' : num(u.n) + '.' + num(i + 1)) + '</span>' +
           '<span class="lr-main"><b>' + esc(t(l.title)) + '</b><i>' + (done ? esc(T.done) : lock ? esc(T.locked) : num(l.minutes) + ' ' + (isEn ? 'min' : 'دقيقة')) + '</i></span>' +
-          (lock ? '<span class="lr-go is-locked">' + esc(T.locked) + '</span>' : '<a class="lr-go" href="lesson.html?c=' + esc(c.slug) + '&l=' + esc(l.id) + '">' + (done ? esc(T.openCourse) : esc(T.next)) + '</a>') +
+          (lock ? '<span class="lr-go is-locked" aria-label="' + esc(T.locked) + '" title="' + esc(T.locked) + '">&#128274;</span>' : '<a class="lr-go" href="lesson.html?c=' + esc(c.slug) + '&l=' + esc(l.id) + '">' + (done ? esc(T.openCourse) : esc(T.next)) + '</a>') +
           '</div>';
       });
       var uq = 'u' + u.n, uDone = unitAllDone(c, u), uPass = quizPassed(c.slug, uq);
       h += '<div class="lesson-row is-quiz' + (uPass ? ' is-done' : '') + '"><span class="lr-ico">' + (uPass ? '✓' : '?') + '</span><span class="lr-main"><b>' + esc(T.unitQuiz) + ' ' + num(u.n) + '</b><i>' + (uPass ? esc(T.passedTag) : uDone ? esc(T.ready) : esc(T.locked)) + '</i></span>' +
-        (uDone ? '<a class="lr-go" href="quiz.html?c=' + esc(c.slug) + '&q=' + uq + '">' + esc(uPass ? T.openCourse : T.ready) + '</a>' : '<span class="lr-go is-locked">' + esc(T.locked) + '</span>') + '</div>';
+        (uDone ? '<a class="lr-go" href="quiz.html?c=' + esc(c.slug) + '&q=' + uq + '">' + esc(uPass ? T.openCourse : T.ready) + '</a>' : '<span class="lr-go is-locked" aria-label="' + esc(T.locked) + '" title="' + esc(T.locked) + '">&#128274;</span>') + '</div>';
       h += '</div></section>';
     });
     var fPass = quizPassed(c.slug, 'final'), fOpen = allUnitsPassed(c);
     h += '<section class="unit-block final-block"><div class="unit-head"><span class="step-num">★</span><div><h3>' + esc(T.finalQuiz) + '</h3><p>' + esc(isEn ? 'Covers all three units.' : 'على الوحدات التلاتة كلها.') + '</p></div></div>';
     h += '<div class="lesson-row is-quiz' + (fPass ? ' is-done' : '') + '"><span class="lr-ico">' + (fPass ? '✓' : '★') + '</span><span class="lr-main"><b>' + esc(T.finalQuiz) + '</b><i>' + (fPass ? esc(T.passedTag) : fOpen ? esc(T.ready) : esc(T.locked)) + '</i></span>' +
-      (fOpen ? '<a class="lr-go" href="quiz.html?c=' + esc(c.slug) + '&q=final">' + esc(fPass ? T.openCourse : T.ready) + '</a>' : '<span class="lr-go is-locked">' + esc(T.locked) + '</span>') + '</div></section>';
+      (fOpen ? '<a class="lr-go" href="quiz.html?c=' + esc(c.slug) + '&q=final">' + esc(fPass ? T.openCourse : T.ready) + '</a>' : '<span class="lr-go is-locked" aria-label="' + esc(T.locked) + '" title="' + esc(T.locked) + '">&#128274;</span>') + '</div></section>';
     root.innerHTML = h;
   }
 
@@ -363,8 +363,12 @@
     var label = isFinal ? T.finalQuiz : (T.unitQuiz + ' ' + num(unit ? unit.n : ''));
     document.title = label + ' | ' + t(c.title) + ' | ' + (isEn ? 'She Is Energy' : 'هي طاقة');
 
-    if (!isEnrolled(c.slug) || !qs.length) {
+    if (!isEnrolled(c.slug)) {
       root.innerHTML = '<div class="panel notice"><h2>' + esc(T.notEnrolled) + '</h2><p>' + esc(T.regFirst) + '</p><div class="cat-foot"><a class="btn btn-solid" href="courses.html">' + esc(T.browse) + '</a></div></div>';
+      return;
+    }
+    if (!qs.length) {
+      root.innerHTML = '<div class="panel notice"><h2>' + esc(T.quizMissing) + '</h2><div class="cat-foot"><a class="btn btn-solid" href="course.html?c=' + esc(c.slug) + '">' + esc(T.backCourse) + '</a></div></div>';
       return;
     }
     var open = isFinal ? allUnitsPassed(c) : (unit && unitAllDone(c, unit));
