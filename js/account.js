@@ -60,7 +60,7 @@
     sb.auth.signOut().then(function(){
       croot.innerHTML='<h3 style="margin-top:0"></h3><p style="font-weight:500"></p><a class="btn btn-solid" href="login.html"></a>';
       croot.querySelector('h3').textContent=isEn?'Your email is confirmed ✓':'اتأكد إيميلك ✓';
-      croot.querySelector('p').textContent=isEn?'Now log in with the email/username and password you signed up with.':'دلوقتي سجلي دخولك بالإيميل/اليوزرنيم والباسورد اللي اتسجلتي بيهم.';
+      croot.querySelector('p').textContent=isEn?'Now log in with the email and password you signed up with.':'دلوقتي سجلي دخولك بالإيميل والباسورد اللي اتسجلتي بيهم.';
       croot.querySelector('.btn').textContent=isEn?'Log in':'تسجيل الدخول';
     });
   }

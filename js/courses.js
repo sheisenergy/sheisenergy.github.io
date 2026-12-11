@@ -188,7 +188,7 @@
   function renderCatalogue() {
     var root = $('courseCatalogue');
     if (!root) return;
-    root.innerHTML = '<div class="cat-grid">' + COURSES.map(card).join('') + '</div>';
+    root.innerHTML = '<div class="cat-grid">' + COURSES.filter(function(c){return c.units&&c.units.length;}).map(card).join('') + '</div>';
     Array.prototype.forEach.call(root.querySelectorAll('[data-reg]'), function (b) {
       b.addEventListener('click', function () { register(b.getAttribute('data-reg'), b); });
     });
