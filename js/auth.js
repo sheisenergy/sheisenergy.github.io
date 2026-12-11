@@ -12,6 +12,8 @@
     removeItem:function(k){try{localStorage.removeItem(k);sessionStorage.removeItem(k);}catch(e){}}
   };
   var sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{storage:storageAdapter,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+  // where to go after login: a relative page from ?next=, never an external URL
+  function nextTarget(){try{var n=new URLSearchParams(location.search).get('next');if(!n)return null;if(!/^[A-Za-z0-9_\-]+\.html(\?[A-Za-z0-9_=&%\-\.]*)?$/.test(n))return null;return n;}catch(e){return null;}}
   var ADMIN_EMAILS=['janafarag895@gmail.com','muhamadruhoma@gmail.com'];
   var isEn=location.pathname.indexOf('/en/')!==-1;
   var T=isEn?{
@@ -67,7 +69,7 @@
 
   function render(session){
     checkGhost(session);
-    if(session&&session.user&&(document.getElementById('identifier')||document.getElementById('username'))){location.href='platform.html';return;}
+    if(session&&session.user&&(document.getElementById('identifier')||document.getElementById('username'))){location.href=nextTarget()||'platform.html';return;}
     var slot=document.getElementById('navAuth');
     if(slot){
       if(session&&session.user){
@@ -254,7 +256,7 @@
             if(m.indexOf('email not confirmed')!==-1)return fail(T.unconfirmed);
             return fail(T.generic);
           }
-          location.href='platform.html';
+          location.href=nextTarget()||'platform.html';
         });
       }
       if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(idf))return fail(T.bademail);

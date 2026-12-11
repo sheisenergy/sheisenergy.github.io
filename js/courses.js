@@ -147,7 +147,7 @@
     window.sbClient.rpc('enroll_course', { p_slug: slug }).then(function (r) {
       if (r.error) { btn.disabled = false; alert(T.loadErr); return; }
       if (state.enrolled.indexOf(slug) === -1) state.enrolled.push(slug);
-      location.href = 'profile.html';
+      location.href = 'course.html?c=' + encodeURIComponent(slug);
     });
   }
   function complete(slug, id, btn) {

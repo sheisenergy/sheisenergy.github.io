@@ -71,7 +71,7 @@
   }
   function loginPrompt(){
     return '<div class="cm-box cm-join"><p class="cm-note">'+T.join+'</p>'+
-      '<a class="btn btn-solid cm-btn" href="'+(isEn?'../login.html':'login.html')+'">'+T.joinBtn+'</a></div>';
+      '<a class="btn btn-solid cm-btn" href="'+(isEn?'login.html':'login.html')+'">'+T.joinBtn+'</a></div>';
   }
   function loadNames(ids){
     var miss=ids.filter(function(i){return i&&!names[i];});
@@ -541,7 +541,7 @@
           return '<a class="cm-tile" href="'+href+'" style="--tile-h:'+hue+'"><span>'+esc(words)+'</span></a>';
         }).join('');
         el.innerHTML=head+'<div class="cm-grid">'+tiles+'</div>'+
-          '<div class="cm-morewrap"><a class="btn btn-outline cm-btn" href="'+(isEn?'../posts.html':'posts.html')+'?u='+encodeURIComponent(id)+'">'+T.seeAll+'</a></div>';
+          '<div class="cm-morewrap"><a class="btn btn-outline cm-btn" href="'+(isEn?'posts.html':'posts.html')+'?u='+encodeURIComponent(id)+'">'+T.seeAll+'</a></div>';
       });
     };
     if(uid){go(uid);return;}
