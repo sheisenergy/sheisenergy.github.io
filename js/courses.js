@@ -459,6 +459,8 @@
       else if (page === 'lesson') renderLesson(q.get('c'), q.get('l'));
       else if (page === 'profile') renderProfileCourses();
       else if (page === 'quiz') renderQuizPage(q.get('c'), q.get('q') || 'final');
+    }).catch(function () {
+      if (holder) holder.innerHTML = '<div class="panel notice"><h2>' + esc(T.loadErr) + '</h2></div>';
     });
     // البروفايل بيتبني بعد ما account.js يخلص
     if (page === 'profile') {
