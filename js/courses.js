@@ -24,7 +24,7 @@
     quizRetry: 'Not enough to pass. Review the lesson and try again.',
     contactUs: 'Talk to us', lessonDoneTag: 'Lesson complete', lessonNotDone: 'Lesson not complete',
     lessonOpenHint: 'Pass the lesson quiz and the next lesson opens.', attempted: 'Attempt used',
-    triesLeft1: '1 attempt left.', triesLeft2: '2 attempts left.', triesOver: 'Your attempts are used up',
+    goProfile: 'Go to my profile', unitLockedTitle: 'This unit is still locked', unitLockedBody: 'A unit opens after you pass the previous unit quiz.', triesLeft1: '1 attempt left.', triesLeft2: '2 attempts left.', triesOver: 'Your attempts are used up',
     triesOverBody: 'This quiz allows two attempts, and both are used without reaching the pass mark.',
     quizCorrectOnly: 'The correct answers are marked below.', retryBtn: 'Try again', quizScore: 'Your score', quizRight: 'Correct', quizWrong: 'Not quite',
     quizFirst: 'Answer the quiz first', sources: 'Sources', quizNeedAll: 'Answer every question first',
@@ -55,7 +55,7 @@
     quizRetry: 'الدرجة مش كفاية للنجاح. راجعي الدرس وجرّبي تاني.',
     contactUs: 'كلّمينا', lessonDoneTag: 'الدرس مكتمل', lessonNotDone: 'الدرس مش مكتمل',
     lessonOpenHint: 'حلّي اختبار الدرس، ولما تعدّي يتفتح اللي بعده.', attempted: 'اتحل',
-    triesLeft1: 'فاضلك محاولة واحدة.', triesLeft2: 'فاضلك محاولتين.', triesOver: 'خلصت محاولاتك',
+    goProfile: 'روحي للبروفايل', unitLockedTitle: 'الوحدة دي لسه مقفولة', unitLockedBody: 'الوحدة بتفتح بعد ما تعدّي اختبار الوحدة اللي قبلها.', triesLeft1: 'فاضلك محاولة واحدة.', triesLeft2: 'فاضلك محاولتين.', triesOver: 'خلصت محاولاتك',
     triesOverBody: 'الاختبار ده بيتحل مرتين، وخلصت المحاولتين من غير ما توصلي للدرجة المطلوبة.',
     quizCorrectOnly: 'الإجابات الصح معلّمة تحت.', retryBtn: 'جرّبي تاني', quizScore: 'نتيجتك', quizRight: 'صح', quizWrong: 'غلط',
     quizFirst: 'جاوبي على الاختبار الأول', sources: 'المصادر', quizNeedAll: 'جاوبي على كل الأسئلة الأول',
@@ -126,7 +126,14 @@
   function isDone(slug, id) { return state.done.indexOf(slug + '|' + id) !== -1; }
   function progress(c) {
     var all = allLessons(c), n = all.filter(function (l) { return isDone(c.slug, l.id); }).length;
-    return { done: n, total: all.length, pct: all.length ? Math.round(n * 100 / all.length) : 0 };
+    var unitsPassed = 0;
+    c.units.forEach(function (u) { if (isDone(c.slug, 'quiz-u' + u.n)) unitsPassed++; });
+    var finalPassed = isDone(c.slug, 'quiz-final') ? 1 : 0;
+    var total = all.length + c.units.length + 1;
+    var done = n + unitsPassed + finalPassed;
+    var pct = total ? Math.round(done * 100 / total) : 0;
+    if (!finalPassed) pct = Math.min(pct, 99);
+    return { done: done, total: total, pct: pct };
   }
   function lockOf(c, id) {
     var all = allLessons(c), idx = -1, i;
@@ -274,6 +281,17 @@
       root.innerHTML = '<div class="panel notice"><h2>' + esc(T.notEnrolled) + '</h2><p>' + esc(T.regFirst) + '</p><div class="cat-foot"><a class="btn btn-solid" href="course.html?c=' + esc(c.slug) + '">' + esc(T.openCourse) + '</a></div></div>';
       return;
     }
+    var lUnit = unitOfLesson(c, l.id), unitBlocked = null;
+    if (lUnit) {
+      var li = c.units.indexOf(lUnit);
+      if (li > 0 && !quizPassed(c.slug, 'u' + c.units[li - 1].n)) unitBlocked = c.units[li - 1];
+    }
+    if (unitBlocked) {
+      root.innerHTML = '<div class="panel notice"><h2>' + esc(T.unitLockedTitle) + '</h2><p>' + esc(T.unitLockedBody) + '</p>' +
+        '<div class="cat-foot"><a class="btn btn-solid" href="quiz.html?c=' + esc(c.slug) + '&q=u' + esc(String(unitBlocked.n)) + '">' + esc(T.unitQuiz + ' ' + num(unitBlocked.n)) + '</a>' +
+        '<a class="btn btn-outline" href="course.html?c=' + esc(c.slug) + '">' + esc(T.backCourse) + '</a></div></div>';
+      return;
+    }
     var lock = lockOf(c, l.id);
     if (lock) {
       root.innerHTML = '<div class="panel notice"><h2>' + esc(T.lockedTitle) + '</h2><p>' + esc(T.lockedBody) + '</p>' +
@@ -357,7 +375,7 @@
       if (score) { score.hidden = false; score.className = 'quiz-score is-no'; score.textContent = T.quizNeedAll; }
       return;
     }
-    var pct = Math.round(right * 100 / qs.length), pass = pct >= (c.passMark || 70);
+    var pct = Math.round(right * 100 / qs.length), pass = pct >= (c.passMark || 50);
     if (!pass) {
       if (score) { score.hidden = false; score.className = 'quiz-score is-no'; score.textContent = T.quizRetry; }
       return;
@@ -367,12 +385,36 @@
     window.sbClient.rpc('complete_lesson', { p_slug: c.slug, p_lesson: l.id }).then(function (r) {
       if (r.error) { btn.disabled = false; alert(T.loadErr); return; }
       if (state.done.indexOf(c.slug + '|' + l.id) === -1) state.done.push(c.slug + '|' + l.id);
-      location.reload();
+      location.href = afterLesson(c, l);
     });
   }
 
   // ---------- اختبارات الوحدات والاختبار النهائي: محاولتين، وتصحيح بعد النجاح ----------
   function quizPassed(slug, key) { return isDone(slug, 'quiz-' + key); }
+  function passMarkFor(c, key) { return key === 'final' ? (c.finalMark || 70) : (c.passMark || 50); }
+  function unitOfLesson(c, id) {
+    var out = null;
+    c.units.forEach(function (u) { u.lessons.forEach(function (l) { if (l.id === id) out = u; }); });
+    return out;
+  }
+  function afterLesson(c, l) {
+    var all = allLessons(c), idx = -1, i;
+    for (i = 0; i < all.length; i++) if (all[i].id === l.id) idx = i;
+    if (idx + 1 < all.length) return 'lesson.html?c=' + c.slug + '&l=' + all[idx + 1].id;
+    var u = unitOfLesson(c, l.id);
+    if (u && !quizPassed(c.slug, 'u' + u.n)) return 'quiz.html?c=' + c.slug + '&q=u' + u.n;
+    if (u) {
+      var k = c.units.indexOf(u);
+      if (k + 1 < c.units.length) return 'lesson.html?c=' + c.slug + '&l=' + c.units[k + 1].lessons[0].id;
+    }
+    return 'quiz.html?c=' + c.slug + '&q=final';
+  }
+  function afterQuiz(c, key) {
+    if (key === 'final') return 'profile.html';
+    var n = Number(key.slice(1));
+    if (c.units[n]) return 'lesson.html?c=' + c.slug + '&l=' + c.units[n].lessons[0].id;
+    return 'quiz.html?c=' + c.slug + '&q=final';
+  }
   function attemptCount(slug, key) {
     var pre = slug + '|quiztry-' + key + '-', n = 0;
     state.done.forEach(function (x) { if (x.indexOf(pre) === 0) n++; });
@@ -415,8 +457,7 @@
       return;
     }
     var passed = quizPassed(c.slug, key), tries = attemptCount(c.slug, key);
-    var head = '<nav class="crumbs"><a href="courses.html">' + esc(isEn ? 'Courses' : 'الكورسات') + '</a><span>/</span><a href="course.html?c=' + esc(c.slug) + '">' + esc(t(c.title)) + '</a><span>/</span><span>' + esc(label) + '</span></nav>';
-    head += '<h1 class="lesson-h1">' + esc(label) + '</h1>';
+    var head = '<h1 class="lesson-h1">' + esc(label) + '</h1>';
     if (passed) {
       root.innerHTML = head + '<div class="panel notice quiz-passed"><b>' + esc(T.quizAlreadyPassed) + '</b><p>' + esc(isFinal ? T.finalPassed : T.unitPassed) + '</p>' +
         '<div class="cat-foot"><a class="btn btn-solid" href="course.html?c=' + esc(c.slug) + '">' + esc(T.backCourse) + '</a></div></div>';
@@ -429,8 +470,7 @@
       return;
     }
     var h = head;
-    h += '<p class="quiz-intro">' + esc(T.quizIntro2) + ' ' + esc(T.quizPassRule.replace('{n}', num(c.passMark || 70))) + ' ' +
-      esc((MAX_TRIES - tries === 1 ? T.triesLeft1 : T.triesLeft2)) + '</p>';
+    if (unit) h += '<p class="quiz-unit-name">' + esc(t(unit.title)) + '</p>';
     h += '<section class="lesson-quiz" id="lessonQuiz">';
     qs.forEach(function (q, qi) {
       h += '<div class="quiz-q" data-q="' + qi + '"><p class="qq-text"><span class="qq-num">' + num(qi + 1) + '</span>' + esc(t(q.q)) + '</p><div class="qq-opts">';
@@ -463,7 +503,7 @@
     btn.disabled = true;
     Array.prototype.forEach.call(document.querySelectorAll('#lessonQuiz input'), function (i) { i.disabled = true; });
     var pct = Math.round(right * 100 / els.length);
-    var pass = pct >= (c.passMark || 70);
+    var pass = pct >= passMarkFor(c, key);
     var tries = attemptCount(c.slug, key) + 1;
     recordAttempt(c.slug, key, tries).then(function () {
       if (pass) {
@@ -516,7 +556,8 @@
     var left = MAX_TRIES - tries === 1 ? T.triesLeft1 : T.triesLeft2;
     if (pass) {
       box.innerHTML = '<b>' + esc(isFinal ? T.finalPassed : T.unitPassed) + '</b><p class="is-ok-line">' + esc(result) + '</p>' +
-        '<div class="cat-foot"><a class="btn btn-solid" href="course.html?c=' + esc(c.slug) + '">' + esc(T.backCourse) + '</a></div>';
+        '<div class="cat-foot"><a class="btn btn-solid" href="' + esc(afterQuiz(c, key)) + '">' + esc(isFinal ? T.goProfile : T.next) + '</a>' +
+        '<a class="btn btn-outline" href="course.html?c=' + esc(c.slug) + '">' + esc(T.backCourse) + '</a></div>';
     } else if (tries < MAX_TRIES) {
       box.innerHTML = '<b>' + esc(T.quizCorrectOnly) + '</b><p class="is-no-line">' + esc(result) + '</p><p>' + esc(left) + '</p>' +
         '<div class="cat-foot"><button type="button" class="btn btn-solid" id="retryQuiz">' + esc(T.retryBtn) + '</button>' +
