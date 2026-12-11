@@ -16,7 +16,10 @@
     noCourses: 'No courses in your profile yet.', browse: 'See the courses', loadErr: 'Something went wrong, try again.',
     unitWord: 'Unit', video: 'Intro video', taskTitle: 'Practical task', quiz: 'Unit quiz',
     finished: 'Course completed', lessonsDone: 'lessons completed', notEnrolled: 'You are not registered in this course yet.',
-    regFirst: 'Register first, then the content opens from your profile.'
+    regFirst: 'Register first, then the content opens from your profile.',
+    quizTitle: 'Quick quiz', quizIntro: 'Answer these before you mark the lesson complete.',
+    quizCheck: 'Check my answers', quizScore: 'Your score', quizRight: 'Correct', quizWrong: 'Not quite',
+    quizFirst: 'Answer the quiz first', sources: 'Sources', quizNeedAll: 'Answer every question first'
   } : {
     register: 'سجّلي في الكورس', registered: 'مسجّلة', goProfile: 'روحي لبروفايلي',
     openCourse: 'افتحي الكورس', soon: 'قريبًا', soonBtn: 'التسجيل هيفتح قريبًا',
@@ -31,7 +34,10 @@
     noCourses: 'لسه مفيش كورسات في بروفايلك.', browse: 'شوفي الكورسات', loadErr: 'حصلت مشكلة، جربي تاني.',
     unitWord: 'الوحدة', video: 'فيديو تعريفي', taskTitle: 'تطبيق عملي', quiz: 'اختبار الوحدة',
     finished: 'خلصتي الكورس', lessonsDone: 'دروس مكتملة', notEnrolled: 'لسه مش مسجّلة في الكورس ده.',
-    regFirst: 'سجّلي الأول، وبعدها المحتوى بيفتح من بروفايلك.'
+    regFirst: 'سجّلي الأول، وبعدها المحتوى بيفتح من بروفايلك.',
+    quizTitle: 'اختبار صغير', quizIntro: 'جاوبي على الأسئلة دي قبل ما تعلّمي الدرس كمكتمل.',
+    quizCheck: 'صحّحي إجابتي', quizScore: 'نتيجتك', quizRight: 'صح', quizWrong: 'غلط',
+    quizFirst: 'جاوبي على الاختبار الأول', sources: 'المصادر', quizNeedAll: 'جاوبي على كل الأسئلة الأول'
   };
   var AR = '٠١٢٣٤٥٦٧٨٩';
   function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return AR[+d]; }); }
@@ -81,6 +87,9 @@
     { slug: 'course-2', open: false, kicker: { ar: 'الكورس التاني', en: 'Second course' }, title: { ar: 'عنوان الكورس التاني', en: 'Second course title' }, desc: { ar: 'وصف قصير للكورس التاني. المحتوى لسه بيتجهز، فالكارت بيظهر «قريبًا».', en: 'A short description of the second course. The content is being prepared, so the card shows "coming soon".' }, level: { ar: 'مبتدئ', en: 'Beginner' }, units: [] },
     { slug: 'course-3', open: false, kicker: { ar: 'الكورس التالت', en: 'Third course' }, title: { ar: 'عنوان الكورس التالت', en: 'Third course title' }, desc: { ar: 'وصف قصير للكورس التالت. نفس الشكل، ولما المحتوى يبقى جاهز بيتفتح التسجيل.', en: 'A short description of the third course. Same shape; registration opens when the content is ready.' }, level: { ar: 'متوسط', en: 'Intermediate' }, units: [] }
   ];
+  // الكورس الحقيقي بيتحمّل من js/course-renewable.js لو موجود
+  if (window.SIE_COURSE_RENEWABLE) { COURSES[0] = window.SIE_COURSE_RENEWABLE; }
+
   function bySlug(slug) { for (var i = 0; i < COURSES.length; i++) if (COURSES[i].slug === slug) return COURSES[i]; return null; }
   function allLessons(c) { var out = []; c.units.forEach(function (u) { u.lessons.forEach(function (l) { out.push(l); }); }); return out; }
   function totalMinutes(c) { return allLessons(c).reduce(function (s, l) { return s + l.minutes; }, 0); }
@@ -210,8 +219,6 @@
           (lock ? '<span class="lr-go is-locked">' + esc(T.locked) + '</span>' : '<a class="lr-go" href="lesson.html?c=' + esc(c.slug) + '&l=' + esc(l.id) + '">' + (done ? esc(T.openCourse) : esc(T.next)) + '</a>') +
           '</div>';
       });
-      h += '<div class="lesson-row is-task"><span class="lr-ico">✎</span><span class="lr-main"><b>' + esc(T.taskTitle) + ': ' + esc(t(u.task.title)) + '</b><i>' + esc(t(u.task.lead)) + '</i></span></div>';
-      h += '<div class="lesson-row is-quiz"><span class="lr-ico">?</span><span class="lr-main"><b>' + esc(T.quiz) + ' ' + num(u.n) + '</b><i>' + num(u.quiz) + ' ' + (isEn ? 'questions' : 'أسئلة') + '</i></span></div>';
       h += '</div></section>';
     });
     root.innerHTML = h;
@@ -246,9 +253,11 @@
     h += videoBox(t(l.title));
     h += '<div class="inlesson"><b>' + esc(T.inLesson) + '</b><ul>' + t(l.will).map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul></div>';
     l.blocks.forEach(function (b) { h += '<h2 class="lesson-h2">' + esc(t(b.h)) + '</h2><p class="lesson-p">' + esc(t(b.p)) + '</p>'; });
-    h += '<div class="discuss"><b>' + esc(T.discuss) + '</b><p>' + esc(t(l.discuss)) + '</p></div>';
+    h += quizBlock(l);
+    h += sourcesBlock(l, c);
+    if (l.discuss) h += '<div class="discuss"><b>' + esc(T.discuss) + '</b><p>' + esc(t(l.discuss)) + '</p></div>';
     h += '<div class="complete-bar' + (done ? ' is-done' : '') + '"><div><b>' + esc(done ? T.completed : (isEn ? 'Finished the lesson?' : 'خلصتي الشرح؟')) + '</b><i>' + esc(done ? T.nextUnlocked : (isEn ? 'Mark it complete so the next lesson opens.' : 'علّمي الدرس كمكتمل علشان اللي بعده يتفتح.')) + '</i></div>';
-    if (!done) h += '<button type="button" class="btn btn-solid" id="doneBtn">' + esc(T.complete) + '</button>';
+    if (!done) h += '<button type="button" class="btn btn-solid" id="doneBtn" disabled>' + esc(l.quiz && l.quiz.length ? T.quizFirst : T.complete) + '</button>';
     else if (nx) h += '<a class="btn btn-solid" href="lesson.html?c=' + esc(c.slug) + '&l=' + esc(nx.id) + '">' + esc(T.next) + '</a>';
     h += '</div>';
     h += '<div class="lesson-nav">' + (idx > 0 ? '<a class="btn btn-outline" href="lesson.html?c=' + esc(c.slug) + '&l=' + esc(all[idx - 1].id) + '">' + esc(T.prev) + '</a>' : '<a class="btn btn-outline" href="course.html?c=' + esc(c.slug) + '">' + esc(T.backCourse) + '</a>') +
@@ -256,6 +265,57 @@
     root.innerHTML = h;
     var db = $('doneBtn');
     if (db) db.addEventListener('click', function () { complete(c.slug, l.id, db); });
+    var qc = $('quizCheck');
+    if (qc) qc.addEventListener('click', function () { checkQuiz(l); });
+  }
+
+  // ---------- الاختبار والمصادر ----------
+  function quizBlock(l) {
+    if (!l.quiz || !l.quiz.length) return '';
+    var h = '<section class="lesson-quiz" id="lessonQuiz"><h2 class="lesson-h2">' + esc(T.quizTitle) + '</h2><p class="quiz-intro">' + esc(T.quizIntro) + '</p>';
+    l.quiz.forEach(function (q, qi) {
+      h += '<div class="quiz-q" data-q="' + qi + '"><p class="qq-text"><span class="qq-num">' + num(qi + 1) + '</span>' + esc(t(q.q)) + '</p><div class="qq-opts">';
+      t(q.options).forEach(function (opt, oi) {
+        h += '<label class="qq-opt"><input type="radio" name="q' + qi + '" value="' + oi + '"><span>' + esc(opt) + '</span></label>';
+      });
+      h += '</div><p class="qq-fb" hidden></p></div>';
+    });
+    h += '<button type="button" class="btn btn-solid" id="quizCheck">' + esc(T.quizCheck) + '</button>';
+    h += '<p class="quiz-score" id="quizScore" hidden></p></section>';
+    return h;
+  }
+  function sourcesBlock(l, c) {
+    if (!l.sources || !l.sources.length || !c.sources) return '';
+    var h = '<section class="lesson-sources"><b>' + esc(T.sources) + '</b><ul>';
+    l.sources.forEach(function (k) {
+      var s = c.sources[k];
+      if (!s) return;
+      h += '<li><a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(isEn ? (s.labelEn || s.label) : s.label) + '</a></li>';
+    });
+    return h + '</ul></section>';
+  }
+  function checkQuiz(l) {
+    var qs = document.querySelectorAll('#lessonQuiz .quiz-q'), right = 0, answered = 0;
+    Array.prototype.forEach.call(qs, function (el, qi) {
+      var picked = el.querySelector('input:checked');
+      var fb = el.querySelector('.qq-fb');
+      if (!picked) { fb.hidden = true; return; }
+      answered++;
+      var ok = Number(picked.value) === l.quiz[qi].correct;
+      if (ok) right++;
+      el.classList.toggle('is-right', ok);
+      el.classList.toggle('is-wrong', !ok);
+      fb.hidden = false;
+      fb.textContent = (ok ? T.quizRight : T.quizWrong) + ' — ' + t(l.quiz[qi].why);
+    });
+    var score = $('quizScore');
+    if (answered < qs.length) {
+      if (score) { score.hidden = false; score.textContent = T.quizNeedAll; }
+      return;
+    }
+    if (score) { score.hidden = false; score.textContent = T.quizScore + ': ' + num(right) + ' ' + T.of + ' ' + num(qs.length); }
+    var db = $('doneBtn');
+    if (db && db.disabled) { db.disabled = false; db.textContent = T.complete; }
   }
 
   // ---------- كورساتي في البروفايل ----------

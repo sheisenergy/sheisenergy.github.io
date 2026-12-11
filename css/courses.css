@@ -124,3 +124,25 @@
 
 /* الدرس: مساحة فوق علشان الناف الثابتة */
 body > main > .section.lesson-sec{padding-top:132px}
+
+/* ---------- الاختبار والمصادر ---------- */
+.lesson-quiz{margin:30px 0 0;border-top:1px solid var(--teal-soft);padding-top:22px}
+.quiz-intro{font-size:15px;font-weight:500;opacity:.8;margin-bottom:14px}
+.quiz-q{background:var(--cream-card);border:1px solid var(--teal-soft);border-radius:14px;padding:16px 18px;margin-bottom:12px;transition:border-color .2s}
+.quiz-q.is-right{border-color:rgba(11,110,110,.55)}
+.quiz-q.is-wrong{border-color:rgba(179,55,47,.45)}
+.qq-text{font-size:16px;font-weight:700;display:flex;gap:10px;align-items:flex-start;line-height:1.7}
+.qq-num{flex:0 0 26px;height:26px;border-radius:50%;background:rgba(11,110,110,.09);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800}
+.qq-opts{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.qq-opt{display:flex;gap:10px;align-items:center;font-size:15px;font-weight:500;cursor:pointer;border:1px solid var(--teal-soft);border-radius:10px;padding:9px 12px}
+.qq-opt:hover{border-color:var(--gold)}
+.qq-opt input{accent-color:#0B6E6E;width:16px;height:16px;flex:0 0 auto}
+.qq-fb{font-size:14px;font-weight:600;margin-top:10px;color:var(--gold-dark)}
+.quiz-score{font-weight:800;font-size:15px;margin-top:12px;color:var(--gold-dark)}
+.lesson-sources{margin-top:26px;border-top:1px solid var(--teal-soft);padding-top:16px;font-size:13px}
+.lesson-sources b{display:block;margin-bottom:8px;font-weight:800}
+.lesson-sources ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+.lesson-sources li{padding-inline-start:16px;position:relative}
+.lesson-sources li::before{content:"—";position:absolute;inset-inline-start:0;opacity:.5}
+.lesson-sources a{text-decoration:underline;color:var(--gold-dark);font-weight:600;word-break:break-word}
+#doneBtn:disabled,.complete-bar .btn:disabled{opacity:.5;cursor:not-allowed}
