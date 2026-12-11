@@ -2,7 +2,7 @@
 // Same topics as the Arabic set, written from the site's own English copy.
 window.SIE_BOT = {
   lang: 'en',
-  ui: { placeholder: 'Type your question…', send: 'Send', chipHead: 'Try asking:' },
+  ui: { suggest: 'Did you mean one of these?', placeholder: 'Type your question…', send: 'Send', chipHead: 'Try asking:' },
   chips: ['about', 'signup', 'courseswhen', 'team'],
   fallback: {
     a: [
@@ -14,7 +14,11 @@ window.SIE_BOT = {
   follow: {
     time: ['when', 'what time', 'when exactly'],
     cost: ['how much', 'cost', 'price', 'paid', 'fees', 'bkam', 'bfeloos'],
-    more: ['more', 'details', 'tell me more', 'go on', 'and then']
+    more: ['more', 'details', 'tell me more', 'go on', 'and then'],
+    why: ['why'],
+    how: ['how'],
+    where: ['where'],
+    who: ['who']
   },
   intents: [
     { id:'greet', q:'Hello', k:['hello','hi','hey','good morning','good evening','salam','assalam'],
@@ -40,7 +44,7 @@ window.SIE_BOT = {
          'My name is the She Is Energy chatbot. I answer visitors from the site content itself.'],
       next:['botwhat','about'] },
 
-    { id:'botwhat', q:'Are you a bot?', k:['are you a bot','are you human','are you real','are you a robot','what are you'],
+    { id:'botwhat', q:'Are you a bot?', k:['are you a bot','are you human','are you real','are you a robot','what are you','bot','chatbot'],
       a:['I am the She Is Energy chatbot, answering with written replies from the initiative team, drawn from this site. Not a person, but I answer accurately from what I have.',
          'I am the initiative automatic helper: written answers, nothing invented. Ask me anything about the site.'],
       next:['botai','bothelp'] },
@@ -55,19 +59,22 @@ window.SIE_BOT = {
          'I am part of the initiative site, built with the She Is Energy team to help visitors.'],
       next:['team','about'] },
 
-    { id:'about', q:'What is the initiative?', k:['what is the initiative','about the initiative','what is she is energy','who are you','tell me about','what is this initiative'],
-      a:['She Is Energy is an initiative working so that Egypt\u2019s girls get their chance to enter renewable energy and achieve their ambitions in it. We raise awareness of women\u2019s rightful place in the field, provide more learning sources and resources, and look for ways to create equal opportunities in education, training and employment.',
-         'The initiative is about Egypt\u2019s girls finding their way into renewable energy: awareness of women\u2019s place in the field, more learning sources and resources, and research into equal chances in education, training and employment.'],
+    { id:'about', q:'What is the initiative?', k:['what is the initiative','about the initiative','what is she is energy','who are you','tell me about','what is this initiative','initiative','she is energy','what is this'],
+      a:[
+         'She Is Energy is an Egyptian initiative opening the renewable energy field to Egypt girls: awareness of their right to it, learning resources, and equal chances in education, training and employment.',
+         'In short: we help Egypt girls get into renewable energy through awareness, learning resources, and training and employment chances.'],
       next:['why','goals','signup'] },
 
     { id:'why', q:'Why women and energy?', k:['why women','why girls','women right','stereotype','why focus on women'],
-      a:['Because women have a fundamental right to work in this field and pursue their ambitions, beyond stereotypes. Excluding women, even partially, deprives the country of buried talents and ideas.',
-         'Diverse experience produces innovations and improvements that benefit the whole country, so the initiative links women\u2019s place in the field with support for sustainable energy.'],
+      a:[
+         'Because women have a right to work in this field and pursue their ambitions, beyond stereotypes. Excluding them, even partly, costs the country talent and ideas.',
+         'Diverse experience produces innovation that benefits the whole country, so the initiative ties women place in the field to sustainable energy.'],
       next:['goals','about','beliefs'] },
 
     { id:'beliefs', q:'What do you believe?', k:['what do you believe','your values','your message','mission'],
-      a:['We believe women have a fundamental right to work in renewable energy and pursue their ambitions, and that excluding them, even partially, deprives the country of buried talents and ideas.',
-         'We believe diverse experience produces innovations and improvements that benefit the whole country. That is not sentiment, it is an investment in the country.'],
+      a:[
+         'We believe women have a right to work in renewable energy, and that excluding them, even partly, costs the country talent and ideas.',
+         'We believe diverse experience produces innovation for the whole country. That is not sentiment, it is an investment.'],
       next:['goals','why'] },
 
     { id:'goals', q:'What are your goals?', k:['goals','your goal','un goals','sdg','sustainable development'],
@@ -86,8 +93,9 @@ window.SIE_BOT = {
       next:['goals','whatisrenewable'] },
 
     { id:'whatwedo', q:'What do you actually do?', k:['what do you do','activities','what you offer','your work'],
-      a:['We raise awareness of women\u2019s rightful place in the field, provide more learning sources and resources, and look for ways to create equal opportunities in education, training and employment across renewable energy.',
-         'Three things: awareness of women\u2019s place in the field, more learning sources and resources, and research into equal chances in education, training and employment.'],
+      a:[
+         'Three things: awareness of women rightful place in the field, more learning resources, and equal chances in education, training and employment.',
+         'Our work: awareness of women place in the field, more learning resources, and equal chances in education, training and employment.'],
       next:['platform','courseswhen','community'] },
 
     { id:'newinitiative', q:'When did the initiative start?', k:['when did it start','is it new','how old is the initiative','just started'],
@@ -100,20 +108,21 @@ window.SIE_BOT = {
          'We are an initiative in Egypt, and everything reaches us online: the site, the email, and the initiative accounts.'],
       next:['contact','online'] },
 
-    { id:'free', q:'Does it cost anything?', k:['cost','free','price','pay','fees','money','subscription','charge','courses free','how much','course cost','course price'],
+    { id:'free', q:'Does it cost anything?', k:['cost','free','price','pay','fees','money','subscription','charge','courses free','how much','course cost','course price','free','cost money','paid'],
       a:['There are no fees to sign up or to use the site, and the initiative is a community initiative, not a business.',
          'It is free: signing up, the site and the community cost nothing. All we ask is that you join in and learn.'],
       next:['signup','courseswhen'] },
 
-    { id:'team', q:'Who is behind the initiative?', k:['who is behind','the team','founder','who made it','who runs it'],
+    { id:'team', q:'Who is behind the initiative?', k:['who is behind','the team','founder','who made it','who runs it','who runs','who runs this','runs it','who is behind it'],
       a:['She Is Energy is a community initiative run by a volunteer team. For anything about the team or a partnership, message us and we will answer.',
          'A volunteer team runs the initiative, and all official contact goes through the channels on the contact page.'],
       link:{ lead:'Every contact route is on', t:'the contact page', href:'contact.html' },
       next:['volunteer','about'] },
 
     { id:'audience', q:'Is it only for girls?', k:['only for girls','only women','boys','can men join','who can join','for men'],
-      a:['The initiative is aimed at Egypt\u2019s girls, because it works on their chance to enter renewable energy. The site and the community are open to anyone interested in following and learning.',
-         'The focus is on Egypt\u2019s girls, because that is the heart of the initiative. Anyone interested in the field can still read the site and follow the accounts.'],
+      a:[
+         'It is aimed at Egypt girls, since that is the heart of it. The site and community are open to anyone interested in following and learning.',
+         'The focus is Egypt girls. Anyone interested in the field can still read the site and follow the accounts.'],
       next:['about','signup'] },
 
     { id:'age', q:'Is there an age limit?', k:['age limit','how old','too young','too old','minimum age'],
@@ -141,9 +150,10 @@ window.SIE_BOT = {
          'Partnerships go through the initiative team. Send us the details of your idea at the official email.'],
       next:['contact','team'] },
 
-    { id:'contact', q:'How can I reach you?', k:['contact','how do i contact','phone number','call you'],
-      a:['The official email is she.is.energy.info@gmail.com, Instagram @she.is.energy_, Facebook She is Energy, YouTube @SheIsEnergy, and the WhatsApp community. There are no phone numbers.',
-         'Every route is official: email, Instagram, Facebook, YouTube and the WhatsApp community. There are no phone numbers.'],
+    { id:'contact', q:'How can I reach you?', k:['contact','how do i contact','phone number','call you','contact'],
+      a:[
+         'Official email: she.is.energy.info@gmail.com, Instagram @she.is.energy_, Facebook, YouTube and the WhatsApp community. No phone numbers.',
+         'Every route is official: email, Instagram, Facebook, YouTube and the WhatsApp community. No phone numbers.'],
       link:{ lead:'All the links are on', t:'the contact page', href:'contact.html' },
       next:['emailofficial','social'] },
 
@@ -201,9 +211,10 @@ window.SIE_BOT = {
       a:['What is coming: the courses with their parts, quizzes and certificates, and the smart version of the chatbot that will answer from the course content.',
          'We are working on the courses and on the smart chatbot, and the community is live and growing now.'],
       next:['courseswhen','botfuture'] }
-    ,{ id:'signup', q:'How do I sign up?', k:['sign up','signup','create an account','register','join','how do i join','new account'],
-      a:['Use the sign-up button at the top: a username (English letters, numbers and _ only, 3 to 20 characters), an email, and a password of at least 8 characters with at least one letter and one number. We then send a confirmation link to your email, and you open it before your first login.',
-         'Sign up from the button at the top: username, email and password, agree to the privacy policy, then open the confirmation link we send to your email before you log in.'],
+    ,{ id:'signup', q:'How do I sign up?', k:['sign up','signup','create an account','register','join','how do i join','new account','sign up','signup','account'],
+      a:[
+         'Use the sign-up button at the top: username, email, and a password of at least 8 characters with a letter and a number. Then open the confirmation link we send before your first login.',
+         'Sign up with a username, an email and a password, agree to the privacy policy, then open the confirmation link before you log in.'],
       fu:{ more:'verify' },
       next:['usernamerules','passwordrules','verify'] },
 
@@ -217,9 +228,10 @@ window.SIE_BOT = {
          '8 characters or more with at least one letter and one number. If you forget it, there is a reset link to your email.'],
       next:['signup','forgot'] },
 
-    { id:'verify', q:'My confirmation email never came', k:['confirmation email','verify email','did not get the email','no email','spam','confirmation link','didnt arrive'],
-      a:['The confirmation link goes to the email you signed up with, and you open it before your first login. If you cannot find it, check your spam or promotions folder, and if it is still missing let us know and we will look into it.',
-         'The confirmation goes to the email you used. If it is not in your inbox, check spam. If it is still missing, send us a message.'],
+    { id:'verify', q:'My confirmation email never came', k:['confirmation email','verify email','did not get the email','no email','spam','confirmation link','didnt arrive','confirmation email','verify email','email confirmation'],
+      a:[
+         'The confirmation link goes to the email you signed up with, and you open it before your first login. If it is missing, check spam, then message us.',
+         'The confirmation goes to your email. Check spam if you cannot find it, and send us a message if it is still missing.'],
       fu:{ more:'login' },
       link:{ lead:'You can also reach us from', t:'the contact page', href:'contact.html' },
       next:['login','forgot'] },
@@ -284,9 +296,10 @@ window.SIE_BOT = {
          'To delete the account permanently, message us from the email you registered with and we will remove the account and everything tied to it.'],
       next:['privacy','contact'] },
 
-    { id:'privacy', q:'What happens to my data?', k:['privacy','my data','what do you store','privacy policy','data'],
-      a:['We collect your username, email and password, and the password is stored encrypted with Supabase so nobody on the team can read it. Your email is not shown to other members, and there is no marketing email and no selling of data.',
-         'The data: your username, your email, the encrypted password, and anything you write or upload yourself. No ads, no ad tracking and no selling of data.'],
+    { id:'privacy', q:'What happens to my data?', k:['privacy','my data','what do you store','privacy policy','data','privacy','my data'],
+      a:[
+         'We collect your username, email and password. The password is stored encrypted and nobody on the team can read it, your email is not shown to members, and there are no ads and no selling of data.',
+         'Your data: username, email, the encrypted password, and anything you write or upload. No ads, no ad tracking, no selling of data.'],
       link:{ lead:'The details are in', t:'the privacy policy', href:'privacy.html' },
       next:['emailvisible','datastorage','deleteaccount'] },
 
@@ -317,8 +330,9 @@ window.SIE_BOT = {
 
     { id:'courseswhen', q:'When are the courses?', k:['when are the courses','when courses','courses coming','the courses','courses','course','no courses'],
       grp:'courses', fu:{ cost:'free', more:'coursestructure' },
-      a:['The courses are still being prepared, which is why the site still marks them as coming soon. The community is live now, and when the courses open we will announce it on the site and our official accounts.',
-         'The courses are in preparation. The community is live now, and the announcement will be on the site and the initiative accounts.'],
+      a:[
+         'The courses are still being prepared. The community is live now, and we will announce the launch on the site and our accounts.',
+         'The courses are in preparation. The announcement will be on the site and the initiative accounts.'],
       next:['coursestructure','certific','community'] },
 
     { id:'coursestructure', q:'What does a course look like?', k:['course structure','how is a course','how many parts','parts','three parts','modules'],
@@ -327,7 +341,7 @@ window.SIE_BOT = {
          'A course is 3 parts: learn a part, apply it practically, and test yourself before moving to the next one.'],
       next:['certific','practical','quizzes'] },
 
-    { id:'certific', q:'Is there a certificate?', k:['certificate','certification','70'],
+    { id:'certific', q:'Is there a certificate?', k:['certificate','certification','70','certificat','certificate for','get a certificate'],
       grp:'courses', fu:{ more:'certifhow', time:'courseswhen', cost:'free' },
       a:['Score above 70% across the course quizzes and the course certificate is yours.',
          'Yes, and the condition is that your total across the quizzes is above 70%.'],
@@ -341,8 +355,9 @@ window.SIE_BOT = {
 
     { id:'coursetopics', q:'What are the courses about?', k:['what are the courses about','course topics','topics','course content','course about'],
       grp:'courses', fu:{ time:'courseswhen', more:'coursestructure' },
-      a:['One example of our topics: a course on how to cut your energy consumption, one topic, practical, and useful in your daily life. The rest of the topics and the content are being prepared by the initiative team.',
-         'The topics are built around practical things, and the first published example is cutting energy consumption. The content itself comes from the initiative team and is still being prepared.'],
+      a:[
+         'The first announced topic is a course on cutting your energy use, practical and useful day to day. The rest are being prepared by the team.',
+         'The topics are practical, and the first published example is cutting energy use. The content comes from the initiative team and is still being prepared.'],
       next:['courseswhen','saveenergy','coursestructure'] },
 
     { id:'courseduration', q:'How long is a course?', k:['course duration','how long','how many hours'],
@@ -411,7 +426,7 @@ window.SIE_BOT = {
          'The example on the site: a course on cutting energy consumption, practical and tied to your daily life.'],
       next:['saveenergy','courseswhen'] },
 
-    { id:'community', q:'What is the community?', k:['community','posts','comments','share with others'],
+    { id:'community', q:'What is the community?', k:['community','posts','comments','share with others','community'],
       a:['The community is where learners share with each other: posts, comments and chat, asking questions and answering one another. It shows to signed-in members.',
          'In the community you share what you learn, ask questions and comment on other members posts. Access is for registered members.'],
       next:['post','visibility','signup'] },
@@ -498,7 +513,7 @@ window.SIE_BOT = {
          'Renewable means the source does not run out: sun, wind, water and heat from inside the earth, unlike limited fossil fuel.'],
       next:['types','solar','wind'] },
 
-    { id:'types', q:'What types are there?', k:['types of energy','kinds of renewable','what types'],
+    { id:'types', q:'What types are there?', k:['types of energy','kinds of renewable','what types','energy types','renewable types','types'],
       a:['The main types: solar, wind, hydro, biomass and geothermal.',
          'The basics: solar, wind, hydro, biomass and geothermal, each with its own uses.'],
       next:['solar','wind','hydro'] },
@@ -544,8 +559,9 @@ window.SIE_BOT = {
       next:['jobs','study'] },
 
     { id:'jobs', q:'Are there jobs in the field?', k:['jobs','job','get a job','work in the field','careers','employment'],
-      a:['Renewable energy has many areas: installation and maintenance, system design, data analysis and project management. The initiative aims to widen training and employment chances for women in it.',
-         'The opportunities are varied (technical, engineering, administrative), and the initiative wants them to be equal for women.'],
+      a:[
+         'The field has installation and maintenance, system design, data analysis and project management. The initiative works on widening training and employment chances for women in it.',
+         'The chances are varied, technical and engineering and administrative, and the initiative wants them equal for women.'],
       next:['study','whatwedo'] },
 
     { id:'study', q:'What should I study to enter the field?', k:['what to study','learn what','how to enter the field','where to start'],
@@ -578,6 +594,278 @@ window.SIE_BOT = {
          'Sorry something is not right. If you can share the details, I can point you to the right place or to the team.'],
       link:{ lead:'You can also reach us from', t:'the contact page', href:'contact.html' },
       next:['botwrong','contact'] }
+,
 
+    { id:'founder', q:'Who founded the initiative?', k:['who founded','founder','who started it','who made it'],
+      a:['The site does not name the founders. What it does say is that a volunteer team runs the initiative. If you need names or official details, the official email is the route.',
+         'No names are published on the site. What is published is that She Is Energy is a community initiative with a volunteer team, and the team can answer founding questions by email.'],
+      next:['team','contact'] },
+
+    { id:'startwhen', q:'When did the initiative start?', k:['when did it start','founded when','how old is the initiative','start date'],
+      a:['No date is written on the site. What is clear is that the initiative is still at the beginning and the community grows day by day.',
+         'The site does not publish a start date. It describes a young initiative that is still growing, and the timing details are not published.'],
+      next:['newinitiative','about'] },
+
+    { id:'ngo', q:'Is the initiative a registered organisation?', k:['registered','ngo','licensed','is it official'],
+      a:[
+         'The site calls it a community initiative and says nothing about formal registration. If you need that for a collaboration, ask the team at the official email.',
+         'Nothing about formal registration is published. The site describes a community initiative working on Egypt girls chances in renewable energy.'],
+      next:['team','contact'] },
+
+    { id:'internships', q:'Are there internships?', k:['internship','training program','internships','training'],
+      a:['No internship programme is published on the site. What it does say is that training is part of the initiative goal, and the courses are the part being prepared now.',
+         'The site talks about opportunities in training and employment as a goal, but no separate training programme is announced. The courses are what is coming.'],
+      next:['jobs','courseswhen'] },
+
+    { id:'events', q:'Are there events or meetups?', k:['events','meetups','webinar','workshops'],
+      a:['No events or meetup dates are announced on the site, and everything runs online. Anything new is announced on the site and the initiative accounts.',
+         'No scheduled meetups are published. The initiative is online, and announcements go out on the site and the official accounts.'],
+      next:['news','online'] },
+
+    { id:'menjoin', q:'Can men join?', k:['can men','men join','boys','is it only for girls'],
+      a:['The initiative is aimed at Egypt girls and that is its heart, but the site and the community are open to anyone interested in following and learning.',
+         'The focus is on Egypt girls. Anyone interested in the field can still read the site and follow the accounts.'],
+      next:['audience','signup'] },
+
+    { id:'donate', q:'Can I donate?', k:['donate','donation','support you financially'],
+      a:['There is no donation option on the site. If you would like to support the initiative, the official email is the route to talk to the team.',
+         'The site does not ask for donations and there is no donate button. Support or collaboration is discussed with the team at the official email.'],
+      next:['partner','contact'] },
+
+    { id:'newsletter', q:'Is there a newsletter?', k:['newsletter','subscribe to email','mailing list'],
+      a:['There is no newsletter on the site. Announcements go out on the site and the initiative accounts, and the only emails an account gets are confirmation and password reset.',
+         'There is no newsletter subscription. You follow through the site or the initiative accounts, and there is no marketing email.'],
+      next:['news','social'] },
+
+    { id:'waitinglist', q:'Is there a waiting list for the courses?', k:['waiting list','waitlist','reserve a place','hold my place'],
+      a:['No waiting list is announced. What you can do is create an account and follow the site and accounts, and the launch will be announced.',
+         'Places in the courses cannot be reserved yet. Registration opens when the courses launch, announced on the site and the initiative accounts.'],
+      next:['courseregister','news'] },
+
+    { id:'accessibility', q:'Does the site work with a screen reader?', k:['screen reader','accessibility','visually impaired','blind'],
+      a:['The site says nothing about screen reader support or accessibility. If something is getting in your way, message the team at the official email and they will look at it.',
+         'The site does not describe accessibility details. Tell me what is not working for you, and the team at the official email can follow it up.'],
+      next:['contact'] },
+
+    { id:'browsers', q:'Which browser should I use?', k:['browser','chrome','safari','firefox','which browser'],
+      a:['The site does not publish a browser list. Try a current browser, and if something does not show, update it or try another one; if it still fails, message the team.',
+         'No particular browser is required. If something looks wrong on your device, message us at the official email with the browser and device.'],
+      next:['contact','mobileweb'] },
+
+    { id:'offline', q:'Does the site work offline?', k:['offline','without internet','no internet'],
+      a:['No, the site needs an internet connection to open, and so do the courses and the community.',
+         'The site is fully online and needs a connection.'],
+      next:['online','mobileweb'] },
+
+    { id:'emailtaken', q:'My email is already registered', k:['email already','already registered','already in use','email taken'],
+      a:[
+         'If the email is already registered, an account exists with it. Try the forgot-password page, and message the team if you do not remember signing up.',
+         'One email holds one account. Use forgot password if the account is yours, and message us if it is not.'],
+      next:['forgot','login'] },
+
+    { id:'usernametaken', q:'My username is taken', k:['username taken','taken username','name is taken'],
+      a:['Try a different username, it has to be unique. The rules are English letters, numbers and _ from 3 to 20 characters.',
+         'If the name is taken, change it and finish signing up. The name is 3 to 20 characters, English letters, numbers and _ only.'],
+      next:['usernamerules','signup'] },
+
+    { id:'forgotusername', q:'I forgot my username', k:['forgot username','lost my username','do not remember my username'],
+      a:['The username is not included in the reset link, and the site has no separate username recovery. Message the team from the email on your account and they will help.',
+         'There is no username recovery on the site. Send a message from the email you registered with and we will help.'],
+      next:['forgot','contact'] },
+
+    { id:'twoaccounts', q:'Can I have two accounts?', k:['two accounts','second account','more than one account'],
+      a:['The site says nothing about multiple accounts, and each email holds one account. If you need a second account for a specific reason, ask the team at the official email.',
+         'Nothing on the site covers multiple accounts. Any special case is handled with the team at the official email.'],
+      next:['signup','contact'] },
+
+    { id:'sessions', q:'I am signed in on another device', k:['signed in elsewhere','other device','another device','session'],
+      a:['Your login session is kept in the browser on the device you signed in from, and it clears when you log out on that device.',
+         'Signing in is tied to a browser session, and it ends when you log out from the profile page.'],
+      next:['logout','remember'] },
+
+    { id:'terms', q:'Are there terms of use?', k:['terms of use','terms and conditions','terms'],
+      a:['The site publishes a privacy policy, and there is no separate terms of use page. The team can answer terms questions at the official email.',
+         'What the site publishes is the privacy policy. If you need terms of use, message the team at the official email.'],
+      next:['privacy','contact'] },
+
+    { id:'editpost', q:'Can I edit a post after posting?', k:['edit post','edit my post','change a post'],
+      a:['You can delete a post with a confirmation, but the site does not mention editing a post after it goes up. Delete it and post again if you need a change.',
+         'Editing a post is not described on the site. What you can do is delete your own post after confirming, then post the new version.'],
+      next:['deletepost','post'] },
+
+    { id:'video', q:'Can I post a video?', k:['upload video','post a video','video in a post'],
+      a:['Images only, up to 4 per post. There is no video upload on the site.',
+         'A post takes images, up to 4. Video is not one of the options.'],
+      next:['images','post'] },
+
+    { id:'privatemessage', q:'Can I send someone a private message?', k:['private message','dm','direct message'],
+      a:['There are no private messages in the community. What exists is posts, comments and a public chat that resets every day.',
+         'The community has posts, comments and one public chat. Nothing private between members.'],
+      next:['community','chatroom'] },
+
+    { id:'follow', q:'Can I follow a member?', k:['follow someone','follow a member','following'],
+      a:['There is no follow button for members. You see their posts in the community and comment on them.',
+         'Following is not a feature. What exists is posts, comments and the public chat.'],
+      next:['community','post'] },
+
+    { id:'moderation', q:'Who moderates the community?', k:['moderate','moderator','who runs the community'],
+      a:['The site admin manages the community. If you see something abusive, send it to the official email.',
+         'Moderation sits with the admin who manages members, and reporting anything abusive goes to the official email.'],
+      next:['report','rules'] },
+
+    { id:'notifications', q:'Are there notifications?', k:['notifications','notification','alerts'],
+      a:['The site does not mention notifications. You follow news through the community and the initiative accounts.',
+         'No notifications are described. Follow the community and the official accounts.'],
+      next:['news','community'] },
+
+    { id:'anonymity', q:'Can I post without my name?', k:['without my name','anonymous','anonymously'],
+      a:['Your posts show your username and photo. The email is the only thing that stays hidden.',
+         'There is no anonymous posting: your username and photo appear with the post.'],
+      next:['emailvisible','profile'] },
+
+    { id:'oldposts', q:'Do old posts get removed?', k:['old posts','my old post','posts deleted'],
+      a:['Your posts stay on your account and the profile shows the latest 6. The public chat is the part that resets daily at 6 AM.',
+         'Your posts are not removed on their own. What starts fresh every day is the community chat.'],
+      next:['profile','chatreset'] },
+
+    { id:'retake', q:'Can I retake the quiz?', k:['retake','retake the quiz','repeat the quiz'],
+      a:['The site does not say whether a quiz can be retaken. The certificate needs above 70%, and the details come with the courses.',
+         'Nothing on the site about retaking. What is published is that above 70% gets the certificate.'],
+      next:['certific','quizzes'] },
+
+    { id:'deadline', q:'Is there a deadline to finish a course?', k:['deadline','how long do i have','time limit'],
+      a:['No duration or deadline is written. The course is 3 parts, each ends with a quiz, and you set your own pace.',
+         'No deadline is published. You take it part by part, with a quiz at the end of each.'],
+      next:['courseduration','coursestructure'] },
+
+    { id:'pdf', q:'Are there PDF files?', k:['pdf','download','downloadable'],
+      a:['The content format is not published yet. What is certain is 3 parts, each ending with a quiz.',
+         'Nothing is written about downloadable files. The details come with the courses.'],
+      next:['videos','coursestructure'] },
+
+    { id:'whowrites', q:'Who writes the courses?', k:['who writes','who prepares the courses','course author'],
+      a:['The course content comes from the initiative team and is still being prepared.',
+         'The initiative team prepares the courses.'],
+      next:['team','coursetopics'] },
+
+    { id:'morecourses', q:'Will there be more courses?', k:['more courses','other courses','new courses'],
+      a:['The first announced topic is saving energy at home. The rest are being prepared by the team.',
+         'The site names a first course about saving energy, and the rest are still being prepared.'],
+      next:['firstcourse','coursetopics'] },
+
+    { id:'coursenotify', q:'How will I know when the courses open?', k:['how will i know','notify me','when they open'],
+      a:['Create an account and follow the site and the initiative accounts. The announcement goes out there when the courses open.',
+         'The announcement will be on the site and the official accounts, and the course shows on the courses page.'],
+      next:['news','courseregister'] },
+
+    { id:'coursematerial', q:'Are there extra materials with a course?', k:['extra materials','resources','study material'],
+      a:['The site does not mention extra materials. What is published: 3 parts, each ending with a short quiz.',
+         'No detail on extra material. The known shape is three parts with a quiz at the end of each.'],
+      next:['coursestructure','practical'] },
+
+    { id:'quizfail', q:'What if I fail a quiz?', k:['fail the quiz','i failed','did not pass'],
+      a:['Nothing on the site about retakes or a pass mark other than the 70% for the certificate. If it happens, the team answers at the official email.',
+         'What is published is that above 70% gets the certificate. Any other detail comes with the launch.'],
+      next:['certific','quizzes'] },
+
+    { id:'certificatecopy', q:'How do I get the certificate?', k:['get the certificate','certificate delivered','certificate copy'],
+      a:['How the certificate is delivered will be announced with the courses. What is published now is the above 70% condition.',
+         'The certificate details are not published, but the condition is clear: above 70%.'],
+      next:['certifhow','certific'] },
+
+    { id:'passwordstrength', q:'What makes a strong password?', k:['strong password','good password','password tips'],
+      a:['The site asks for at least 8 characters with a letter and a number. Longer is better, and never share it.',
+         'Minimum is 8 characters with a letter and a number. Longer and harder is safer.'],
+      next:['passwordrules','accountsecurity'] },
+
+    { id:'spamaccount', q:'I got a strange email from the initiative', k:['strange email','suspicious email','phishing'],
+      a:['The initiative writes from she.is.energy.info@gmail.com only. Any other address is not official, and forward it to us to confirm.',
+         'Official mail comes from the address on the contact page. If another one arrives, do not open its links, send it to us.'],
+      next:['emailofficial','contact'] },
+
+    { id:'panelwork', q:'How do solar panels work?', k:['solar panel','how do panels work','photovoltaic'],
+      a:['Light hits the cells in the panel and becomes electricity, which you use at home or send to the grid.',
+         'A solar cell turns sunlight into electricity directly, with no fuel.'],
+      next:['solar','whatisrenewable'] },
+
+    { id:'turbine', q:'How does a wind turbine work?', k:['turbine','wind turbine','blades'],
+      a:['The wind turns the blades, the turning drives a generator inside, and the generator makes electricity.',
+         'Wind spins the blades, the blades spin a generator, the generator makes electricity.'],
+      next:['wind','whatisrenewable'] },
+
+    { id:'battery', q:'How is energy stored?', k:['battery','storage','store energy'],
+      a:['Batteries store electricity when the sun or wind produces more than you need, and you use it later.',
+         'Extra electricity goes into batteries and comes back out when you need it.'],
+      next:['solar','wind'] },
+
+    { id:'efficiency', q:'What does energy efficiency mean?', k:['energy efficiency','efficient','use less energy'],
+      a:['Getting the same result with less electricity, like an LED bulb or an appliance that draws less.',
+         'Energy efficiency means the same result for less electricity.'],
+      next:['saveenergy','whatisrenewable'] },
+
+    { id:'carbon', q:'What about carbon emissions?', k:['carbon','emissions','co2'],
+      a:['Burning coal, oil and gas releases carbon dioxide, and renewables produce far less of it.',
+         'Fossil fuels are the source of most carbon emissions, and renewables cut them.'],
+      next:['fossil','whatisrenewable'] },
+
+    { id:'grid', q:'What is the electricity grid?', k:['grid','power grid','electricity network'],
+      a:['The grid is the set of power lines connecting plants to homes, and renewable plants feed into it.',
+         'Electricity travels over a network of lines, and renewable plants supply it.'],
+      next:['whatisrenewable','solar'] },
+
+    { id:'solarcost', q:'Is solar expensive?', k:['expensive','solar cost','is it costly'],
+      a:['The cost of solar systems has fallen a lot in recent years, and the site publishes no figures. The team can answer any number you need.',
+         'No numbers on the site. The site talks about access to renewable energy, not prices.'],
+      next:['solar','contact'] },
+
+    { id:'goodnight', q:'Good night', k:['good night','goodnight','night night'],
+      a:['Good night to you too. If you come back with a question, I am here.',
+         'Sleep well, and have a better day tomorrow.'],
+      next:['about','courseswhen'] },
+
+    { id:'loveyou', q:'I love you', k:['i love you','love you','love this bot'],
+      a:['That is kind of you. I am here to help with anything about the initiative.',
+         'Thank you. Stay close and I am here for any question.'],
+      next:['about','compliment'] },
+
+    { id:'bored', q:'I do not know what to ask', k:['do not know what to ask','bored','nothing to ask about'],
+      a:['Start simple: what the initiative is, when the courses come, or how to create an account. Pick one and I answer.',
+         'Want to start with the courses, the community, or signing up?'],
+      next:['about','courseswhen','signup'] },
+
+    { id:'dontunderstand', q:'I do not understand', k:['do not understand','not clear','confusing'],
+      a:['No problem, tell me which part is unclear and I will put it simply.',
+         'Simply: ask me about the initiative, the courses or your account and I will explain.'],
+      next:['bothelp','about'] },
+
+    { id:'sayagain', q:'Say that again', k:['say again','repeat that','one more time'],
+      a:['Sure, ask the question again and I will answer it in different words.',
+         'Of course. Type the question and I will answer again.'],
+      next:['bothelp','about'] },
+
+    { id:'help', q:'Help me', k:['help me','i need help','can you help'],
+      a:['I can help with the initiative, signing up and accounts, the courses, the community, privacy, and renewable energy.',
+         'Ask me anything about the site: your account, the courses, the community, or reaching the team.'],
+      next:['bothelp','about','contact'] },
+
+    { id:'joke', q:'Tell me a joke', k:['tell me a joke','joke','make me laugh'],
+      a:['I have no jokes written, but I do have useful things about renewable energy if you like.',
+         'I will not make you laugh, but I can be useful: want something about renewable energy?'],
+      next:['whatisrenewable','types'] },
+
+    { id:'weather', q:'How is the weather?', k:['weather','is it hot','raining'],
+      a:['I cannot see the weather, I am a chatbot on the site. Want to ask something about the initiative?',
+         'No idea about the weather. I am here for the site and the initiative.'],
+      next:['about','bothelp'] },
+
+    { id:'friday', q:'Happy Friday', k:['happy friday','blessed friday','juma mubarak'],
+      a:['Happy Friday to you. If you have a question, I am here.',
+         'And to you, have a good day.'],
+      next:['about','courseswhen'] },
+
+    { id:'botage', q:'How old are you?', k:['how old are you','your age'],
+      a:['I am a chatbot, I have no age. I answer from the information on this site.',
+         'No age, I am a bot on the site.'],
+      next:['name','botwhat'] }
   ]
 };

@@ -17,30 +17,127 @@
     return s.replace(/\s+/g, ' ').trim();
   }
 
+  // Arabic clitics people attach to words: و/ف/ب/ل + ال, and the "ال" article itself.
+  function stem(w){
+    w = w.replace(/^(وال|بال|فال|كال|لل|ال)/, '').replace(/^(و|ف|ب|ل)(?=[^ ]{3,})/, '');
+    return w;
+  }
+
+  // capped edit distance, enough to forgive a typo or two
+  function editDist(a, b){
+    if (a === b) return 0;
+    if (Math.abs(a.length - b.length) > 2) return 3;
+    var prev = [], cur = [], i, j;
+    for (j = 0; j <= b.length; j++) prev[j] = j;
+    for (i = 1; i <= a.length; i++){
+      cur[0] = i;
+      for (j = 1; j <= b.length; j++){
+        cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1));
+      }
+      prev = cur.slice();
+    }
+    return prev[b.length];
+  }
+
   var byId = {};
   var courseIds = {};
   cfg.intents.forEach(function(it){
-    it.kn = it.k.map(norm);
+    it.kn = it.k.map(norm).filter(Boolean);
     if (it.q) it.kn.push(norm(it.q));          // the suggested question always finds its own answer
+    it.qn = it.q ? norm(it.q) : null;
+    it.st = it.kn.map(function(k){ return k.split(' ').map(stem).join(' '); });
     byId[it.id] = it;
     if (it.grp === 'courses') courseIds[it.id] = true;
   });
 
-  // ---------- matching ----------
-  function best(raw){
-    var t = norm(raw);
-    if (!t) return null;
-    var found = null, top = 0;
+  // ---------- matching: score every topic, not just one phrase ----------
+  var ANSWER_MIN = 11;     // confident enough to answer
+  var SUGGEST_MIN = 5;     // close enough to offer as a suggestion
+
+  function tokensOf(t){
+    return t.split(' ').filter(Boolean).map(stem);
+  }
+
+  function scoreOne(it, t, toks){
+    var s = 0, hits = 0;
+    for (var n = 0; n < it.kn.length; n++){
+      var k = it.kn[n], sk = it.st[n];
+      var parts = sk.split(' ');
+      var got = 0;
+      if (t === k) got = 40;
+      else if (t.indexOf(k) > -1) got = Math.min(k.length, 14) + 8 + (parts.length > 1 ? 10 : 0);
+      else if (parts.length === 1) {
+        // one word: match it as a whole word, and forgive a typo or two
+        var w0 = parts[0], bw = 0;
+        for (var ti = 0; ti < toks.length; ti++){
+          var q0 = toks[ti];
+          if (q0 === w0){ bw = Math.max(bw, Math.min(w0.length, 14) + 4); continue; }
+          if (w0.length >= 4 && q0.length >= 4){
+            var d0 = editDist(w0, q0);
+            if (d0 === 1) bw = Math.max(bw, Math.min(w0.length, 14));
+            else if (d0 === 2 && w0.length >= 7) bw = Math.max(bw, 5);
+          }
+        }
+        got = bw;
+      }
+      else {
+        // every word of the keyword somewhere in the question, in any order
+        var all = parts.length > 1;
+        for (var p = 0; p < parts.length && all; p++){
+          var w = parts[p], found = false;
+          for (var i = 0; i < toks.length; i++){
+            var q = toks[i];
+            if (q === w || q.indexOf(w) === 0 || w.indexOf(q) === 0){ found = true; break; }
+            if (w.length >= 4 && q.length >= 4){
+              var d = editDist(w, q);
+              if (d === 1 || (d === 2 && w.length >= 7)){ found = true; break; }
+            }
+          }
+          if (!found) all = false;
+        }
+        if (all) got = Math.min(k.length, 14) + 3 + (parts.length > 1 ? 9 : 0);
+      }
+      if (got){ s += got; hits++; }
+    }
+    // a question that shares most of the words with the topic's own suggested question
+    if (it.qn){
+      var qw = tokensOf(it.qn), shared = 0;
+      qw.forEach(function(w){ if (w.length > 2 && toks.indexOf(w) > -1) shared++; });
+      if (qw.length && shared / qw.length >= 0.6) s += 6 + shared;
+    }
+    return { s: s, hits: hits };
+  }
+
+  function ranked(text){
+    var t = norm(text);
+    if (!t) return [];
+    var toks = tokensOf(t);
+    var out = [];
     cfg.intents.forEach(function(it){
-      var s = 0;
-      it.kn.forEach(function(k){
-        if (!k) return;
-        if (t === k) { s += 40; return; }
-        if (t.indexOf(k) > -1) s += Math.min(k.length, 10) + 2 + (k.indexOf(' ') > -1 ? 8 : 0);
-      });
-      if (s > top) { top = s; found = it; }
+      var r = scoreOne(it, t, toks);
+      if (r.s > 0) out.push({ it: it, s: r.s, hits: r.hits });
     });
-    return top >= 6 ? found : null;
+    out.sort(function(a, b){ return b.s - a.s; });
+    return out;
+  }
+
+  function best(text){
+    var r = ranked(text);
+    if (!r.length) return null;
+    var top = r[0];
+    if (top.s < ANSWER_MIN) return null;
+    var second = r[1] ? r[1].s : 0;
+    if (top.s < second * 1.25 && top.s < 22) return null;     // too close to call, offer choices
+    return top.it;
+  }
+
+  function nearMisses(text){
+    var r = ranked(text);
+    var out = [];
+    for (var i = 0; i < r.length && out.length < 3; i++){
+      if (r[i].s >= SUGGEST_MIN && r[i].it.q) out.push(r[i].it.id);
+    }
+    return out;
   }
 
   function followType(t){
@@ -138,17 +235,17 @@
 
   function resolve(text){
     var hit = best(text);
-    if (hit) return hit;
+    if (hit) return { it: hit };
     var t = norm(text);
     var type = followType(t);
     if (!type || !lastId) return null;
     var last = byId[lastId];
     if (!last) return null;
-    if (type === 'more') return last;                       // "tell me more" -> same topic, another wording
-    if (last.fu && last.fu[type]) return byId[last.fu[type]] || last;
-    if (type === 'cost') return byId['free'] || last;       // the only money answer we have
-    if (type === 'time' && courseIds[lastId]) return byId['courseswhen'] || last;
-    return last;                                            // short follow-up on the last topic
+    if (type === 'more') return { it: last };                // "tell me more" -> same topic, another wording
+    if (last.fu && last.fu[type]) return { it: byId[last.fu[type]] || last };
+    if (type === 'cost') return { it: byId['free'] || last };
+    if (type === 'time' && courseIds[lastId]) return { it: byId['courseswhen'] || last };
+    return { it: last };
   }
 
   function ask(text){
@@ -161,20 +258,27 @@
     addBubble('me', text);
     showTyping();
 
-    var it = resolve(text);
+    var res = resolve(text);
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var delay = reduce ? 120 : Math.min(1400, 460 + text.length * 16);
+    var delay = reduce ? 120 : Math.min(1200, 420 + text.length * 12);
 
     setTimeout(function(){
       var t = document.getElementById('botTyping');
       if (t) t.remove();
-      if (it) {
-        lastId = it.id;
-        addBubble('bot', pick(it), it.link);
-        renderChips(it.next);
+      if (res && res.it) {
+        lastId = res.it.id;
+        addBubble('bot', pick(res.it), res.it.link);
+        renderChips(res.it.next);
       } else {
-        addBubble('bot', pick(cfg.fallback), cfg.fallback.link);
-        renderChips(cfg.chips);
+        var near = nearMisses(text);
+        if (near.length) {
+          // not sure what was meant: offer the closest topics instead of a dead end
+          addBubble('bot', (cfg.ui && cfg.ui.suggest) || 'Did you mean one of these?');
+          renderChips(near);
+        } else {
+          addBubble('bot', pick(cfg.fallback), cfg.fallback.link);
+          renderChips(cfg.chips);
+        }
       }
       busy = false;
       if (send) send.disabled = false;
