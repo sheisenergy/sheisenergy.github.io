@@ -156,6 +156,7 @@ body > main > .section.lesson-sec{padding-top:132px}
 
 .lesson-bullets{display:flex;flex-direction:column;gap:9px;margin:6px 0 18px;padding-inline-start:22px}
 .lesson-bullets li{font-size:16.5px;line-height:2;font-weight:500;color:var(--ink-soft,#2b3a3a)}
+html[data-theme="dark"] .lesson-bullets li{color:#D7E6E0}
 .lesson-calc{background:var(--cream-card);border:1px solid var(--teal-soft);border-inline-start:4px solid var(--gold);
   border-radius:14px;padding:16px 18px;margin:10px 0 22px}
 .lesson-calc b{display:block;font-family:'Noto Kufi Arabic',sans-serif;font-size:14px;color:var(--gold-dark,#b07c00);margin-bottom:10px}
