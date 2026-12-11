@@ -12,7 +12,7 @@
 
   var lessons = [
     {
-      id: 'u1-l1', minutes: 7,
+      id: 'u1-l1', minutes: 7, video: 'r8BpXaJIgaI',
       title: L('تعريف الطاقة المتجددة ومصادرها', 'Renewable energy: definition and sources'),
       will: { ar: ['تعريف الطاقة المتجددة وحدوده', 'تصنيف المصادر المتجددة الخمسة', 'آلية تحويل كل مصدر إلى كهرباء', 'الفرق البنيوي بينها وبين الوقود الأحفوري'], en: ['The definition of renewable energy and its limits', 'The five classes of renewable sources', 'How each source is converted to electricity', 'The structural difference from fossil fuel'] },
       blocks: [
