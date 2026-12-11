@@ -284,7 +284,7 @@
     var done = isDone(c.slug, l.id), nx = idx + 1 < all.length ? all[idx + 1] : null;
     var h = '<div class="crumbs"><a href="courses.html">' + esc(isEn ? 'Courses' : 'الكورسات') + '</a><span>/</span><a href="course.html?c=' + esc(c.slug) + '">' + esc(t(c.title)) + '</a><span>/</span><span>' + esc(t(l.title)) + '</span></div>';
     h += '<h1 class="lesson-h1">' + esc(t(l.title)) + '</h1>';
-    h += '<div class="lesson-meta"><span>' + num(l.minutes) + ' ' + (isEn ? 'min read' : 'دقيقة قراية') + '</span><span>' + esc(T.unitWord) + ' ' + num(u.n) + ' ' + esc(T.of) + ' ' + num(c.units.length) + '</span><span>' + (isEn ? 'Lesson ' : 'درس ') + num(idx + 1) + ' ' + esc(T.of) + ' ' + num(all.length) + '</span>' + (done ? '<span class="is-done-tag">' + esc(T.done) + '</span>' : '') + '</div>';
+    h += '<div class="lesson-meta"><span>' + num(l.minutes) + ' ' + (isEn ? 'min read' : 'دقيقة قراية') + '</span><span>' + esc(T.unitWord) + ' ' + num(u.n) + ': ' + esc(t(u.title)) + '</span><span>' + (isEn ? 'Lesson ' : 'درس ') + num(idx + 1) + ' ' + esc(T.of) + ' ' + num(all.length) + '</span>' + (done ? '<span class="is-done-tag">' + esc(T.done) + '</span>' : '') + '</div>';
     h += videoBox(t(l.title));
     h += '<div class="inlesson"><b>' + esc(T.inLesson) + '</b><ul>' + t(l.will).map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul></div>';
     l.blocks.forEach(function (b) {
