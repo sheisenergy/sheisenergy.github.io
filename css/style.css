@@ -730,3 +730,8 @@ html[data-theme="light"] .chip-num{color:#0B3D3D}
   .f-bottom a{display:inline-block;padding:8px 2px}
   .f-social a{min-width:40px;min-height:40px}
 }
+
+/* ---------- keyboard focus: one visible ring everywhere ---------- */
+a:focus-visible,button:focus-visible,[role="button"]:focus-visible,label.btn:focus-visible{outline:2px solid var(--gold-dark);outline-offset:3px;border-radius:8px}
+html[data-theme="dark"] a:focus-visible,html[data-theme="dark"] button:focus-visible,html[data-theme="dark"] [role="button"]:focus-visible,html[data-theme="dark"] label.btn:focus-visible{outline-color:#FFC65C}
+.auth-card input:focus,.cm-input:focus,.bot-input:focus{box-shadow:0 0 0 3px rgba(242,169,0,.28)}
