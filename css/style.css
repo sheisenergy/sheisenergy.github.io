@@ -734,3 +734,13 @@ html[data-theme="light"] .chip-num{color:#0B3D3D}
 a:focus-visible,button:focus-visible,[role="button"]:focus-visible,label.btn:focus-visible{outline:2px solid var(--gold-dark);outline-offset:3px;border-radius:8px}
 html[data-theme="dark"] a:focus-visible,html[data-theme="dark"] button:focus-visible,html[data-theme="dark"] [role="button"]:focus-visible,html[data-theme="dark"] label.btn:focus-visible{outline-color:#FFC65C}
 .auth-card input:focus,.cm-input:focus,.bot-input:focus{box-shadow:0 0 0 3px rgba(242,169,0,.28)}
+
+/* ---------- phone: tap targets at least 44px ---------- */
+@media (max-width:820px){
+  #burger{min-width:44px;min-height:44px;display:inline-flex;flex-direction:column;align-items:center;justify-content:center}
+  .theme-toggle{width:44px;height:44px}
+  .lang-switch{min-width:44px;min-height:44px;padding:0 14px}
+  .nav-auth a.nav-login{min-height:44px;display:inline-flex;align-items:center;padding:10px 18px}
+  .nav-links a{padding:14px 12px;min-height:44px;display:flex;align-items:center}
+  .nav-auth{gap:8px}
+}
