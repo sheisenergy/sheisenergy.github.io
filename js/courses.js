@@ -18,7 +18,7 @@
     finished: 'Course completed', lessonsDone: 'lessons completed', notEnrolled: 'You are not registered in this course yet.',
     regFirst: 'Register first, then the content opens from your profile.',
     quizTitle: 'Quick quiz', quizIntro: 'Answer these before you mark the lesson complete.',
-    worked: 'Worked example', quizCheck: 'Check my answers', quizScore: 'Your score', quizRight: 'Correct', quizWrong: 'Not quite',
+    worked: 'Worked example', loading: 'Loading...', quizCheck: 'Check my answers', quizScore: 'Your score', quizRight: 'Correct', quizWrong: 'Not quite',
     quizFirst: 'Answer the quiz first', sources: 'Sources', quizNeedAll: 'Answer every question first',
     unitQuiz: 'Unit quiz', finalQuiz: 'Final quiz', quizLocked: 'The quiz is still locked',
     quizLockedUnit: 'This quiz opens after you finish the unit\'s lessons.', quizLockedFinal: 'The final quiz opens after you pass all three unit quizzes.',
@@ -41,7 +41,7 @@
     finished: 'خلصتي الكورس', lessonsDone: 'دروس مكتملة', notEnrolled: 'لسه مش مسجّلة في الكورس ده.',
     regFirst: 'سجّلي الأول، وبعدها المحتوى بيفتح من بروفايلك.',
     quizTitle: 'اختبار صغير', quizIntro: 'جاوبي على الأسئلة دي قبل ما تعلّمي الدرس كمكتمل.',
-    worked: 'مثال حسابي', quizCheck: 'صحّحي إجابتي', quizScore: 'نتيجتك', quizRight: 'صح', quizWrong: 'غلط',
+    worked: 'مثال حسابي', loading: 'بيتحمّل…', quizCheck: 'صحّحي إجابتي', quizScore: 'نتيجتك', quizRight: 'صح', quizWrong: 'غلط',
     quizFirst: 'جاوبي على الاختبار الأول', sources: 'المصادر', quizNeedAll: 'جاوبي على كل الأسئلة الأول',
     unitQuiz: 'اختبار الوحدة', finalQuiz: 'الاختبار النهائي', quizLocked: 'الاختبار لسه مقفول',
     quizLockedUnit: 'الاختبار بيفتح بعد ما تخلّصي دروس الوحدة.', quizLockedFinal: 'الاختبار النهائي بيفتح بعد ما تنجحي في اختبارات الوحدات التلاتة.',
@@ -447,9 +447,12 @@
   }
 
   // ---------- تشغيل ----------
+  var PAGE_ROOT = { catalogue: 'courseCatalogue', course: 'courseRoot', lesson: 'lessonRoot', profile: 'myCourses', quiz: 'quizRoot' };
   function boot() {
     var q = new URLSearchParams(location.search);
     var page = document.body.getAttribute('data-course-page');
+    var holder = PAGE_ROOT[page] ? $(PAGE_ROOT[page]) : null;
+    if (holder && !holder.innerHTML.trim()) holder.innerHTML = '<p class="profile-empty">' + esc(T.loading) + '</p>';
     load().then(function () {
       if (page === 'catalogue') renderCatalogue();
       else if (page === 'course') renderCourse(q.get('c'));
