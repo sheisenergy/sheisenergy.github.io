@@ -660,7 +660,6 @@ nav{flex-wrap:nowrap}
 .bot-dot{width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(242,169,0,.18);flex-shrink:0;animation:pulseSoft 3.4s ease-in-out infinite}
 .bot-id{min-width:0}
 .bot-id b{display:block;font-weight:800;font-size:16px;line-height:1.5}
-.bot-id span{display:block;font-size:12.5px;font-weight:500;opacity:.7;line-height:1.5}
 .bot-log{
   padding:20px;display:flex;flex-direction:column;gap:12px;
   max-height:min(60vh,460px);overflow-y:auto;scroll-behavior:smooth;
