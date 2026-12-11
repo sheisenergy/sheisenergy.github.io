@@ -23,7 +23,7 @@
       send: 'إرسال',
       chipHead: 'جرّبي تسألي:',
       fallback: 'السؤال ده مش عندي إجابة مكتوبة عليه، ومش بحب أفتي. ابعتي لنا من صفحة التواصل أو على الإيميل الرسمي، وفريق المبادرة هيرد عليكي.',
-      fallbackLink: { href: 'contact.html', t: 'صفحة التواصل' },
+      fallbackLink: { href: 'contact.html', lead: 'تقدري تكلمينا من', t: 'صفحة التواصل' },
       chips: ['about', 'signup', 'courseswhen', 'team'],
       intents: [
         { id:'greet', q:'أهلاً', k:['سلام','سلام عليكم','اهلا','اهلين','هاي','مرحبا','ازيك','صباح الخير','مساء الخير','هالو'],
@@ -64,7 +64,7 @@
 
         { id:'verify', q:'مفيش لينك تأكيد وصلني', k:['تاكيد الايميل','لينك التاكيد','ايميل التاكيد','مفيش ايميل','ماجانيش ايميل','الايميل مش وصل','مش لاقي','مش لاقيه الايميل','سبام','spam','تفعيل الحساب','تاكيد الحساب'],
           a:'لينك التأكيد بيتبعت على نفس الإيميل اللي سجلتي بيه، ولازم تفتحيه قبل أول دخول. لو مش لاقياه، بصي في مجلد السبام أو العروض، ولو لسه مش موجود ابعتي لنا على الإيميل الرسمي ونشوفها معاكي.',
-          link:{ href:'contact.html', t:'صفحة التواصل' },
+          link:{ href:'contact.html', lead:'تقدري تكلمينا من', t:'صفحة التواصل' },
           next:['login','contact'] },
 
         { id:'login', q:'مش قادرة أدخل بحسابي', k:['مش عارفه ادخل','مش قادره ادخل','تسجيل الدخول','مش بيدخل','مش شغال','مش عارف يدخل','باسورد','كلمه السر','الدخول'],
@@ -109,12 +109,12 @@
 
         { id:'contact', q:'أتواصل معاكم إزاي؟', k:['تواصل','اتواصل','ايميل','اميل','انستجرام','فيسبوك','يوتيوب','واتساب','رقم','تليفون','كلموني','جروب'],
           a:'الإيميل الرسمي she.is.energy.info@gmail.com، وإنستجرام @she.is.energy_، وفيسبوك She is Energy، ويوتيوب @SheIsEnergy، وكوميونيتي واتساب. مفيش أرقام تليفونات، وكل التواصل من القنوات دي.',
-          link:{ href:'contact.html', t:'صفحة التواصل' },
+          link:{ href:'contact.html', lead:'كل روابط الحسابات وطرق التواصل على', t:'صفحة التواصل' },
           next:['deleteaccount','privacy'] },
 
         { id:'privacy', q:'بتعملوا إيه في بياناتي؟', k:['الخصوصيه','بياناتي','بيانات','خصوصيتي','بتخزنوا ايه','البيانات','سياسه الخصوصيه','الايميل بتاعي هيظهر'],
           a:'بنجمع اسم المستخدم والإيميل وكلمة السر، وكلمة السر بتتخزن مشفرة عند Supabase ومحدش من الفريق بيقدر يشوفها. الإيميل مش بيظهر لباقي الأعضاء، ومفيش رسائل تسويقية ولا بيع بيانات.',
-          link:{ href:'privacy.html', t:'سياسة الخصوصية' },
+          link:{ href:'privacy.html', lead:'التفاصيل كلها في', t:'سياسة الخصوصية' },
           next:['deleteaccount','contact'] },
 
         { id:'deleteaccount', q:'أحذف حسابي إزاي؟', k:['احذف حسابي','حذف الحساب','امسح حسابي','الغاء الحساب','مسح البيانات','حذف البيانات'],
@@ -123,7 +123,7 @@
 
         { id:'team', q:'مين اللي ورا المبادرة؟', k:['مين ورا المبادره','مين اللي عاملها','الفريق','مين صاحبها','مين اسسها','مين اللي بيعملها','ورا المبادره'],
           a:'«هي طاقة» مبادرة مجتمعية بيشتغل عليها فريق متطوعين، وكل التواصل الرسمي من الإيميل والحسابات اللي على صفحة التواصل. لأي سؤال عن الفريق أو شراكة، ابعتي على الإيميل الرسمي.',
-          link:{ href:'contact.html', t:'صفحة التواصل' },
+          link:{ href:'contact.html', lead:'كل قنوات التواصل على', t:'صفحة التواصل' },
           next:['about','volunteer'] },
 
         { id:'audience', q:'المبادرة للبنات بس؟', k:['للولاد','للبنات بس','الرجاله','انا ولد','ممكن اشارك وانا ولد','مين يقدر يشارك','مخصصه لمين'],
@@ -160,7 +160,7 @@
       send: 'Send',
       chipHead: 'Try asking:',
       fallback: 'I do not have a written answer for that one, and I would rather not guess. Send us a message from the contact page or the official email, and the team will answer you.',
-      fallbackLink: { href: 'contact.html', t: 'the contact page' },
+      fallbackLink: { href: 'contact.html', lead: 'You can also reach us from', t: 'the contact page' },
       chips: ['about', 'signup', 'courseswhen', 'team'],
       intents: [
         { id:'greet', q:'Hello', k:['hello','hi','hey','good morning','good evening','salam','assalam'],
@@ -201,7 +201,7 @@
 
         { id:'verify', q:'My confirmation email never came', k:['confirmation email','verify email','did not get the email','no email','spam','activate account','confirmation link'],
           a:'The confirmation link goes to the email you signed up with, and you need to open it before your first login. If you cannot find it, check your spam or promotions folder, and if it is still missing email us at the official address and we will look into it.',
-          link:{ href:'contact.html', t:'the contact page' },
+          link:{ href:'contact.html', lead:'You can also reach us from', t:'the contact page' },
           next:['login','contact'] },
 
         { id:'login', q:'I cannot log in', k:['cannot log in','cant log in','can not log in','login','log in','sign in','password not working','password'],
@@ -246,12 +246,12 @@
 
         { id:'contact', q:'How can I reach you?', k:['contact','email','instagram','facebook','youtube','whatsapp','phone','number','group'],
           a:'The official email is she.is.energy.info@gmail.com, Instagram @she.is.energy_, Facebook She is Energy, YouTube @SheIsEnergy, and the WhatsApp community. There are no phone numbers; everything goes through these channels.',
-          link:{ href:'contact.html', t:'the contact page' },
+          link:{ href:'contact.html', lead:'Every account link and contact route is on', t:'the contact page' },
           next:['deleteaccount','privacy'] },
 
         { id:'privacy', q:'What happens to my data?', k:['privacy','my data','what do you store','policy','email visible','data'],
           a:'We collect your username, email and password, and the password is stored encrypted with Supabase so nobody on the team can read it. Your email is not shown to other members, and there is no marketing email and no selling of data.',
-          link:{ href:'privacy.html', t:'the privacy policy' },
+          link:{ href:'privacy.html', lead:'The details are in', t:'the privacy policy' },
           next:['deleteaccount','contact'] },
 
         { id:'deleteaccount', q:'How do I delete my account?', k:['delete my account','delete account','remove my account','erase my data','delete my data'],
@@ -260,7 +260,7 @@
 
         { id:'team', q:'Who is behind the initiative?', k:['who is behind','the team','founder','who made it','who runs it','runs the initiative','behind the initiative'],
           a:'She Is Energy is a community initiative run by a volunteer team, and all official contact goes through the email and accounts on the contact page. For anything about the team or a partnership, email the official address.',
-          link:{ href:'contact.html', t:'the contact page' },
+          link:{ href:'contact.html', lead:'Every contact route is on', t:'the contact page' },
           next:['about','volunteer'] },
 
         { id:'audience', q:'Is it only for girls?', k:['only for girls','only women','boys','can men join','who can join','for men','girls only'],
@@ -339,16 +339,20 @@
 
   function addBubble(who, text, link){
     var row = document.createElement('div');
-    row.className = 'msg ' + who;
+    row.className = 'msg is-' + who;
     var bub = document.createElement('div');
     bub.className = 'bub';
     bub.appendChild(document.createTextNode(text));
     if (link) {
-      bub.appendChild(document.createTextNode(' '));
+      var line = document.createElement('div');
+      line.className = 'bub-link';
+      line.appendChild(document.createTextNode((link.lead ? link.lead + ' ' : '')));
       var a = document.createElement('a');
       a.href = link.href;
       a.textContent = link.t;
-      bub.appendChild(a);
+      line.appendChild(a);
+      line.appendChild(document.createTextNode('.'));
+      bub.appendChild(line);
     }
     row.appendChild(bub);
     log.appendChild(row);
@@ -357,7 +361,7 @@
 
   function showTyping(){
     var row = document.createElement('div');
-    row.className = 'msg bot';
+    row.className = 'msg is-bot';
     row.id = 'botTyping';
     var bub = document.createElement('div');
     bub.className = 'bub';
