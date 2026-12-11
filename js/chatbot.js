@@ -52,7 +52,7 @@
 
   // ---------- matching: score every topic, not just one phrase ----------
   var ANSWER_MIN = 11;     // confident enough to answer
-  var SUGGEST_MIN = 5;     // close enough to offer as a suggestion
+  var SUGGEST_MIN = 3;     // close enough to offer as a suggestion
 
   function tokensOf(t){
     return t.split(' ').filter(Boolean).map(stem);
@@ -241,6 +241,9 @@
     if (!type || !lastId) return null;
     var last = byId[lastId];
     if (!last) return null;
+    // a follow-up is a short question; a full sentence that merely contains "who" or "why" is not
+    var nWords = t.split(' ').length;
+    if (nWords > 3 && !(last.fu && last.fu[type])) return null;
     if (type === 'more') return { it: last };                // "tell me more" -> same topic, another wording
     if (last.fu && last.fu[type]) return { it: byId[last.fu[type]] || last };
     if (type === 'cost') return { it: byId['free'] || last };
