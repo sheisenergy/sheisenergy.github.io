@@ -32,7 +32,7 @@
     quizLockedUnit: 'This quiz opens after you finish the unit\'s lessons.', quizLockedFinal: 'The final quiz opens after you pass all three unit quizzes.',
     quizIntro2: 'Every question is multiple choice.', quizPassRule: 'Pass mark {n}%.', quizAlreadyPassed: 'You already passed this quiz.',
     quizPassed: 'Passed', quizFailed: 'Not enough correct answers — review the lesson and try again.', unitPassed: 'You passed the unit quiz.',
-    finalPassed: 'You finished the whole course.', certTitle: 'Certificate', ready: 'Ready', passedTag: 'Passed', quizMissing: 'This quiz does not exist.'
+    finalPassed: 'You finished the whole course.', ready: 'Ready', passedTag: 'Passed', quizMissing: 'This quiz does not exist.'
   } : {
     register: 'سجّلي في الكورس', registered: 'مسجّلة', goProfile: 'روحي لبروفايلي',
     openCourse: 'افتحي الكورس', soon: 'قريبًا', soonBtn: 'التسجيل هيفتح قريبًا',
@@ -63,7 +63,7 @@
     quizLockedUnit: 'الاختبار بيفتح بعد ما تخلّصي دروس الوحدة.', quizLockedFinal: 'الاختبار النهائي بيفتح بعد ما تنجحي في اختبارات الوحدات التلاتة.',
     quizIntro2: 'كل الأسئلة اختيار من متعدد.', quizPassRule: 'النجاح من {n}٪.', quizAlreadyPassed: 'إنتي نجحتي في الاختبار ده قبل كده.',
     quizPassed: 'نجحتي', quizFailed: 'محتاجة تجاوبي صح أكتر — راجعي الدرس وجرّبي تاني.', unitPassed: 'نجحتي في اختبار الوحدة.',
-    finalPassed: 'خلصتي الكورس كله.', certTitle: 'الشهادة', ready: 'جاهز', passedTag: 'نجحتي', quizMissing: 'الاختبار ده مش موجود.'
+    finalPassed: 'خلصتي الكورس كله.', ready: 'جاهز', passedTag: 'نجحتي', quizMissing: 'الاختبار ده مش موجود.'
   };
   var AR = '٠١٢٣٤٥٦٧٨٩';
   function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return AR[+d]; }); }
