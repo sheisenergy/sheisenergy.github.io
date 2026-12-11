@@ -96,6 +96,40 @@
     })();
   }
 
+  // Add the initiative's LinkedIn and TikTok links wherever social links appear.
+  (function(){
+    var en=document.documentElement.lang==='en';
+    var linkedin='https://www.linkedin.com/company/she-is-energy';
+    var tiktok='https://www.tiktok.com/@she.is.energy3';
+    var linkedInSvg='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.2 8.4a1.7 1.7 0 1 0 0-3.4 1.7 1.7 0 0 0 0 3.4ZM3.8 9.7h2.8v10.5H3.8zM9 9.7h2.7v1.4h.1a3 3 0 0 1 2.7-1.6c2.9 0 3.5 1.9 3.5 4.3v6.4h-2.8v-5.7c0-1.4 0-3.1-1.9-3.1s-2.1 1.5-2.1 3v5.8H9z"/></svg>';
+    var tiktokSvg='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.6 8.1a6.8 6.8 0 0 1-4.2-1.4v7.1a5.7 5.7 0 1 1-5.7-5.7c.4 0 .8 0 1.2.1v3a2.8 2.8 0 1 0 1.7 2.6V2.5h3a6.8 6.8 0 0 0 4 4.5z"/></svg>';
+    var footer=document.querySelector('.f-social');
+    if(footer){
+      if(!footer.querySelector('a[href="'+linkedin+'"]')){
+        var li=document.createElement('a');li.href=linkedin;li.setAttribute('aria-label',en?'LinkedIn':'لينكد إن');li.title=en?'LinkedIn':'لينكد إن';li.target='_blank';li.rel='noopener';li.innerHTML=linkedInSvg;
+        var wa=footer.querySelector('a[href*="chat.whatsapp.com"]');footer.insertBefore(li,wa||null);
+      }
+      if(!footer.querySelector('a[href="'+tiktok+'"]')){
+        var tt=document.createElement('a');tt.href=tiktok;tt.setAttribute('aria-label','TikTok');tt.title='TikTok';tt.target='_blank';tt.rel='noopener';tt.innerHTML=tiktokSvg;
+        var wa2=footer.querySelector('a[href*="chat.whatsapp.com"]');footer.insertBefore(tt,wa2||null);
+      }
+    }
+    var grid=document.querySelector('.contact-grid');
+    if(grid&&!grid.querySelector('a[href="'+linkedin+'"]')){
+      var liCard=document.createElement('a');liCard.className='contact-card';liCard.href=linkedin;liCard.target='_blank';liCard.rel='noopener';
+      liCard.innerHTML='<span class="cc-icon">'+linkedInSvg+'</span><span class="cc-label">'+(en?'LinkedIn':'لينكد إن')+'</span><span class="cc-value">She Is Energy</span><span class="cc-note">'+(en?'Our initiative page':'صفحة المبادرة')+'</span><span class="cc-btn">'+(en?'Visit our page':'زورينا على لينكد إن')+'</span>';
+      grid.appendChild(liCard);
+    }
+    if(grid&&!grid.querySelector('a[href="'+tiktok+'"]')){
+      var ttCard=document.createElement('a');ttCard.className='contact-card';ttCard.href=tiktok;ttCard.target='_blank';ttCard.rel='noopener';
+      ttCard.innerHTML='<span class="cc-icon">'+tiktokSvg+'</span><span class="cc-label">TikTok</span><span class="cc-value" dir="ltr">@she.is.energy3</span><span class="cc-note">'+(en?'Short videos and updates':'فيديوهات قصيرة وآخر الأخبار')+'</span><span class="cc-btn">'+(en?'Follow us on TikTok':'تابعينا على تيك توك')+'</span>';
+      grid.appendChild(ttCard);
+    }
+    var style=document.createElement('style');
+    style.textContent='html[data-theme="dark"] .hero-logo{border-radius:10px!important}';
+    document.head.appendChild(style);
+  })();
+
   // theme: device default, manual choice remembered
   (function(){
     var root=document.documentElement, btn=document.getElementById('themeToggle'), KEY='sie-theme';
