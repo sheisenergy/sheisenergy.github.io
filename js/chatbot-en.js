@@ -1022,7 +1022,7 @@ window.SIE_BOT = {
       a:['Renewables are defined by the source renewing at close to the consumption rate.',
          'Renewables are defined by the source renewing at close to the consumption rate. There are five classes, all ending in electricity through three conversion paths.'] },
 
-    { id:'con-u1-l2-0', q:'Physics of the photovoltaic cell', k:['Physics of the photovoltaic cell'],
+    { id:'con-u1-l2-0', q:'Physics of the photovoltaic cell', k:['Physics of the photovoltaic cell','solar cell','photovoltaic cell','how does a solar cell work'],
       a:['A solar cell is a silicon wafer with layers of opposite charge.',
          'A solar cell is a silicon wafer with layers of opposite charge. When light strikes the surface, electrons are released and pushed in one direction by the internal field, producing direct current.'],
       ex:[

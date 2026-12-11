@@ -248,7 +248,9 @@
     if (it.a && it.a.length) s.push(it.a[0]);
     if (it.ex && it.ex.length) s.push.apply(s, it.ex);
     if (it.a && it.a[1]) s.push(it.a[1]);
-    return s;
+    var out = [];
+    s.forEach(function(t){ if (t && out.indexOf(t) < 0) out.push(t); });
+    return out;
   }
 
   function deeper(text){
