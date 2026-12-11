@@ -182,7 +182,11 @@
   }
 
   // ---------- الكارتالوج ----------
-  function videoBox(label) {
+  function videoBox(label, vid) {
+    if (vid) {
+      return '<div class="lesson-video" style="position:relative;width:100%;aspect-ratio:16/9;margin:22px 0 26px;border-radius:18px;overflow:hidden;background:#03211f;box-shadow:0 18px 40px rgba(3,32,31,.28)">' +
+        '<iframe src="https://www.youtube-nocookie.com/embed/' + esc(vid) + '?rel=0" title="' + esc(label) + '" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>';
+    }
     return '<div class="cat-video"><span class="cat-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span><b>' + esc(label) + '</b><i>' + esc(T.videoHint) + '</i></div>';
   }
   function card(c) {
@@ -303,7 +307,7 @@
     var h = '<div class="crumbs"><a href="courses.html">' + esc(isEn ? 'Courses' : 'الكورسات') + '</a><span>/</span><a href="course.html?c=' + esc(c.slug) + '">' + esc(t(c.title)) + '</a><span>/</span><span>' + esc(t(l.title)) + '</span></div>';
     h += '<h1 class="lesson-h1">' + esc(t(l.title)) + '</h1>';
     h += '<div class="lesson-meta"><span>' + num(l.minutes) + ' ' + (isEn ? 'min read' : 'دقيقة قراية') + '</span><span>' + esc(T.unitWord) + ' ' + num(u.n) + ': ' + esc(t(u.title)) + '</span><span>' + (isEn ? 'Lesson ' : 'درس ') + num(idx + 1) + ' ' + esc(T.of) + ' ' + num(all.length) + '</span>' + (done ? '<span class="is-done-tag">' + esc(T.done) + '</span>' : '') + '</div>';
-    h += videoBox(t(l.title));
+    h += videoBox(t(l.title), isEn ? null : l.video);
     h += '<div class="inlesson"><b>' + esc(T.inLesson) + '</b><ul>' + t(l.will).map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul></div>';
     l.blocks.forEach(function (b) {
       h += '<h2 class="lesson-h2">' + esc(t(b.h)) + '</h2>';
