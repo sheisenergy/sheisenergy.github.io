@@ -3,7 +3,7 @@
 window.SIE_BOT = {
   lang: 'en',
   ui: { suggest: 'Did you mean one of these?', placeholder: 'Type your question…', send: 'Send', chipHead: 'Try asking:' },
-  chips: ['about', 'signup', 'courseswhen', 'team'],
+  chips: ['courseoverview', 'courseswhen', 'courseenroll', 'signup'],
   fallback: {
     a: [
       'I do not have a written answer for that one, and I would rather not guess. The team would rather answer you properly than have me improvise.',
@@ -50,8 +50,9 @@ window.SIE_BOT = {
       next:['botai','bothelp'] },
 
     { id:'botai', q:'Are you an AI?', k:['artificial intelligence','chatgpt','gpt','gemini','smart bot','an ai'],
-      a:['Right now I answer from written replies by the team, not an AI model. The smart version that answers from the course content is still being prepared.',
-         'Not AI yet: every answer is written and reviewed by the initiative team. The smart version comes after the courses.'],
+      a:[
+         'I am a bot answering from written replies by the initiative team, from the site content. Not an AI model.',
+         'Written replies from the initiative team, not an AI model. Every answer comes from the site content.'],
       next:['botfuture','courseswhen'] },
 
     { id:'botmade', q:'Who made you?', k:['who made you','who built you','who programmed you','who created you'],
@@ -99,8 +100,9 @@ window.SIE_BOT = {
       next:['platform','courseswhen','community'] },
 
     { id:'newinitiative', q:'When did the initiative start?', k:['when did it start','is it new','how old is the initiative','just started'],
-      a:['The initiative is young and grows with every new member, which you can see in the community growing day by day. No dates are published on the site, so ask us if you need details.',
-         'We are at the beginning: the platform is live, the community is growing, and the first course is already out.'],
+      a:[
+         'It is an Egyptian initiative working on Egypt girls. No dates are published on the site.',
+         'No start date is published. What the site says is that it is an Egyptian initiative for Egypt girls.'],
       next:['platform','coming','about'] },
 
     { id:'where', q:'Where are you based?', k:['where are you','location','based','in egypt','address'],
@@ -183,8 +185,9 @@ window.SIE_BOT = {
       next:['mobileweb','platform'] },
 
     { id:'platform', q:'What is on the platform?', k:['platform','what is on the site','features','the platform'],
-      a:['The platform brings everything together: the community is live now, the first course is live with its units and quizzes, and the chatbot is live.',
-         'On the platform: an account, a profile, a community with posts and chat, the first course live now, and a chatbot that answers questions.'],
+      a:[
+         'The platform has an account and profile, the first course with 3 units and 6 lessons and its quizzes, the community, and the chatbot.',
+         'The platform: an account, the first course with its lessons and quizzes, the community, and the chatbot.'],
       next:['pages','courseswhen','community'] },
 
     { id:'pages', q:'What pages does the site have?', k:['what pages','sections','site pages','what is on the website'],
@@ -208,8 +211,9 @@ window.SIE_BOT = {
       next:['app','platform'] },
 
     { id:'coming', q:'What is coming next?', k:['what is coming','next','your plans','coming soon'],
-      a:['What is coming: more courses after the first, the certificate design, and the smart version of the chatbot that will answer from the course content.',
-         'We are working on more courses and on the smart chatbot; the first course is live now.'],
+      a:[
+         'The first course is on the site now. No other courses are announced.',
+         'Nothing else is announced beyond the first course that is on the site.'],
       next:['courseswhen','botfuture'] }
     ,{ id:'signup', q:'How do I sign up?', k:['sign up','signup','create an account','register','join','how do i join','new account','sign up','signup','account'],
       a:[
@@ -328,102 +332,116 @@ window.SIE_BOT = {
          'The basics: an encrypted password and email confirmation before the first login. If you think someone knows your password, reset it right away.'],
       next:['privacy','forgot'] },
 
-    { id:'courseswhen', q:'When are the courses?', k:['when are the courses','when courses','courses coming','the courses','courses','course','no courses'],
+    { id:'courseswhen', q:'When are the courses?', k:['when are the courses','when courses','courses coming','no courses'],
       grp:'courses', fu:{ cost:'free', more:'coursestructure' },
       a:[
-         'The first course, Renewable energy basics, is live now: 3 units and 6 lessons, with a quiz after each unit and a final quiz. Register from the courses page and the content opens from your profile.',
-         'The first course is out and the rest are being prepared. Any new course is announced on the site and the initiative accounts.'],
+         'The first course, Renewable energy basics, is on the site now: 3 units and 6 lessons.',
+         'It is on the courses page, and registration is open.'],
       next:['coursestructure','certific','community'] },
 
     { id:'coursestructure', q:'What does a course look like?', k:['course structure','how is a course','how many parts','parts','three parts','modules'],
       grp:'courses', fu:{ time:'courseswhen', cost:'free', more:'certific' },
-      a:['Every course covers one specific topic and is split into 3 ordered units of two lessons each, and each unit ends with a short quiz that checks your understanding before you move on.',
-         'A course is 3 units: learn two lessons, apply them practically, and test yourself before moving to the next unit.'],
+      a:[
+         '3 units, two lessons each, a quiz at the end of every lesson, a quiz per unit, and a final quiz.',
+         '3 units of two lessons, a quiz at the end of each lesson, a quiz per unit, and a final quiz.'],
       next:['certific','practical','quizzes'] },
 
     { id:'certific', q:'Is there a certificate?', k:['certificate','certification','70','certificat','certificate for','get a certificate'],
       grp:'courses', fu:{ more:'certifhow', time:'courseswhen', cost:'free' },
-      a:['Score above 70% across the course quizzes and the course certificate is yours.',
-         'Yes, and the condition is that your total across the quizzes is above 70%.'],
+      a:[
+         'There is no certificate in the course now. What is recorded is your progress and quiz results.',
+         'The course does not issue a certificate now; your progress and quiz results are recorded.'],
       next:['certifhow','coursestructure'] },
 
     { id:'certifhow', q:'How do I get the certificate?', k:['get the certificate','how is the certificate delivered','certificate delivery'],
       grp:'courses',
-      a:['The certificate comes after you pass 70% across the course quizzes, and the delivery details will be announced when the courses open on the site.',
-         'The certificate condition is clear (above 70%), but how it is delivered will be announced with the course launch.'],
+      a:[
+         'No certificate comes out of the course at the moment.',
+         'There is no certificate in the course, so there is nothing to collect.'],
       next:['certific','courseswhen'] },
 
     { id:'coursetopics', q:'What are the courses about?', k:['what are the courses about','course topics','topics','course content','course about'],
       grp:'courses', fu:{ time:'courseswhen', more:'coursestructure' },
       a:[
-         'The first announced topic is a course on cutting your energy use, practical and useful day to day. The rest are being prepared by the team.',
-         'The topics are practical. The first course, Renewable energy basics, is live; the rest are being prepared by the initiative team.'],
+         'The topics: what renewable energy is and its sources, solar and wind, installed capacity in Egypt, the job market, and sizing a solar system.',
+         'From what renewables are, to solar and wind, to Egypt figures, to the job market, to sizing a system.'],
       next:['courseswhen','saveenergy','coursestructure'] },
 
     { id:'courseduration', q:'How long is a course?', k:['course duration','how long','how many hours'],
       grp:'courses',
-      a:['No duration is published on the site yet. What we know is that a course has 3 units, each with two lessons and a quiz, and that is what sets your pace.',
-         'The duration is not settled officially yet. What is certain is 3 consecutive units, each ending with a quiz.'],
+      a:[
+         'A lesson is 7 to 10 minutes of reading, about 52 minutes for the whole course, quizzes aside.',
+         'About 52 minutes of reading for the whole course, quizzes aside.'],
       next:['coursestructure','courseswhen'] },
 
     { id:'courselevel', q:'Is there a required level?', k:['level','beginners','experience needed','difficulty'],
       grp:'courses',
-      a:['No level is stated on the site. A course is one practical topic that moves step by step, so no previous experience is needed.',
-         'The 3 consecutive units let a course start from the beginning, and no experience condition is written.'],
+      a:[
+         'Beginner level, no prior experience needed.',
+         'Beginner, no experience needed.'],
       next:['coursestructure','coursetopics'] },
 
     { id:'practical', q:'Is there hands-on practice?', k:['hands-on','practical','not just theory','exercises'],
       grp:'courses',
-      a:['The courses are not just theoretical videos: you apply what you learn, and learners share with each other as they go.',
-         'Practice is a core part: you apply what you learned and share with other learners in the community.'],
+      a:[
+         'The course is practical: sizing a solar system from the bill to the number of panels, with real figures.',
+         'There is a full sizing example from the bill to panel count, and the Benban power density calculation.'],
       next:['coursestructure','community'] },
 
     { id:'videos', q:'Are there videos in a course?', k:['videos','video','video lessons'],
       grp:'courses',
-      a:['The courses are not just theoretical videos; they include explanation, hands-on practice and quizzes. The exact format will be announced when the courses open.',
-         'Videos alone are not the idea: a course is learning, practice and a quiz. Full details come with the courses.'],
+      a:[
+         'Lesson 1 has a video on YouTube, the other lessons are written.',
+         'One video in lesson 1, the rest is written.'],
       next:['practical','coursestructure'] },
 
     { id:'quizzes', q:'Are there quizzes?', k:['quiz','quizzes','tests','exams'],
       grp:'courses',
-      a:['Each part ends with a short quiz that checks your understanding before you move on to the next part.',
-         'Yes, a quiz after every part, and the scores are what decide the certificate (above 70%).'],
+      a:[
+         'Every lesson ends with a short quiz, every unit has a quiz, and there is a final quiz on the whole course.',
+         'A quiz after every lesson, a quiz per unit, and a final quiz.'],
       next:['certific','coursestructure'] },
 
     { id:'courseregister', q:'How do I register for a course?', k:['register for a course','course registration','join a course','enrol'],
       grp:'courses',
-      a:['Course registration opens with the courses themselves; then you will find a register button on the courses page and the course appears on your profile.',
-         'There is no course registration yet because the courses are being prepared. When they open, registration will be from the courses page.'],
+      a:[
+         'From the courses page, open the course and press register. You need to be signed in.',
+         'Sign in, open the courses page, and press register on Renewable energy basics.'],
       next:['courseswhen','signup'] },
 
     { id:'progress', q:'Is my progress saved?', k:['progress saved','my progress','continue where i left'],
       grp:'courses',
-      a:['Progress will be saved on your site account, so you continue where you stopped on any device.',
-         'Progress is tied to your site account, not the browser, so you can carry on from any device.'],
+      a:[
+         'Your progress is saved on your account, and the next lesson opens when you pass the one before.',
+         'Progress sits on your account, and the next lesson opens when you pass its quiz.'],
       next:['coursestructure','signup'] },
 
     { id:'certifaccredit', q:'Is the certificate accredited?', k:['accredited','accreditation','recognised certificate'],
       grp:'courses',
-      a:['The certificate comes from the She Is Energy initiative itself, and the site says nothing about external accreditation, so I will not claim any.',
-         'What the site states is the course certificate with a score above 70%. Details about any external accreditation are not something I have.'],
+      a:[
+         'There is no certificate in the course, so nothing on accreditation.',
+         'There is no certificate, so nothing on accreditation.'],
       next:['certific','courseswhen'] },
 
     { id:'courselanguage', q:'Are the courses in Arabic?', k:['course language','in arabic','in english'],
       grp:'courses',
-      a:['The site itself is Arabic and English; the language of the course content will be announced when the courses open.',
-         'Nothing is written about the course language yet, and the site exists in both Arabic and English.'],
+      a:[
+         'The course is in Arabic.',
+         'The lessons and quizzes are in Arabic.'],
       next:['lang','courseswhen'] },
 
     { id:'coursecount', q:'How many courses are there?', k:['how many courses','number of courses'],
       grp:'courses',
-      a:['No number is published. What the site says is that each course covers one topic, and the first published topic is cutting energy consumption.',
-         'The number is not announced yet. What is certain is that each course focuses on one topic and is split into 3 units.'],
+      a:[
+         'One course is available: Renewable energy basics.',
+         'One course on the site: Renewable energy basics.'],
       next:['coursetopics','courseswhen'] },
 
     { id:'firstcourse', q:'What is the first course?', k:['first course','first topic'],
       grp:'courses',
-      a:['The first published topic is how to cut your energy consumption: one topic, practical, and useful in your daily life.',
-         'The example on the site: a course on cutting energy consumption, practical and tied to your daily life.'],
+      a:[
+         'The first course is Renewable energy basics: 3 units and 6 lessons, beginner level, with a video in lesson 1.',
+         'Renewable energy basics: 3 units, 6 lessons, beginner, with a video in lesson 1.'],
       next:['saveenergy','courseswhen'] },
 
     { id:'community', q:'What is the community?', k:['community','posts','comments','share with others','community'],
@@ -499,13 +517,14 @@ window.SIE_BOT = {
       next:['bothelp','contact'] },
 
     { id:'bothelp', q:'What can you help with?', k:['what can you help with','what do you know','what can you do'],
-      a:['I can help with the initiative, signing up, account problems, the courses being prepared, the community, privacy, and how to reach the team.',
+      a:['I can help with the initiative, signing up and accounts, the course and its lessons, the community, privacy, and reaching the team.',
          'Site, account, courses and community questions, and if something is not mine, I point you to the contact page.'],
       next:['about','signup','courseswhen'] },
 
     { id:'botfuture', q:'When is the smart version?', k:['smart version','ai version','when will you be smart'],
-      a:['The smart version that answers from the course content comes after the courses themselves, because it learns from that content.',
-         'The smart bot is tied to the courses: once the content is live, the smart version can answer from it.'],
+      a:[
+         'There is no second version of the bot. I answer from written replies by the team.',
+         'There is no second version. I am the only bot on the site, answering from written replies.'],
       next:['botai','courseswhen'] },
 
     { id:'whatisrenewable', q:'What is renewable energy?', k:['renewable energy','what is renewable','clean energy meaning'],
@@ -549,8 +568,9 @@ window.SIE_BOT = {
       next:['whatisrenewable','sdg7'] },
 
     { id:'saveenergy', q:'How do I save energy at home?', k:['save energy','energy consumption','electricity bill','cut my energy'],
-      a:['The simplest things: switch off lights and devices you are not using, use efficient bulbs, and go easy on the air conditioning. The first course is about exactly this.',
-         'Saving energy starts with habits: unplug devices, use LED bulbs, and run appliances only when needed. The course being prepared goes deeper.'],
+      a:[
+         'Simple habits: switch off lights and idle devices, use efficient bulbs, and run the AC less. The course lesson on this goes deeper.',
+         'Saving starts with habits: unplug devices, use LED bulbs, run appliances only when needed.'],
       next:['firstcourse','courseswhen'] },
 
     { id:'egyptenergy', q:'And Egypt in renewable energy?', k:['egypt and energy','energy in egypt','egypt projects'],
@@ -613,7 +633,7 @@ window.SIE_BOT = {
       next:['team','contact'] },
 
     { id:'internships', q:'Are there internships?', k:['internship','training program','internships','training'],
-      a:['No internship programme is published on the site. What it does say is that training is part of the initiative goal, and the courses are the part being prepared now.',
+      a:['No internship programme is published on the site. What it does say is that training is part of the initiative goal, and the course is on the site now.',
          'The site talks about opportunities in training and employment as a goal, but no separate training programme is announced. The courses are what is coming.'],
       next:['jobs','courseswhen'] },
 
@@ -729,48 +749,57 @@ window.SIE_BOT = {
       next:['profile','chatreset'] },
 
     { id:'retake', q:'Can I retake the quiz?', k:['retake','retake the quiz','repeat the quiz'],
-      a:['The site does not say whether a quiz can be retaken. The certificate needs above 70%, and the details come with the courses.',
-         'Nothing on the site about retaking. What is published is that above 70% gets the certificate.'],
+      a:[
+         'A lesson quiz can be retaken until you pass. The unit and final quizzes allow two attempts.',
+         'The lesson quiz can be retaken freely until you pass; the unit and final quizzes allow two attempts.'],
       next:['certific','quizzes'] },
 
     { id:'deadline', q:'Is there a deadline to finish a course?', k:['deadline','how long do i have','time limit'],
-      a:['No duration or deadline is written. The course is 3 units, each ending with a quiz, and you set your own pace.',
-         'No deadline is published. You take it part by part, with a quiz at the end of each.'],
+      a:[
+         'No fixed deadline, you go at your own pace.',
+         'No fixed time, you set the pace.'],
       next:['courseduration','coursestructure'] },
 
     { id:'pdf', q:'Are there PDF files?', k:['pdf','download','downloadable'],
-      a:['The content format is not published yet. What is certain is 3 parts, each ending with a quiz.',
-         'Nothing is written about downloadable files. The details come with the courses.'],
+      a:[
+         'The lessons are on the site, there are no downloadable files.',
+         'No downloads, the lessons are on the site.'],
       next:['videos','coursestructure'] },
 
-    { id:'whowrites', q:'Who writes the courses?', k:['who writes','who prepares the courses','course author'],
-      a:['The course content comes from the initiative team; the first course is live and more are being prepared.',
-         'The initiative team prepares the courses.'],
+    { id:'whowrites', q:'Who writes the courses?', k:['who writes','who wrote the course','who prepares the course','course author'],
+      a:[
+         'The course content is written by the initiative team, and every figure has its source at the end of the lesson.',
+         'The team wrote the content, and every figure carries its source.'],
       next:['team','coursetopics'] },
 
     { id:'morecourses', q:'Will there be more courses?', k:['more courses','other courses','new courses'],
-      a:['The first announced topic is saving energy at home. The rest are being prepared by the team.',
-         'The first course, Renewable energy basics, is live, and the rest are being prepared.'],
+      a:[
+         'One course is available. No others are announced.',
+         'No other courses are announced.'],
       next:['firstcourse','coursetopics'] },
 
     { id:'coursenotify', q:'How will I know when the courses open?', k:['how will i know','notify me','when they open'],
-      a:['Create an account and follow the site and the initiative accounts. The announcement goes out there when the courses open.',
-         'The announcement will be on the site and the official accounts, and the course shows on the courses page.'],
+      a:[
+         'The course is open now: go to the courses page and start.',
+         'The course is open, start from the courses page.'],
       next:['news','courseregister'] },
 
     { id:'coursematerial', q:'Are there extra materials with a course?', k:['extra materials','resources','study material'],
-      a:['The site does not mention extra materials. What is published: 3 parts, each ending with a short quiz.',
-         'No detail on extra material. The known shape is three parts with a quiz at the end of each.'],
+      a:[
+         'Each lesson is written content with a quiz at the end, and lesson 1 has a video.',
+         'Written content with a quiz at the end of each lesson, and a video first.'],
       next:['coursestructure','practical'] },
 
     { id:'quizfail', q:'What if I fail a quiz?', k:['fail the quiz','i failed','did not pass'],
-      a:['Nothing on the site about retakes or a pass mark other than the 70% for the certificate. If it happens, the team answers at the official email.',
-         'What is published is that above 70% gets the certificate. Any other detail comes with the launch.'],
+      a:[
+         'If the lesson quiz is not enough to pass, review the lesson and try again.',
+         'Review the lesson and try again, the lesson quiz can be retaken.'],
       next:['certific','quizzes'] },
 
     { id:'certificatecopy', q:'How do I get the certificate?', k:['get the certificate','certificate delivered','certificate copy'],
-      a:['How the certificate is delivered will be announced with the courses. What is published now is the above 70% condition.',
-         'The certificate details are not published, but the condition is clear: above 70%.'],
+      a:[
+         'There is no certificate in the course now.',
+         'No certificate in the course at the moment.'],
       next:['certifhow','certific'] },
 
     { id:'passwordstrength', q:'What makes a strong password?', k:['strong password','good password','password tips'],
@@ -844,8 +873,9 @@ window.SIE_BOT = {
       next:['bothelp','about'] },
 
     { id:'help', q:'Help me', k:['help me','i need help','can you help'],
-      a:['I can help with the initiative, signing up and accounts, the courses, the community, privacy, and renewable energy.',
-         'Ask me anything about the site: your account, the courses, the community, or reaching the team.'],
+      a:[
+         'I can help with the initiative, signing up and accounts, the course and its lessons, the community, privacy, and renewable energy.',
+         'Ask me anything about the site: your account, the course, the community, or reaching the team.'],
       next:['bothelp','about','contact'] },
 
     { id:'joke', q:'Tell me a joke', k:['tell me a joke','joke','make me laugh'],
@@ -866,6 +896,96 @@ window.SIE_BOT = {
     { id:'botage', q:'How old are you?', k:['how old are you','your age'],
       a:['I am a chatbot, I have no age. I answer from the information on this site.',
          'No age, I am a bot on the site.'],
-      next:['name','botwhat'] }
+      next:['name','botwhat'] },
+
+    { id:'courseoverview', q:'What is in the course?', k:['what is in the course','about the course','course covers'],
+      a:['Renewable energy basics: 3 units, 6 lessons, beginner level, in Arabic. From what renewable energy is to sizing a solar system with a full example.',
+         '6 lessons in 3 units: definition and sources, solar and wind, Egypt and its figures, the job market, power and energy, and sizing a solar system.'],
+      next:['courseunits','coursestructure'] },
+
+    { id:'courseunits', q:'What are the units?', k:['the units','how many units','course units'],
+      a:['Unit 1 Foundations and technologies, unit 2 Renewables in Egypt and the job market, unit 3 Measurement and practical sizing.',
+         'Three units: foundations, Egypt and the job market, and practical sizing. Two lessons each.'],
+      next:['unit1','unit2','unit3'] },
+
+    { id:'unit1', q:'What is in unit 1?', k:['unit 1','first unit','unit one'],
+      a:['Unit 1, Foundations and technologies: the definition of renewable energy and its sources, then solar and wind and how they work.',
+         'The first unit builds the base: the definition and its limits, the five classes, then solar and wind in detail.'],
+      next:['lesson1','lesson2','courseunits'] },
+
+    { id:'unit2', q:'What is in unit 2?', k:['unit 2','second unit','unit two'],
+      a:['Unit 2, Renewables in Egypt and the job market: installed capacity and projects, then the job market and skills.',
+         'The second unit is Egypt: official figures, capacity and Benban, then the roles and skills the market needs.'],
+      next:['lesson3','lesson4','courseunits'] },
+
+    { id:'unit3', q:'What is in unit 3?', k:['unit 3','third unit','unit three'],
+      a:['Unit 3, Measurement and practical sizing: power, energy and units, then sizing a solar system with a worked example.',
+         'The last unit is practical: power versus energy, reading a bill, and sizing a system from consumption to panel count.'],
+      next:['lesson5','lesson6','courseunits'] },
+
+    { id:'lesson1', q:'What is lesson 1 about?', k:['lesson 1','first lesson','lesson one'],
+      a:['Lesson 1, Renewable energy: definition and sources (7 min): the definition and its limits, the five classes, and how each becomes electricity.',
+         'The first lesson defines renewables precisely, classifies the five sources, and draws the line from fossil fuel. It has the video.'],
+      next:['lesson2','coursevideo'] },
+
+    { id:'lesson2', q:'What is lesson 2 about?', k:['lesson 2','second lesson','lesson two'],
+      a:['Lesson 2, Solar and wind (9 min): the photovoltaic cell, effective sun hours, and the cube of wind speed.',
+         'The second lesson covers how solar and wind work, the variable that drives output, and the limits of each.'],
+      next:['lesson1','lesson3'] },
+
+    { id:'lesson3', q:'What is lesson 3 about?', k:['lesson 3','third lesson','lesson three'],
+      a:['Lesson 3, Installed capacity in Egypt and operating projects (9 min): the Authority and international figures, Benban, and the official target.',
+         'The third lesson is Egypt in numbers: 8.6 GW at end of FY2024/2025, 9,258 MW in the 2025 statistics, Benban, and the 42% target.'],
+      next:['lesson2','lesson4'] },
+
+    { id:'lesson4', q:'What is lesson 4 about?', k:['lesson 4','fourth lesson','lesson four'],
+      a:['Lesson 4, The job market and required skills (8 min): the project value chain, technical and administrative roles, and qualification routes.',
+         'The fourth lesson is work: which roles exist, what each needs, and how to start with no experience.'],
+      next:['lesson3','lesson5','jobs'] },
+
+    { id:'lesson5', q:'What is lesson 5 about?', k:['lesson 5','fifth lesson','lesson five'],
+      a:['Lesson 5, Power, energy and units (9 min): the difference, the multiples, reading a bill, and a simple daily load profile.',
+         'The fifth lesson is the arithmetic: power is a rate, energy is the total, energy equals power times time.'],
+      next:['lesson4','lesson6'] },
+
+    { id:'lesson6', q:'What is lesson 6 about?', k:['lesson 6','sixth lesson','lesson six'],
+      a:['Lesson 6, Sizing a small solar system (10 min): from consumption to capacity, losses, panel count, with a full example.',
+         'The last lesson is practical: a worked sizing from the bill to panel count and inverter capacity.'],
+      next:['lesson5','coursestructure'] },
+
+    { id:'coursevideo', q:'Is there a video in the course?', k:['course video','is there a video','the video'],
+      a:['Lesson 1 has a video on YouTube, at the top of the lesson page.',
+         'One video, in lesson 1. The other lessons are written.'],
+      next:['lesson1','videos'] },
+
+    { id:'courseenroll', q:'How do I open the course?', k:['open the course','enter the course','join the course','enrol'],
+      a:['From the courses page, open the course and press register. Lessons then open in order.',
+         'You need an account and to register in the course. Lessons do not open before that.'],
+      next:['signup','courseregister'] },
+
+    { id:'quizlesson', q:'How is the lesson quiz scored?', k:['lesson quiz','quiz scoring','pass mark'],
+      a:['The lesson quiz is two multiple choice questions and the pass mark is 50%. No answers are shown: if it is not enough, review the lesson and try again.',
+         'Nothing is revealed in the lesson quiz. You retake it until you pass, and passing opens the next lesson.'],
+      next:['quizzes','lesson1'] },
+
+    { id:'quizunit', q:'How many attempts does a unit quiz allow?', k:['unit quiz','attempts','how many attempts'],
+      a:['A unit quiz has 10 questions, two attempts, and a 50% pass mark. If you pass you see what was right and wrong; if not, only the correct answers.',
+         'Units: two attempts and a 50% pass mark. Full review after passing, correct answers only before that.'],
+      next:['quizzes','quizfinal'] },
+
+    { id:'quizfinal', q:'What about the final quiz?', k:['final quiz','final exam'],
+      a:['The final quiz has 10 questions across all three units, two attempts, a 70% pass mark, and it opens after the unit quizzes.',
+         'The final covers the whole course: 10 questions, two attempts, 70% to pass.'],
+      next:['quizunit','quizzes'] },
+
+    { id:'coursefree', q:'Does the course cost anything?', k:['course cost','course free','course price'],
+      a:['The course is free, you only need an account and to register.',
+         'Free, all of it.'],
+      next:['free','courseregister'] },
+
+    { id:'coursestart', q:'Where do I start?', k:['where do i start the course','how do i start the course','first step in the course'],
+      a:['Create an account, then register in Renewable energy basics from the courses page and start lesson 1.',
+         'The start: an account, register in the course, then lesson 1 with its video.'],
+      next:['signup','courseenroll'] }
   ]
 };
