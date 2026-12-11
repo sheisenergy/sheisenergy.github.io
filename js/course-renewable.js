@@ -27,7 +27,8 @@
         { q: L('ما الذي يجعل مصدرًا ما «متجددًا»؟', 'What makes a source "renewable"?'), options: { ar: ['انخفاض تكلفته', 'تجدد المصدر في الطبيعة بمعدل يقارب الاستهلاك', 'خلوّه من أي أثر بيئي'], en: ['Its low cost', 'The source renewing in nature near the consumption rate', 'Its having no environmental impact'] }, correct: 1, why: L('التعريف يقوم على تجدد المصدر، لا على السعر ولا على الأثر.', 'The definition rests on the source renewing, not on price or impact.') },
         { q: L('أي مما يلي ليس من فئات المصادر المتجددة؟', 'Which of these is not a renewable source class?'), options: { ar: ['الجيوحرارية', 'الكتلة الحيوية', 'الغاز الطبيعي المسال'], en: ['Geothermal', 'Biomass', 'Liquefied natural gas'] }, correct: 2, why: L('الغاز الطبيعي وقود أحفوري، أي مخزون لا تدفق.', 'Natural gas is a fossil fuel, a stock rather than a flow.') },
         { q: L('ما الفرق البنيوي الأساسي بين المتجددة والوقود الأحفوري؟', 'What is the basic structural difference between renewables and fossil fuel?'), options: { ar: ['التدفق مقابل المخزون', 'الحجم مقابل الوزن', 'السعر مقابل الجودة'], en: ['Flow versus stock', 'Volume versus weight', 'Price versus quality'] }, correct: 0, why: L('المتجددة تدفّق يتجدد، والحفري مخزون يستنزف.', 'Renewables are a flow that renews; fossil fuel is a stock that depletes.') }
-      ],
+,
+        { q: L('أي وصف يعبّر عن الفرق بين التدفق والمخزون؟', 'Which statement captures flow versus stock?'), options: { ar: ['الشمس تدفّق يتجدد، والفحم مخزون جيولوجي', 'الشمس مخزون، والفحم تدفّق', 'الاثنان مخزون يتجدد'], en: ['The sun is a renewing flow; coal is a geological stock', 'The sun is a stock; coal is a flow', 'Both are a renewing stock'] }, correct: 0, why: L('المتجددة تدفّق يتجدد باستمرار، والحفري مخزون تكون على ملايين السنين.', 'Renewables are a continuously renewing flow; fossil fuel is a stock formed over millions of years.') }      ],
       sources: ['nrea']
     },
     {
@@ -47,7 +48,8 @@
         { q: L('مع أي قوة تتناسب القدرة المتاحة من الرياح؟', 'Wind available power scales with which power of speed?'), options: { ar: ['الجذر التربيعي للسرعة', 'السرعة نفسها', 'مكعب السرعة'], en: ['The square root of speed', 'Speed itself', 'The cube of speed'] }, correct: 2, why: L('القدرة المتاحة تتناسب مع مكعب سرعة الرياح.', 'Available power scales with the cube of wind speed.') },
         { q: L('منظومة ٥ كيلووات تعمل ٤ ساعات شمس فعّالة، إنتاجها اليومي؟', 'A 5 kW array with 4 effective sun hours produces how much per day?'), options: { ar: ['٩ كيلووات ساعة', '٢٠ كيلووات ساعة', '٤٥ كيلووات ساعة'], en: ['9 kWh', '20 kWh', '45 kWh'] }, correct: 1, why: L('القدرة × الزمن: ٥ × ٤ = ٢٠ كيلووات ساعة.', 'Power × time: 5 × 4 = 20 kWh.') },
         { q: L('أي متغيّر يدخل الحساب عند تقييم موقع شمسي؟', 'Which variable enters the calculation for a solar site?'), options: { ar: ['عدد ساعات النهار', 'ساعات الشمس الفعّالة', 'متوسط الحرارة السنوية'], en: ['Daylight hours', 'Effective sun hours', 'Annual average temperature'] }, correct: 1, why: L('الحساب يعتمد على ساعات الشمس الفعّالة لا على طول النهار.', 'The calculation uses effective sun hours, not daylight length.') }
-      ],
+,
+        { q: L('ماذا تعني «ساعة الشمس الفعّالة»؟', 'What does an effective sun hour mean?'), options: { ar: ['ساعة من النهار أيًا كانت شدة الإشعاع', 'ساعة يبلغ فيها الإشعاع المستوى المرجعي الذي تُقاس عليه الألواح', 'ساعة يكون فيها الجو صافيًا تمامًا'], en: ['An hour of daylight whatever the radiation', 'An hour in which radiation reaches the reference level used to rate panels', 'An hour of perfectly clear sky'] }, correct: 1, why: L('الساعة الفعّالة تُقاس بشدة الإشعاع لا بعدد ساعات النهار.', 'An effective hour is measured by radiation intensity, not by daylight length.') }      ],
       sources: ['ifc', 'moee']
     },
     {
@@ -67,7 +69,8 @@
         { q: L('حسب إحصاءات الوكالة الدولية، نسبة المتجددة من كهرباء مصر في ٢٠٢٥؟', 'Per the international agency, renewables were what share of Egypt electricity in 2025?'), options: { ar: ['٤٫٦٪', '١٤٫٦٪', '٤٤٫٦٪'], en: ['4.6%', '14.6%', '44.6%'] }, correct: 1, why: L('النسبة المعلنة ١٤٫٦٪ في إحصاءات ٢٠٢٥.', 'The reported figure is 14.6% in the 2025 statistics.') },
         { q: L('ما القدرة الإجمالية لبنبان ومساحتها؟', 'What are Benban total capacity and area?'), options: { ar: ['١٦٥٠ ميجاوات على نحو ٣٧ كم²', '١٦٥ ميجاوات على نحو ٣٧ كم²', '١٦٥٠ ميجاوات على نحو ٣٫٧ كم²'], en: ['1,650 MW over about 37 km²', '165 MW over about 37 km²', '1,650 MW over about 3.7 km²'] }, correct: 0, why: L('٣٢ محطة بقدرة ١٦٥٠ ميجاوات على مساحة تقارب ٣٧ كم².', '32 plants totalling 1,650 MW over roughly 37 km².') },
         { q: L('لماذا لا يُطرح رقم المستهدف من النسبة الحالية مباشرة؟', 'Why not subtract the current share from the target directly?'), options: { ar: ['لأن الرقمين من وثيقتين وتاريخين مختلفين', 'لأن النسبة الحالية غير صحيحة', 'لأن المستهدف غير رسمي'], en: ['Because the two figures come from different documents and dates', 'Because the current share is wrong', 'Because the target is not official'] }, correct: 0, why: L('الاختلاف في التاريخ والنطاق يمنع الطرح المباشر.', 'Differing dates and scope rule out direct subtraction.') }
-      ],
+,
+        { q: L('ما القدرة المركبة من الطاقة المتجددة بنهاية ٢٠٢٤/٢٠٢٥ حسب هيئة الطاقة الجديدة والمتجددة؟', 'What was installed renewable capacity at the end of FY2024/2025 per the Authority?'), options: { ar: ['نحو ٨٫٦ جيجاوات', 'نحو ٤٫٢ جيجاوات', 'نحو ١٣٫٨ جيجاوات'], en: ['About 8.6 GW', 'About 4.2 GW', 'About 13.8 GW'] }, correct: 0, why: L('الرقم ٨٫٦ جيجاوات من نشرة الهيئة، و١٣٫٨ جيجاوات هي القدرة تحت التطوير.', 'The 8.6 GW figure is from the Authority bulletin; 13.8 GW is the capacity under development.') }      ],
       sources: ['nrea', 'irena', 'ifc', 'target', 'moee']
     },
     {
@@ -86,7 +89,8 @@
         { q: L('أي مرحلة تسبق التصميم في سلسلة القيمة؟', 'Which stage precedes design in the value chain?'), options: { ar: ['تحديد الموقع والقياس', 'التركيب', 'التشغيل والصيانة'], en: ['Site identification and measurement', 'Installation', 'Operation and maintenance'] }, correct: 0, why: L('القياس يسبق التصميم لأن التصميم يُبنى على بيانات الموقع.', 'Measurement precedes design because design rests on site data.') },
         { q: L('أي كفاءة تشترك فيها كل الأدوار الفنية؟', 'Which competency is shared by all technical roles?'), options: { ar: ['أساسيات الكهرباء والقياس', 'إدارة الميزانيات', 'التسويق الرقمي'], en: ['Electricity and measurement fundamentals', 'Budget management', 'Digital marketing'] }, correct: 0, why: L('الأساس الكهربائي والحسابي مشترك بين الأدوار الفنية.', 'The electrical and numerical base is shared across technical roles.') },
         { q: L('ما المقياس العملي للتقدم؟', 'What is the practical measure of progress?'), options: { ar: ['عدد الدورات', 'القدرة على الإنجاز دون مساعدة', 'عدد الشهادات'], en: ['Number of courses', 'Ability to perform unaided', 'Number of certificates'] }, correct: 1, why: L('المعيار هو ما تستطيع إنجازه دون مساعدة.', 'The test is what you can do unaided.') }
-      ],
+,
+        { q: L('أي هذه المراحل تسبق التركيب في سلسلة القيمة؟', 'Which of these stages comes before installation in the value chain?'), options: { ar: ['التصميم والتقدير', 'التشغيل والصيانة', 'التقارير النهائية'], en: ['Design and sizing', 'Operation and maintenance', 'Final reporting'] }, correct: 0, why: L('التصميم والتقدير يسبقان التوريد والتركيب، ثم يأتي التشغيل والصيانة.', 'Design and sizing precede procurement and installation, then operation and maintenance follow.') }      ],
       sources: ['nrea', 'moee']
     },
     {
@@ -106,7 +110,8 @@
         { q: L('ما وحدة الطاقة؟', 'Which is the unit of energy?'), options: { ar: ['الكيلوواط', 'الكيلوواط ساعة', 'الفولت'], en: ['Kilowatt', 'Kilowatt-hour', 'Volt'] }, correct: 1, why: L('الكيلوواط قدرة، والكيلوواط ساعة طاقة على مدار زمن.', 'The kilowatt is power; the kilowatt-hour is energy over time.') },
         { q: L('ألف ميجاوات تساوي كم جيجاوات؟', 'A thousand megawatts equals how many gigawatts?'), options: { ar: ['واحدًا', 'عشرة', 'مئة'], en: ['One', 'Ten', 'A hundred'] }, correct: 0, why: L('١٬٠٠٠ ميجاوات = ١ جيجاوات.', '1,000 MW = 1 GW.') },
         { q: L('استهلاك شهري ٩٠٠ كيلوواط ساعة على ٣٠ يومًا، الاستهلاك اليومي؟', 'Monthly consumption of 900 kWh over 30 days gives what daily figure?'), options: { ar: ['٣٠ كيلوواط ساعة', '٩٠ كيلوواط ساعة', '٢٧٠ كيلوواط ساعة'], en: ['30 kWh', '90 kWh', '270 kWh'] }, correct: 0, why: L('٩٠٠ ÷ ٣٠ = ٣٠ كيلوواط ساعة في اليوم.', '900 ÷ 30 = 30 kWh per day.') }
-      ],
+,
+        { q: L('أي رقم في الفاتورة يُبنى عليه اختيار العاكس؟', 'Which figure on the bill drives the inverter selection?'), options: { ar: ['كمية الاستهلاك بالكيلوواط ساعة', 'القدرة التعاقدية أو الحمل الأقصى', 'قيمة الفاتورة بالجنيه'], en: ['Consumption in kilowatt-hours', 'Contracted capacity or peak load', 'The bill amount'] }, correct: 1, why: L('العاكس يُختار على القدرة اللحظية، والاستهلاك يُستخدم لتقدير الطاقة.', 'The inverter is chosen on instantaneous capacity; consumption is used for energy sizing.') }      ],
       sources: ['nrea']
     },
     {
@@ -126,7 +131,8 @@
         { q: L('احتياج يومي ١٠ كيلوواط ساعة و٥ ساعات شمس، القدرة قبل الفواقد؟', 'A 10 kWh daily need with 5 sun hours gives what capacity before losses?'), options: { ar: ['٢ كيلووات', '٥ كيلووات', '٥٠ كيلووات'], en: ['2 kW', '5 kW', '50 kW'] }, correct: 0, why: L('١٠ ÷ ٥ = ٢ كيلووات.', '10 ÷ 5 = 2 kW.') },
         { q: L('كيف تُدخل الفواقد في الحساب؟', 'How are losses applied?'), options: { ar: ['بطرح نسبتها من الطاقة', 'بقسمة القدرة على (١ − نسبة الفواقد)', 'بضرب القدرة في نسبة الفواقد'], en: ['By subtracting their share from the energy', 'By dividing capacity by (1 − loss share)', 'By multiplying capacity by the loss share'] }, correct: 1, why: L('القسمة على (١ − نسبة الفواقد) ترفع القدرة لتغطية الفاقد.', 'Dividing by (1 − loss share) raises capacity to cover the loss.') },
         { q: L('ما الخطأ الأكبر شيوعًا في التقدير؟', 'What is the most common sizing error?'), options: { ar: ['حساب القدرة على الاستهلاك الكلي دون فصل النهاري عن الليلي', 'زيادة عدد الألواح', 'قياس ساعات الشمس'], en: ['Sizing on total consumption without separating day from night', 'Adding too many panels', 'Measuring sun hours'] }, correct: 0, why: L('الاستهلاك الليلي لا يغطيه إنتاج نهاري إلا بتخزين أو شبكة.', 'Night consumption is not covered by daytime production without storage or grid supply.') }
-      ],
+,
+        { q: L('لو زادت نسبة الفواقد في النظام، ماذا يحدث للقدرة المطلوبة؟', 'If system losses increase, what happens to the required capacity?'), options: { ar: ['تزيد', 'تقل', 'لا تتغير'], en: ['It increases', 'It decreases', 'It does not change'] }, correct: 0, why: L('القسمة على (١ − نسبة الفواقد) ترفع القدرة كلما زادت الفواقد.', 'Dividing by (1 − loss share) raises capacity as losses grow.') }      ],
       sources: ['nrea', 'ifc']
     }
   ];

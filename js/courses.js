@@ -17,8 +17,16 @@
     unitWord: 'Unit', video: 'Intro video', taskTitle: 'Practical task', quiz: 'Unit quiz',
     finished: 'Course completed', lessonsDone: 'lessons completed', notEnrolled: 'You are not registered in this course yet.',
     regFirst: 'Register first, then the content opens from your profile.',
-    quizTitle: 'Quick quiz', quizIntro: 'Answer these before you mark the lesson complete.',
-    worked: 'Worked example', loading: 'Loading...', quizCheck: 'Check my answers', quizScore: 'Your score', quizRight: 'Correct', quizWrong: 'Not quite',
+    quizTitle: 'Quick quiz',
+    worked: 'Worked example', loading: 'Loading...', quizCheck: 'Submit the quiz',
+    quizIntro: 'Answer the questions, then submit. No answers are shown here: if the score is not enough, review the lesson and try again.',
+    quizDoneTag: 'Quiz passed', quizDoneBody: 'You passed the lesson quiz. The lesson is complete and the next one is open.',
+    quizRetry: 'Not enough to pass. Review the lesson and try again.',
+    contactUs: 'Talk to us', lessonDoneTag: 'Lesson complete', lessonNotDone: 'Lesson not complete',
+    lessonOpenHint: 'Pass the lesson quiz and the next lesson opens.', attempted: 'Attempt used',
+    triesLeft1: '1 attempt left.', triesLeft2: '2 attempts left.', triesOver: 'Your attempts are used up',
+    triesOverBody: 'This quiz allows two attempts, and both are used without reaching the pass mark.',
+    quizCorrectOnly: 'The correct answers are marked below.', retryBtn: 'Try again', quizScore: 'Your score', quizRight: 'Correct', quizWrong: 'Not quite',
     quizFirst: 'Answer the quiz first', sources: 'Sources', quizNeedAll: 'Answer every question first',
     unitQuiz: 'Unit quiz', finalQuiz: 'Final quiz', quizLocked: 'The quiz is still locked',
     quizLockedUnit: 'This quiz opens after you finish the unit\'s lessons.', quizLockedFinal: 'The final quiz opens after you pass all three unit quizzes.',
@@ -40,8 +48,16 @@
     unitWord: 'الوحدة', video: 'فيديو تعريفي', taskTitle: 'تطبيق عملي', quiz: 'اختبار الوحدة',
     finished: 'خلصتي الكورس', lessonsDone: 'دروس مكتملة', notEnrolled: 'لسه مش مسجّلة في الكورس ده.',
     regFirst: 'سجّلي الأول، وبعدها المحتوى بيفتح من بروفايلك.',
-    quizTitle: 'اختبار صغير', quizIntro: 'جاوبي على الأسئلة دي قبل ما تعلّمي الدرس كمكتمل.',
-    worked: 'مثال حسابي', loading: 'بيتحمّل…', quizCheck: 'صحّحي إجابتي', quizScore: 'نتيجتك', quizRight: 'صح', quizWrong: 'غلط',
+    quizTitle: 'اختبار صغير',
+    worked: 'مثال حسابي', loading: 'بيتحمّل…', quizCheck: 'سلّمي الاختبار',
+    quizIntro: 'جاوبي على الأسئلة وسلّمي. مفيش تصحيح بيظهر هنا: لو الدرجة مش كفاية، راجعي الدرس وجرّبي تاني.',
+    quizDoneTag: 'الاختبار عدّى', quizDoneBody: 'عدّيتي اختبار الدرس، والدرس مكتمل واللي بعده اتفتح.',
+    quizRetry: 'الدرجة مش كفاية للنجاح. راجعي الدرس وجرّبي تاني.',
+    contactUs: 'كلّمينا', lessonDoneTag: 'الدرس مكتمل', lessonNotDone: 'الدرس مش مكتمل',
+    lessonOpenHint: 'حلّي اختبار الدرس، ولما تعدّي يتفتح اللي بعده.', attempted: 'اتحل',
+    triesLeft1: 'فاضلك محاولة واحدة.', triesLeft2: 'فاضلك محاولتين.', triesOver: 'خلصت محاولاتك',
+    triesOverBody: 'الاختبار ده بيتحل مرتين، وخلصت المحاولتين من غير ما توصلي للدرجة المطلوبة.',
+    quizCorrectOnly: 'الإجابات الصح معلّمة تحت.', retryBtn: 'جرّبي تاني', quizScore: 'نتيجتك', quizRight: 'صح', quizWrong: 'غلط',
     quizFirst: 'جاوبي على الاختبار الأول', sources: 'المصادر', quizNeedAll: 'جاوبي على كل الأسئلة الأول',
     unitQuiz: 'اختبار الوحدة', finalQuiz: 'الاختبار النهائي', quizLocked: 'الاختبار لسه مقفول',
     quizLockedUnit: 'الاختبار بيفتح بعد ما تخلّصي دروس الوحدة.', quizLockedFinal: 'الاختبار النهائي بيفتح بعد ما تنجحي في اختبارات الوحدات التلاتة.',
@@ -229,15 +245,17 @@
           (lock ? '<span class="lr-go is-locked" aria-label="' + esc(T.locked) + '" title="' + esc(T.locked) + '">&#128274;</span>' : '<a class="lr-go" href="lesson.html?c=' + esc(c.slug) + '&l=' + esc(l.id) + '">' + (done ? esc(T.openCourse) : esc(T.next)) + '</a>') +
           '</div>';
       });
-      var uq = 'u' + u.n, uDone = unitAllDone(c, u), uPass = quizPassed(c.slug, uq);
-      h += '<div class="lesson-row is-quiz' + (uPass ? ' is-done' : '') + '"><span class="lr-ico">' + (uPass ? '✓' : '?') + '</span><span class="lr-main"><b>' + esc(T.unitQuiz) + ' ' + num(u.n) + '</b><i>' + (uPass ? esc(T.passedTag) : uDone ? esc(T.ready) : esc(T.locked)) + '</i></span>' +
-        (uDone ? '<a class="lr-go" href="quiz.html?c=' + esc(c.slug) + '&q=' + uq + '">' + esc(uPass ? T.openCourse : T.ready) + '</a>' : '<span class="lr-go is-locked" aria-label="' + esc(T.locked) + '" title="' + esc(T.locked) + '">&#128274;</span>') + '</div>';
+      var uq = 'u' + u.n, uDone = unitAllDone(c, u), uPass = quizPassed(c.slug, uq), uTries = attemptCount(c.slug, uq);
+      var uState = uPass ? T.passedTag : (uTries >= MAX_TRIES ? T.triesOver : uDone ? (uTries ? (MAX_TRIES - uTries === 1 ? T.triesLeft1 : T.triesLeft2) : T.ready) : T.locked);
+      h += '<div class="lesson-row is-quiz' + (uPass ? ' is-done' : '') + '"><span class="lr-ico">' + (uPass ? '✓' : '?') + '</span><span class="lr-main"><b>' + esc(T.unitQuiz) + ' ' + num(u.n) + '</b><i>' + esc(uState) + '</i></span>' +
+        (uDone && uTries < MAX_TRIES ? '<a class="lr-go" href="quiz.html?c=' + esc(c.slug) + '&q=' + uq + '">' + esc(uPass ? T.openCourse : T.ready) + '</a>' : '<span class="lr-go is-locked" aria-label="' + esc(T.locked) + '" title="' + esc(T.locked) + '">&#128274;</span>') + '</div>';
       h += '</div></section>';
     });
-    var fPass = quizPassed(c.slug, 'final'), fOpen = allUnitsPassed(c);
+    var fPass = quizPassed(c.slug, 'final'), fOpen = allUnitsPassed(c), fTries = attemptCount(c.slug, 'final');
+    var fState = fPass ? T.passedTag : (fTries >= MAX_TRIES ? T.triesOver : fOpen ? (fTries ? (MAX_TRIES - fTries === 1 ? T.triesLeft1 : T.triesLeft2) : T.ready) : T.locked);
     h += '<section class="unit-block final-block"><div class="unit-head"><span class="step-num">★</span><div><h3>' + esc(T.finalQuiz) + '</h3><p>' + esc(isEn ? 'Covers all three units.' : 'على الوحدات التلاتة كلها.') + '</p></div></div>';
-    h += '<div class="lesson-row is-quiz' + (fPass ? ' is-done' : '') + '"><span class="lr-ico">' + (fPass ? '✓' : '★') + '</span><span class="lr-main"><b>' + esc(T.finalQuiz) + '</b><i>' + (fPass ? esc(T.passedTag) : fOpen ? esc(T.ready) : esc(T.locked)) + '</i></span>' +
-      (fOpen ? '<a class="lr-go" href="quiz.html?c=' + esc(c.slug) + '&q=final">' + esc(fPass ? T.openCourse : T.ready) + '</a>' : '<span class="lr-go is-locked" aria-label="' + esc(T.locked) + '" title="' + esc(T.locked) + '">&#128274;</span>') + '</div></section>';
+    h += '<div class="lesson-row is-quiz' + (fPass ? ' is-done' : '') + '"><span class="lr-ico">' + (fPass ? '✓' : '★') + '</span><span class="lr-main"><b>' + esc(T.finalQuiz) + '</b><i>' + esc(fState) + '</i></span>' +
+      (fOpen && fTries < MAX_TRIES ? '<a class="lr-go" href="quiz.html?c=' + esc(c.slug) + '&q=final">' + esc(fPass ? T.openCourse : T.ready) + '</a>' : '<span class="lr-go is-locked" aria-label="' + esc(T.locked) + '" title="' + esc(T.locked) + '">&#128274;</span>') + '</div></section>';
     root.innerHTML = h;
   }
 
@@ -281,37 +299,20 @@
         }).join('') + '</div>';
       }
     });
-    h += quizBlock(l);
+    h += quizBlock(l, c);
     h += sourcesBlock(l, c);
     if (l.discuss) h += '<div class="discuss"><b>' + esc(T.discuss) + '</b><p>' + esc(t(l.discuss)) + '</p></div>';
-    h += '<div class="complete-bar' + (done ? ' is-done' : '') + '"><div><b>' + esc(done ? T.completed : (isEn ? 'Finished the lesson?' : 'خلصتي الشرح؟')) + '</b><i>' + esc(done ? T.nextUnlocked : (isEn ? 'Mark it complete so the next lesson opens.' : 'علّمي الدرس كمكتمل علشان اللي بعده يتفتح.')) + '</i></div>';
-    if (!done) h += '<button type="button" class="btn btn-solid" id="doneBtn" disabled>' + esc(l.quiz && l.quiz.length ? T.quizFirst : T.complete) + '</button>';
-    else if (nx) h += '<a class="btn btn-solid" href="lesson.html?c=' + esc(c.slug) + '&l=' + esc(nx.id) + '">' + esc(T.next) + '</a>';
+    h += '<div class="complete-bar' + (done ? ' is-done' : '') + '"><div><b>' + esc(done ? T.lessonDoneTag : T.lessonNotDone) + '</b><i>' + esc(done ? T.nextUnlocked : T.lessonOpenHint) + '</i></div>';
+    if (done && nx) h += '<a class="btn btn-solid" href="lesson.html?c=' + esc(c.slug) + '&l=' + esc(nx.id) + '">' + esc(T.next) + '</a>';
     h += '</div>';
     h += '<div class="lesson-nav">' + (idx > 0 ? '<a class="btn btn-outline" href="lesson.html?c=' + esc(c.slug) + '&l=' + esc(all[idx - 1].id) + '">' + esc(T.prev) + '</a>' : '<a class="btn btn-outline" href="course.html?c=' + esc(c.slug) + '">' + esc(T.backCourse) + '</a>') +
       (idx > 0 ? '<a class="btn btn-outline" href="course.html?c=' + esc(c.slug) + '">' + esc(T.backCourse) + '</a>' : '') + '</div>';
     root.innerHTML = h;
-    var db = $('doneBtn');
-    if (db) db.addEventListener('click', function () { complete(c.slug, l.id, db); });
     var qc = $('quizCheck');
-    if (qc) qc.addEventListener('click', function () { checkQuiz(l); });
+    if (qc) qc.addEventListener('click', function () { submitQuiz(c, l, qc); });
   }
 
   // ---------- الاختبار والمصادر ----------
-  function quizBlock(l) {
-    if (!l.quiz || !l.quiz.length) return '';
-    var h = '<section class="lesson-quiz" id="lessonQuiz"><h2 class="lesson-h2">' + esc(T.quizTitle) + '</h2><p class="quiz-intro">' + esc(T.quizIntro) + '</p>';
-    l.quiz.forEach(function (q, qi) {
-      h += '<div class="quiz-q" data-q="' + qi + '"><p class="qq-text"><span class="qq-num">' + num(qi + 1) + '</span>' + esc(t(q.q)) + '</p><div class="qq-opts">';
-      t(q.options).forEach(function (opt, oi) {
-        h += '<label class="qq-opt"><input type="radio" name="q' + qi + '" value="' + oi + '"><span>' + esc(opt) + '</span></label>';
-      });
-      h += '</div><p class="qq-fb" hidden></p></div>';
-    });
-    h += '<button type="button" class="btn btn-solid" id="quizCheck">' + esc(T.quizCheck) + '</button>';
-    h += '<p class="quiz-score" id="quizScore" hidden></p></section>';
-    return h;
-  }
   function sourcesBlock(l, c) {
     if (!l.sources || !l.sources.length || !c.sources) return '';
     var h = '<section class="lesson-sources"><b>' + esc(T.sources) + '</b><ul>';
@@ -322,35 +323,71 @@
     });
     return h + '</ul></section>';
   }
-  function checkQuiz(l) {
+
+  // ---------- اختبار الدرس: مرة بعد مرة لحد النجاح، من غير أي تصحيح ----------
+  function quizBlock(l, c) {
+    if (!l.quiz || !l.quiz.length) return '';
+    if (isDone(c.slug, l.id)) {
+      return '<section class="lesson-quiz" id="lessonQuiz"><h2 class="lesson-h2">' + esc(T.quizTitle) + '</h2>' +
+        '<div class="panel notice quiz-passed"><b>' + esc(T.quizDoneTag) + '</b><p>' + esc(T.quizDoneBody) + '</p></div></section>';
+    }
+    var h = '<section class="lesson-quiz" id="lessonQuiz"><h2 class="lesson-h2">' + esc(T.quizTitle) + '</h2><p class="quiz-intro">' + esc(T.quizIntro) + '</p>';
+    l.quiz.forEach(function (q, qi) {
+      h += '<div class="quiz-q" data-q="' + qi + '"><p class="qq-text"><span class="qq-num">' + num(qi + 1) + '</span>' + esc(t(q.q)) + '</p><div class="qq-opts">';
+      t(q.options).forEach(function (opt, oi) {
+        h += '<label class="qq-opt"><input type="radio" name="q' + qi + '" value="' + oi + '"><span>' + esc(opt) + '</span></label>';
+      });
+      h += '</div></div>';
+    });
+    h += '<button type="button" class="btn btn-solid" id="quizCheck">' + esc(T.quizCheck) + '</button>';
+    h += '<p class="quiz-score" id="quizScore" hidden></p></section>';
+    return h;
+  }
+
+  function submitQuiz(c, l, btn) {
     var qs = document.querySelectorAll('#lessonQuiz .quiz-q'), right = 0, answered = 0;
     Array.prototype.forEach.call(qs, function (el, qi) {
       var picked = el.querySelector('input:checked');
-      var fb = el.querySelector('.qq-fb');
-      if (!picked) { fb.hidden = true; return; }
+      if (!picked) return;
       answered++;
-      var ok = Number(picked.value) === l.quiz[qi].correct;
-      if (ok) right++;
-      el.classList.toggle('is-right', ok);
-      el.classList.toggle('is-wrong', !ok);
-      fb.hidden = false;
-      fb.textContent = (ok ? T.quizRight : T.quizWrong) + ' — ' + t(l.quiz[qi].why);
+      if (Number(picked.value) === l.quiz[qi].correct) right++;
     });
     var score = $('quizScore');
     if (answered < qs.length) {
-      if (score) { score.hidden = false; score.textContent = T.quizNeedAll; }
+      if (score) { score.hidden = false; score.className = 'quiz-score is-no'; score.textContent = T.quizNeedAll; }
       return;
     }
-    if (score) { score.hidden = false; score.textContent = T.quizScore + ': ' + num(right) + ' ' + T.of + ' ' + num(qs.length); }
-    var db = $('doneBtn');
-    if (db && db.disabled) { db.disabled = false; db.textContent = T.complete; }
+    var pct = Math.round(right * 100 / qs.length), pass = pct >= (c.passMark || 70);
+    if (!pass) {
+      if (score) { score.hidden = false; score.className = 'quiz-score is-no'; score.textContent = T.quizRetry; }
+      return;
+    }
+    btn.disabled = true;
+    if (score) { score.hidden = false; score.className = 'quiz-score is-ok'; score.textContent = T.quizPassed; }
+    window.sbClient.rpc('complete_lesson', { p_slug: c.slug, p_lesson: l.id }).then(function (r) {
+      if (r.error) { btn.disabled = false; alert(T.loadErr); return; }
+      if (state.done.indexOf(c.slug + '|' + l.id) === -1) state.done.push(c.slug + '|' + l.id);
+      location.reload();
+    });
   }
 
-  // ---------- اختبارات الوحدات والاختبار النهائي ----------
+  // ---------- اختبارات الوحدات والاختبار النهائي: محاولتين، وتصحيح بعد النجاح ----------
   function quizPassed(slug, key) { return isDone(slug, 'quiz-' + key); }
+  function attemptCount(slug, key) {
+    var pre = slug + '|quiztry-' + key + '-', n = 0;
+    state.done.forEach(function (x) { if (x.indexOf(pre) === 0) n++; });
+    return n;
+  }
+  function recordAttempt(slug, key, n) {
+    return window.sbClient.rpc('complete_lesson', { p_slug: slug, p_lesson: 'quiztry-' + key + '-' + n }).then(function (r) {
+      if (!r.error && state.done.indexOf(slug + '|quiztry-' + key + '-' + n) === -1) state.done.push(slug + '|quiztry-' + key + '-' + n);
+      return r;
+    });
+  }
   function unitAllDone(c, u) { return u.lessons.every(function (l) { return isDone(c.slug, l.id); }); }
   function allUnitsPassed(c) { return c.units.every(function (u) { return quizPassed(c.slug, 'u' + u.n); }); }
   function quizQuestions(c, key) { return (c.quizzes && c.quizzes[key]) || []; }
+  var MAX_TRIES = 2;
 
   function renderQuizPage(slug, key) {
     var c = bySlug(slug) || COURSES[0];
@@ -377,16 +414,28 @@
         '<div class="cat-foot"><a class="btn btn-solid" href="course.html?c=' + esc(c.slug) + '">' + esc(T.backCourse) + '</a></div></div>';
       return;
     }
-    var passed = quizPassed(c.slug, key);
-    var h = '<nav class="crumbs"><a href="courses.html">' + esc(isEn ? 'Courses' : 'الكورسات') + '</a><span>/</span><a href="course.html?c=' + esc(c.slug) + '">' + esc(t(c.title)) + '</a><span>/</span><span>' + esc(label) + '</span></nav>';
-    h += '<h1 class="lesson-h1">' + esc(label) + '</h1>';
-    h += '<p class="quiz-intro">' + esc(T.quizIntro2) + ' ' + esc(T.quizPassRule.replace('{n}', num(c.passMark || 70))) + '</p>';
-    if (passed) h += '<div class="panel notice quiz-passed"><b>' + esc(T.quizAlreadyPassed) + '</b></div>';
+    var passed = quizPassed(c.slug, key), tries = attemptCount(c.slug, key);
+    var head = '<nav class="crumbs"><a href="courses.html">' + esc(isEn ? 'Courses' : 'الكورسات') + '</a><span>/</span><a href="course.html?c=' + esc(c.slug) + '">' + esc(t(c.title)) + '</a><span>/</span><span>' + esc(label) + '</span></nav>';
+    head += '<h1 class="lesson-h1">' + esc(label) + '</h1>';
+    if (passed) {
+      root.innerHTML = head + '<div class="panel notice quiz-passed"><b>' + esc(T.quizAlreadyPassed) + '</b><p>' + esc(isFinal ? T.finalPassed : T.unitPassed) + '</p>' +
+        '<div class="cat-foot"><a class="btn btn-solid" href="course.html?c=' + esc(c.slug) + '">' + esc(T.backCourse) + '</a></div></div>';
+      return;
+    }
+    if (tries >= MAX_TRIES) {
+      root.innerHTML = head + '<div class="panel notice"><b>' + esc(T.triesOver) + '</b><p>' + esc(T.triesOverBody) + '</p>' +
+        '<div class="cat-foot"><a class="btn btn-solid" href="course.html?c=' + esc(c.slug) + '">' + esc(T.backCourse) + '</a>' +
+        '<a class="btn btn-outline" href="contact.html">' + esc(T.contactUs) + '</a></div></div>';
+      return;
+    }
+    var h = head;
+    h += '<p class="quiz-intro">' + esc(T.quizIntro2) + ' ' + esc(T.quizPassRule.replace('{n}', num(c.passMark || 70))) + ' ' +
+      esc((MAX_TRIES - tries === 1 ? T.triesLeft1 : T.triesLeft2)) + '</p>';
     h += '<section class="lesson-quiz" id="lessonQuiz">';
     qs.forEach(function (q, qi) {
       h += '<div class="quiz-q" data-q="' + qi + '"><p class="qq-text"><span class="qq-num">' + num(qi + 1) + '</span>' + esc(t(q.q)) + '</p><div class="qq-opts">';
       t(q.options).forEach(function (opt, oi) {
-        h += '<label class="qq-opt"><input type="radio" name="q' + qi + '" value="' + oi + '"><span>' + esc(opt) + '</span></label>';
+        h += '<label class="qq-opt" data-opt="' + oi + '"><input type="radio" name="q' + qi + '" value="' + oi + '"><span>' + esc(opt) + '</span></label>';
       });
       h += '</div><p class="qq-fb" hidden></p></div>';
     });
@@ -398,36 +447,91 @@
 
   function checkQuizPage(c, key, qs, btn) {
     var els = document.querySelectorAll('#lessonQuiz .quiz-q'), right = 0, answered = 0;
+    var picks = [];
     Array.prototype.forEach.call(els, function (el, qi) {
       var picked = el.querySelector('input:checked');
-      var fb = el.querySelector('.qq-fb');
-      if (!picked) { fb.hidden = true; return; }
+      picks[qi] = picked ? Number(picked.value) : -1;
+      if (!picked) return;
       answered++;
-      var ok = Number(picked.value) === qs[qi].correct;
-      if (ok) right++;
-      el.classList.toggle('is-right', ok);
-      el.classList.toggle('is-wrong', !ok);
-      fb.hidden = false;
-      fb.textContent = (ok ? T.quizRight : T.quizWrong) + ' — ' + t(qs[qi].why);
+      if (Number(picked.value) === qs[qi].correct) right++;
     });
     var score = $('quizScore');
-    if (answered < els.length) { if (score) { score.hidden = false; score.textContent = T.quizNeedAll; } return; }
+    if (answered < els.length) {
+      if (score) { score.hidden = false; score.className = 'quiz-score is-no'; score.textContent = T.quizNeedAll; }
+      return;
+    }
+    btn.disabled = true;
+    Array.prototype.forEach.call(document.querySelectorAll('#lessonQuiz input'), function (i) { i.disabled = true; });
     var pct = Math.round(right * 100 / els.length);
     var pass = pct >= (c.passMark || 70);
-    if (score) {
-      score.hidden = false;
-      score.textContent = T.quizScore + ': ' + num(right) + ' ' + T.of + ' ' + num(els.length) + ' (' + num(pct) + (isEn ? '%)' : '٪)') + ' — ' + (pass ? T.quizPassed : T.quizFailed);
-    }
-    if (!pass) return;
-    btn.disabled = true;
-    window.sbClient.rpc('complete_lesson', { p_slug: c.slug, p_lesson: 'quiz-' + key }).then(function (r) {
-      if (r.error) { btn.disabled = false; return; }
-      if (state.done.indexOf(c.slug + '|quiz-' + key) === -1) state.done.push(c.slug + '|quiz-' + key);
-      var box = document.createElement('div');
-      box.className = 'panel notice quiz-passed';
-      box.innerHTML = '<b>' + esc(isFinal ? T.finalPassed : T.unitPassed) + '</b><div class="cat-foot"><a class="btn btn-solid" href="course.html?c=' + esc(c.slug) + '">' + esc(T.backCourse) + '</a></div>';
-      $('lessonQuiz').parentNode.insertBefore(box, $('lessonQuiz').nextSibling);
+    var tries = attemptCount(c.slug, key) + 1;
+    recordAttempt(c.slug, key, tries).then(function () {
+      if (pass) {
+        window.sbClient.rpc('complete_lesson', { p_slug: c.slug, p_lesson: 'quiz-' + key }).then(function () {
+          if (state.done.indexOf(c.slug + '|quiz-' + key) === -1) state.done.push(c.slug + '|quiz-' + key);
+        });
+      }
+      reviewQuiz(c, key, qs, els, picks, pass, tries, right, pct);
     });
+  }
+
+  function reviewQuiz(c, key, qs, els, picks, pass, tries, right, pct) {
+    var score = $('quizScore');
+    if (score) score.hidden = true;
+    var btn0 = $('quizCheck');
+    if (btn0) btn0.style.display = 'none';
+    var isFinal = key === 'final';
+    var result = T.quizScore + ': ' + num(right) + ' ' + T.of + ' ' + num(els.length) + ' (' + num(pct) + (isEn ? '%)' : '٪)') + ' — ' + (pass ? T.quizPassed : T.quizFailed);
+    Array.prototype.forEach.call(els, function (el, qi) {
+      var correct = qs[qi].correct;
+      Array.prototype.forEach.call(el.querySelectorAll('.qq-opt'), function (lab) {
+        var oi = Number(lab.getAttribute('data-opt'));
+        if (oi === correct) {
+          lab.classList.add('is-correct');
+          var m = document.createElement('b');
+          m.className = 'qq-mark ok';
+          m.textContent = T.quizRight;
+          lab.appendChild(m);
+        } else if (pass && oi === picks[qi]) {
+          lab.classList.add('is-wrong');
+          var n = document.createElement('b');
+          n.className = 'qq-mark no';
+          n.textContent = T.quizWrong;
+          lab.appendChild(n);
+        }
+      });
+      if (pass) {
+        var fb = el.querySelector('.qq-fb');
+        var ok = picks[qi] === correct;
+        el.classList.add(ok ? 'is-right' : 'is-wrong');
+        if (fb) {
+          fb.hidden = false;
+          fb.className = 'qq-fb ' + (ok ? 'is-ok' : 'is-no');
+          fb.textContent = (ok ? T.quizRight : T.quizWrong) + ' — ' + t(qs[qi].why);
+        }
+      }
+    });
+    var box = document.createElement('div');
+    box.className = 'panel notice' + (pass ? ' quiz-passed' : '');
+    var left = MAX_TRIES - tries === 1 ? T.triesLeft1 : T.triesLeft2;
+    if (pass) {
+      box.innerHTML = '<b>' + esc(isFinal ? T.finalPassed : T.unitPassed) + '</b><p class="is-ok-line">' + esc(result) + '</p>' +
+        '<div class="cat-foot"><a class="btn btn-solid" href="course.html?c=' + esc(c.slug) + '">' + esc(T.backCourse) + '</a></div>';
+    } else if (tries < MAX_TRIES) {
+      box.innerHTML = '<b>' + esc(T.quizCorrectOnly) + '</b><p class="is-no-line">' + esc(result) + '</p><p>' + esc(left) + '</p>' +
+        '<div class="cat-foot"><button type="button" class="btn btn-solid" id="retryQuiz">' + esc(T.retryBtn) + '</button>' +
+        '<a class="btn btn-outline" href="course.html?c=' + esc(c.slug) + '">' + esc(T.backCourse) + '</a></div>';
+    } else {
+      box.innerHTML = '<b>' + esc(T.triesOver) + '</b><p class="is-no-line">' + esc(result) + '</p><p>' + esc(T.triesOverBody) + '</p>' +
+        '<div class="cat-foot"><a class="btn btn-solid" href="course.html?c=' + esc(c.slug) + '">' + esc(T.backCourse) + '</a>' +
+        '<a class="btn btn-outline" href="contact.html">' + esc(T.contactUs) + '</a></div>';
+    }
+    var quiz = $('lessonQuiz');
+    if (quiz) quiz.parentNode.insertBefore(box, quiz);
+    var rt = $('retryQuiz');
+    if (rt) rt.addEventListener('click', function () { location.reload(); });
+    var btn = $('quizCheck');
+    if (btn) btn.hidden = true;
   }
 
   // ---------- كورساتي في البروفايل ----------

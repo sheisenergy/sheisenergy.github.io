@@ -164,3 +164,30 @@ html[data-theme="dark"] .lesson-bullets li{color:#D7E6E0}
 .calc-line{font-size:16px;line-height:1.95;font-weight:500;padding:3px 0;border-bottom:1px dashed rgba(11,110,110,.12)}
 .calc-line:last-child{border-bottom:0;font-weight:800;color:var(--teal,#0B6E6E);margin-top:4px}
 html[dir="ltr"] .calc-line{direction:ltr;text-align:left}
+
+/* ---------- تصحيح الاختبار: صح بالأخضر وغلط بالأحمر ---------- */
+.quiz-q.is-right{border-color:rgba(22,140,90,.55)}
+.quiz-q.is-wrong{border-color:rgba(192,57,43,.50)}
+.qq-opt{position:relative}
+.qq-opt.is-correct{border-color:#168C5A;background:rgba(22,140,90,.10)}
+.qq-opt.is-wrong{border-color:#C0392B;background:rgba(192,57,43,.10)}
+.qq-opt.is-correct input{accent-color:#168C5A}
+.qq-opt.is-wrong input{accent-color:#C0392B}
+.qq-mark{font-family:'Noto Kufi Arabic',sans-serif;font-size:13px;font-weight:800;margin-inline-start:auto;flex:0 0 auto}
+.qq-mark.ok{color:#168C5A}
+.qq-mark.no{color:#C0392B}
+.quiz-score.is-ok{color:#168C5A}
+.quiz-score.is-no{color:#C0392B}
+.qq-fb.is-ok{color:#168C5A}
+.qq-fb.is-no{color:#C0392B}
+.quiz-intro{max-width:62ch}
+html[data-theme="dark"] .qq-opt.is-correct{border-color:#3FD08A;background:rgba(63,208,138,.14)}
+html[data-theme="dark"] .qq-opt.is-wrong{border-color:#FF7A6B;background:rgba(255,122,107,.14)}
+html[data-theme="dark"] .qq-mark.ok,html[data-theme="dark"] .quiz-score.is-ok,html[data-theme="dark"] .qq-fb.is-ok{color:#3FD08A}
+html[data-theme="dark"] .qq-mark.no,html[data-theme="dark"] .quiz-score.is-no,html[data-theme="dark"] .qq-fb.is-no{color:#FF7A6B}
+
+.btn[hidden],button[hidden]{display:none!important}
+.is-ok-line{color:#168C5A;font-weight:800}
+.is-no-line{color:#C0392B;font-weight:800}
+html[data-theme="dark"] .is-ok-line{color:#3FD08A}
+html[data-theme="dark"] .is-no-line{color:#FF7A6B}
