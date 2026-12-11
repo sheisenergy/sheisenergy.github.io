@@ -137,6 +137,11 @@
     for (var i = 0; i < r.length && out.length < 3; i++){
       if (r[i].s >= SUGGEST_MIN && r[i].it.q) out.push(r[i].it.id);
     }
+    if (out.length && out.length < 3){
+      (cfg.chips || []).forEach(function(id){
+        if (out.length < 3 && out.indexOf(id) < 0 && byId[id] && byId[id].q) out.push(id);
+      });
+    }
     return out;
   }
 
