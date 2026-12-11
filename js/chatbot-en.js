@@ -337,8 +337,8 @@ window.SIE_BOT = {
 
     { id:'coursestructure', q:'What does a course look like?', k:['course structure','how is a course','how many parts','parts','three parts','modules'],
       grp:'courses', fu:{ time:'courseswhen', cost:'free', more:'certific' },
-      a:['Every course covers one specific topic and is split into 3 organized parts, and each part ends with a short quiz that checks your understanding before you move on.',
-         'A course is 3 parts: learn a part, apply it practically, and test yourself before moving to the next one.'],
+      a:['Every course covers one specific topic and is split into 3 ordered units of two lessons each, and each unit ends with a short quiz that checks your understanding before you move on.',
+         'A course is 3 units: learn two lessons, apply them practically, and test yourself before moving to the next unit.'],
       next:['certific','practical','quizzes'] },
 
     { id:'certific', q:'Is there a certificate?', k:['certificate','certification','70','certificat','certificate for','get a certificate'],
@@ -362,14 +362,14 @@ window.SIE_BOT = {
 
     { id:'courseduration', q:'How long is a course?', k:['course duration','how long','how many hours'],
       grp:'courses',
-      a:['No duration is published on the site yet. What we know is that a course has 3 parts, each with learning and a quiz, and that is what sets your pace.',
-         'The duration is not settled officially yet. What is certain is 3 consecutive parts, each ending with a quiz.'],
+      a:['No duration is published on the site yet. What we know is that a course has 3 units, each with two lessons and a quiz, and that is what sets your pace.',
+         'The duration is not settled officially yet. What is certain is 3 consecutive units, each ending with a quiz.'],
       next:['coursestructure','courseswhen'] },
 
     { id:'courselevel', q:'Is there a required level?', k:['level','beginners','experience needed','difficulty'],
       grp:'courses',
       a:['No level is stated on the site. A course is one practical topic that moves step by step, so no previous experience is needed.',
-         'The 3 consecutive parts let a course start from the beginning, and no experience condition is written.'],
+         'The 3 consecutive units let a course start from the beginning, and no experience condition is written.'],
       next:['coursestructure','coursetopics'] },
 
     { id:'practical', q:'Is there hands-on practice?', k:['hands-on','practical','not just theory','exercises'],
@@ -417,7 +417,7 @@ window.SIE_BOT = {
     { id:'coursecount', q:'How many courses are there?', k:['how many courses','number of courses'],
       grp:'courses',
       a:['No number is published. What the site says is that each course covers one topic, and the first published topic is cutting energy consumption.',
-         'The number is not announced yet. What is certain is that each course focuses on one topic and is split into 3 parts.'],
+         'The number is not announced yet. What is certain is that each course focuses on one topic and is split into 3 units.'],
       next:['coursetopics','courseswhen'] },
 
     { id:'firstcourse', q:'What is the first course?', k:['first course','first topic'],
@@ -734,7 +734,7 @@ window.SIE_BOT = {
       next:['certific','quizzes'] },
 
     { id:'deadline', q:'Is there a deadline to finish a course?', k:['deadline','how long do i have','time limit'],
-      a:['No duration or deadline is written. The course is 3 parts, each ends with a quiz, and you set your own pace.',
+      a:['No duration or deadline is written. The course is 3 units, each ending with a quiz, and you set your own pace.',
          'No deadline is published. You take it part by part, with a quiz at the end of each.'],
       next:['courseduration','coursestructure'] },
 
