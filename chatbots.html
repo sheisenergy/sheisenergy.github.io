@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>(function(){try{var k="sie-theme",v=localStorage.getItem(k),d=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.setAttribute("data-theme",(v==="dark"||v==="light")?v:(d?"dark":"light"));}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
 <title>الشات بوت | هي طاقة</title>
-<meta name="description" content="شات بوت هي طاقة: اسألي على الخاص وخدي إجابة مبنية على محتوى الكورس نفسه.">
+<meta name="description" content="شات بوت هي طاقة: اسألي على الخاص وخدي إجابة مبنية على معلومات المبادرة اللي على الموقع.">
 <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@500;600;700;800&family=Noto+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=65">
+<link rel="stylesheet" href="css/style.css?v=66">
 </head>
 <body>
 <div id="progress"></div>
@@ -36,11 +36,33 @@
   <h1>الشات بوت</h1>
   <div class="en-label">THE CHATBOT</div>
   <div class="bar"></div>
-  <p class="lead">مش كل واحدة بتحب تسأل قدام الناس. الشات بوت هيرد عليكي على الخاص، وإجابته مبنية على محتوى الكورس نفسه.</p>
-  <span class="badge">قريبًا</span>
+  <p class="lead">مش كل واحدة بتحب تسأل قدام الناس. الشات بوت بيرد عليكي على الخاص، وإجابته مبنية على معلومات المبادرة اللي على الموقع.</p>
+  <span class="badge">شغال دلوقتي</span>
 </header>
 
 <main>
+
+  <section class="section" id="chat">
+    <div class="rv">
+      <h2>اتكلمي مع البوت</h2>
+      <div class="en-label">CHAT WITH THE BOT</div>
+      <div class="bar"></div>
+      <p class="lead">اكتبي سؤالك بأي صيغة، والبوت يرد عليكي من معلومات المبادرة. ولو مش عارفة تبدأي منين، اختاري سؤال من اللي تحت.</p>
+    </div>
+    <div class="bot rv">
+      <div class="bot-head">
+        <span class="bot-dot" aria-hidden="true"></span>
+        <div class="bot-id"><b>شات بوت هي طاقة</b><span>ردود مكتوبة من فريق المبادرة</span></div>
+      </div>
+      <div class="bot-log" id="botLog" role="log" aria-live="polite" aria-label="المحادثة"></div>
+      <div class="bot-chips" id="botChips"></div>
+      <form class="bot-form" id="botForm" autocomplete="off">
+        <input class="bot-input" id="botInput" type="text" maxlength="300" placeholder="اكتبي سؤالك هنا…" aria-label="اكتبي سؤالك">
+        <button class="bot-send" id="botSend" type="submit">إرسال</button>
+      </form>
+      <p class="bot-note">البوت بيرد من معلومات الموقع. لو سؤالك مش موجود، ابعتي لنا من <a href="contact.html">صفحة التواصل</a>.</p>
+    </div>
+  </section>
 
   <section class="section" id="how">
     <div class="rv">
@@ -55,7 +77,7 @@
       </div>
       <div class="step rv">
         <div class="step-num">2</div>
-        <div><h3>الرد من الكورس نفسه</h3><p>الإجابة مبنية على محتوى الكورس اللي بتدرسيه، مش كلام عام.</p></div>
+        <div><h3>الرد من معلومات المبادرة</h3><p>الإجابة من اللي مكتوب على الموقع، ولما الكورسات تنزل هيرد من محتواها.</p></div>
       </div>
       <div class="step rv">
         <div class="step-num">3</div>
@@ -106,5 +128,6 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/main.js?v=51"></script>
 <script src="js/auth.js?v=47"></script>
+<script src="js/chatbot.js?v=1"></script>
 </body>
 </html>

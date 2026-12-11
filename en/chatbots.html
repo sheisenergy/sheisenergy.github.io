@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>(function(){try{var k="sie-theme",v=localStorage.getItem(k),d=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.setAttribute("data-theme",(v==="dark"||v==="light")?v:(d?"dark":"light"));}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
 <title>The Chatbot | She Is Energy</title>
-<meta name="description" content="The She Is Energy chatbot: ask privately and get an answer built on the course content itself.">
+<meta name="description" content="The She Is Energy chatbot: ask privately and get an answer built on the information on this site.">
 <link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@500;600;700;800&family=Noto+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/style.css?v=65">
+<link rel="stylesheet" href="../css/style.css?v=66">
 </head>
 <body>
 <div id="progress"></div>
@@ -34,11 +34,33 @@
   <h1>The Chatbot</h1>
   <div class="en-label">الشات بوت</div>
   <div class="bar"></div>
-  <p class="lead">Not everyone likes asking in front of people. The chatbot will answer you privately, and every answer is built on the course content itself.</p>
-  <span class="badge">Coming soon</span>
+  <p class="lead">Not everyone likes asking in front of people. The chatbot answers you privately, and every answer is built on the information on this site.</p>
+  <span class="badge">Live now</span>
 </header>
 
 <main>
+
+  <section class="section" id="chat">
+    <div class="rv">
+      <h2>Talk to the Bot</h2>
+      <div class="en-label">اتكلمي مع البوت</div>
+      <div class="bar"></div>
+      <p class="lead">Type your question however you like and the bot answers from the information on this site. If you are not sure where to start, pick one of the questions below.</p>
+    </div>
+    <div class="bot rv">
+      <div class="bot-head">
+        <span class="bot-dot" aria-hidden="true"></span>
+        <div class="bot-id"><b>She Is Energy chatbot</b><span>Written answers from the initiative team</span></div>
+      </div>
+      <div class="bot-log" id="botLog" role="log" aria-live="polite" aria-label="Conversation"></div>
+      <div class="bot-chips" id="botChips"></div>
+      <form class="bot-form" id="botForm" autocomplete="off">
+        <input class="bot-input" id="botInput" type="text" maxlength="300" placeholder="Type your question…" aria-label="Type your question">
+        <button class="bot-send" id="botSend" type="submit">Send</button>
+      </form>
+      <p class="bot-note">The bot answers from the information on this site. If your question is not covered, message us from <a href="contact.html">the contact page</a>.</p>
+    </div>
+  </section>
 
   <section class="section" id="how">
     <div class="rv">
@@ -53,7 +75,7 @@
       </div>
       <div class="step rv">
         <div class="step-num">2</div>
-        <div><h3>Answers from the course itself</h3><p>Every answer is grounded in the content of the course you're studying, not generic talk.</p></div>
+        <div><h3>Answers from the initiative</h3><p>Every answer comes from what is written on this site, and from the course content once the courses open.</p></div>
       </div>
       <div class="step rv">
         <div class="step-num">3</div>
@@ -103,5 +125,6 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../js/main.js?v=51"></script>
 <script src="../js/auth.js?v=47"></script>
+<script src="../js/chatbot.js?v=1"></script>
 </body>
 </html>
