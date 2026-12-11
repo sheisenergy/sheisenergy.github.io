@@ -243,10 +243,11 @@
   var deepIdx = {};
 
   function sequenceOf(it){
+    // first answer, then the plainest explanation, then the example, then the fuller text
     var s = [];
     if (it.a && it.a.length) s.push(it.a[0]);
-    if (it.a && it.a[1]) s.push(it.a[1]);
     if (it.ex && it.ex.length) s.push.apply(s, it.ex);
+    if (it.a && it.a[1]) s.push(it.a[1]);
     return s;
   }
 
