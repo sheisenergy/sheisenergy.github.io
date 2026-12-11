@@ -192,7 +192,6 @@
   function card(c) {
     var enrolled = isEnrolled(c.slug), all = allLessons(c);
     var h = '<article class="cat-card' + (enrolled ? ' is-enrolled' : '') + (c.open ? '' : ' is-soon') + '">';
-    h += videoBox(t(c.title));
     h += '<div class="cat-body">';
     h += '<div class="cat-head"><span class="cat-kicker">' + esc(t(c.kicker)) + '</span>';
     if (enrolled) h += '<span class="badge badge-ok">' + esc(T.registered) + '</span>';
