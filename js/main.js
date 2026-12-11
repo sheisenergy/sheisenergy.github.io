@@ -125,8 +125,12 @@
       ttCard.innerHTML='<span class="cc-icon">'+tiktokSvg+'</span><span class="cc-label">TikTok</span><span class="cc-value" dir="ltr">@she.is.energy3</span><span class="cc-note">'+(en?'Short videos and updates':'فيديوهات قصيرة وآخر الأخبار')+'</span><span class="cc-btn">'+(en?'Follow us on TikTok':'تابعينا على تيك توك')+'</span>';
       grid.appendChild(ttCard);
     }
+  })();
+
+  // Keep all initiative logo plates softly square in both themes.
+  (function(){
     var style=document.createElement('style');
-    style.textContent='html[data-theme="dark"] .hero-logo{border-radius:10px!important}';
+    style.textContent='.hero-logo{border-radius:10px!important} .nav-brand img,.footer-logo{background:#FFF8EA;border-radius:8px!important}';
     document.head.appendChild(style);
   })();
 
