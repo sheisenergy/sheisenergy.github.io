@@ -459,7 +459,7 @@ html[dir="ltr"] .auth-card{text-align:left}
 .cm-pin-tag{font-size:11px;color:#a9761a;background:#fdf0d6;border-radius:999px;padding:2px 8px;margin-inline-start:8px}
 .cm-pinbtn{margin-inline-start:8px;color:#a9761a}
 .cm-chat-head{display:flex;justify-content:flex-end;margin-bottom:8px}
-.cm-updated{font-size:12px;color:#7b8f8f;background:#f2f7f4;border-radius:999px;padding:3px 10px}
+.cm-updated{font-size:12px;color:#5E7272;background:#f2f7f4;border-radius:999px;padding:3px 10px}
 .cm-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 4px}
 .cm-tile{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:1/1;border-radius:12px;padding:10px;text-align:center;text-decoration:none;overflow:hidden;
   background:hsl(var(--tile-h,160) 45% 88%);color:#145a5a;font-size:13px;line-height:1.4;font-weight:600}
