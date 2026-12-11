@@ -18,7 +18,7 @@
     finished: 'Course completed', lessonsDone: 'lessons completed', notEnrolled: 'You are not registered in this course yet.',
     regFirst: 'Register first, then the content opens from your profile.',
     quizTitle: 'Quick quiz', quizIntro: 'Answer these before you mark the lesson complete.',
-    quizCheck: 'Check my answers', quizScore: 'Your score', quizRight: 'Correct', quizWrong: 'Not quite',
+    worked: 'Worked example', quizCheck: 'Check my answers', quizScore: 'Your score', quizRight: 'Correct', quizWrong: 'Not quite',
     quizFirst: 'Answer the quiz first', sources: 'Sources', quizNeedAll: 'Answer every question first',
     unitQuiz: 'Unit quiz', finalQuiz: 'Final quiz', quizLocked: 'The quiz is still locked',
     quizLockedUnit: 'This quiz opens after you finish the unit\'s lessons.', quizLockedFinal: 'The final quiz opens after you pass all three unit quizzes.',
@@ -41,7 +41,7 @@
     finished: 'خلصتي الكورس', lessonsDone: 'دروس مكتملة', notEnrolled: 'لسه مش مسجّلة في الكورس ده.',
     regFirst: 'سجّلي الأول، وبعدها المحتوى بيفتح من بروفايلك.',
     quizTitle: 'اختبار صغير', quizIntro: 'جاوبي على الأسئلة دي قبل ما تعلّمي الدرس كمكتمل.',
-    quizCheck: 'صحّحي إجابتي', quizScore: 'نتيجتك', quizRight: 'صح', quizWrong: 'غلط',
+    worked: 'مثال حسابي', quizCheck: 'صحّحي إجابتي', quizScore: 'نتيجتك', quizRight: 'صح', quizWrong: 'غلط',
     quizFirst: 'جاوبي على الاختبار الأول', sources: 'المصادر', quizNeedAll: 'جاوبي على كل الأسئلة الأول',
     unitQuiz: 'اختبار الوحدة', finalQuiz: 'الاختبار النهائي', quizLocked: 'الاختبار لسه مقفول',
     quizLockedUnit: 'الاختبار بيفتح بعد ما تخلّصي دروس الوحدة.', quizLockedFinal: 'الاختبار النهائي بيفتح بعد ما تنجحي في اختبارات الوحدات التلاتة.',
@@ -269,7 +269,18 @@
     h += '<div class="lesson-meta"><span>' + num(l.minutes) + ' ' + (isEn ? 'min read' : 'دقيقة قراية') + '</span><span>' + esc(T.unitWord) + ' ' + num(u.n) + ' ' + esc(T.of) + ' ' + num(c.units.length) + '</span><span>' + (isEn ? 'Lesson ' : 'درس ') + num(idx + 1) + ' ' + esc(T.of) + ' ' + num(all.length) + '</span>' + (done ? '<span class="is-done-tag">' + esc(T.done) + '</span>' : '') + '</div>';
     h += videoBox(t(l.title));
     h += '<div class="inlesson"><b>' + esc(T.inLesson) + '</b><ul>' + t(l.will).map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul></div>';
-    l.blocks.forEach(function (b) { h += '<h2 class="lesson-h2">' + esc(t(b.h)) + '</h2><p class="lesson-p">' + esc(t(b.p)) + '</p>'; });
+    l.blocks.forEach(function (b) {
+      h += '<h2 class="lesson-h2">' + esc(t(b.h)) + '</h2>';
+      if (b.p) h += '<p class="lesson-p">' + esc(t(b.p)) + '</p>';
+      if (b.list) h += '<ul class="lesson-bullets">' + t(b.list).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
+      if (b.calc) {
+        var lines = t(b.calc);
+        h += '<div class="lesson-calc"><b>' + esc(T.worked) + '</b>' + lines.map(function (x, i) {
+          var ltr = /^[\u0660-\u0669\u06F0-\u06F9\d]/.test(x) ? ' dir="ltr"' : '';
+          return '<div class="calc-line' + (i === lines.length - 1 ? ' is-result' : '') + '"' + ltr + '>' + esc(x) + '</div>';
+        }).join('') + '</div>';
+      }
+    });
     h += quizBlock(l);
     h += sourcesBlock(l, c);
     if (l.discuss) h += '<div class="discuss"><b>' + esc(T.discuss) + '</b><p>' + esc(t(l.discuss)) + '</p></div>';

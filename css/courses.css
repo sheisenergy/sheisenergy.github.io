@@ -153,3 +153,13 @@ body > main > .section.lesson-sec{padding-top:132px}
 .quiz-passed b{font-size:16px;font-weight:800}
 .cert-box{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;padding:14px 16px;border:1px dashed var(--teal-soft);border-radius:12px}
 .cert-box b{font-size:15px;font-weight:800}
+
+.lesson-bullets{display:flex;flex-direction:column;gap:9px;margin:6px 0 18px;padding-inline-start:22px}
+.lesson-bullets li{font-size:16.5px;line-height:2;font-weight:500;color:var(--ink-soft,#2b3a3a)}
+.lesson-calc{background:var(--cream-card);border:1px solid var(--teal-soft);border-inline-start:4px solid var(--gold);
+  border-radius:14px;padding:16px 18px;margin:10px 0 22px}
+.lesson-calc b{display:block;font-family:'Noto Kufi Arabic',sans-serif;font-size:14px;color:var(--gold-dark,#b07c00);margin-bottom:10px}
+.calc-line[dir="ltr"]{text-align:left}
+.calc-line{font-size:16px;line-height:1.95;font-weight:500;padding:3px 0;border-bottom:1px dashed rgba(11,110,110,.12)}
+.calc-line:last-child{border-bottom:0;font-weight:800;color:var(--teal,#0B6E6E);margin-top:4px}
+html[dir="ltr"] .calc-line{direction:ltr;text-align:left}
