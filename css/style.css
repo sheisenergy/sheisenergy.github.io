@@ -665,11 +665,11 @@ nav{flex-wrap:nowrap}
   padding:20px;display:flex;flex-direction:column;gap:12px;
   max-height:min(60vh,460px);overflow-y:auto;scroll-behavior:smooth;
 }
-.msg{display:flex;width:100%}
+.msg{display:flex;width:100%;flex:0 0 auto}
 .msg.bot{justify-content:flex-start}
 .msg.me{justify-content:flex-end}
 .bub{
-  max-width:85%;padding:12px 16px;border-radius:16px;
+  flex:0 0 auto;max-width:85%;padding:12px 16px;border-radius:16px;
   font-size:15.5px;font-weight:500;line-height:1.9;word-break:break-word;
 }
 .msg.bot .bub{background:rgba(11,110,110,.08);border-end-start-radius:6px}
