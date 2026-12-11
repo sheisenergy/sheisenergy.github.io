@@ -22,7 +22,7 @@
       placeholder: 'اكتبي سؤالك هنا…',
       send: 'إرسال',
       chipHead: 'جرّبي تسألي:',
-      fallback: 'السؤال ده مش عندي إجابة مكتوبة عليه، ومش بحب أفتي. ابعتي لنا من صفحة التواصل أو على الإيميل الرسمي، وفريق المبادرة هيرد عليكي.',
+      fallback: 'السؤال ده مش عندي إجابة مكتوبة عليه، ومش بحب أفتي. فريق المبادرة يرد عليكي أحسن ما أخمّن.',
       fallbackLink: { href: 'contact.html', lead: 'تقدري تكلمينا من', t: 'صفحة التواصل' },
       chips: ['about', 'signup', 'courseswhen', 'team'],
       intents: [
@@ -63,7 +63,7 @@
           next:['verify','login','community'] },
 
         { id:'verify', q:'مفيش لينك تأكيد وصلني', k:['تاكيد الايميل','لينك التاكيد','ايميل التاكيد','مفيش ايميل','ماجانيش ايميل','الايميل مش وصل','مش لاقي','مش لاقيه الايميل','سبام','spam','تفعيل الحساب','تاكيد الحساب'],
-          a:'لينك التأكيد بيتبعت على نفس الإيميل اللي سجلتي بيه، ولازم تفتحيه قبل أول دخول. لو مش لاقياه، بصي في مجلد السبام أو العروض، ولو لسه مش موجود ابعتي لنا على الإيميل الرسمي ونشوفها معاكي.',
+          a:'لينك التأكيد بيتبعت على نفس الإيميل اللي سجلتي بيه، ولازم تفتحيه قبل أول دخول. لو مش لاقياه، بصي في مجلد السبام أو العروض، ولو لسه مش موجود كلمينا ونشوفها معاكي.',
           link:{ href:'contact.html', lead:'تقدري تكلمينا من', t:'صفحة التواصل' },
           next:['login','contact'] },
 
@@ -109,7 +109,7 @@
 
         { id:'contact', q:'أتواصل معاكم إزاي؟', k:['تواصل','اتواصل','ايميل','اميل','انستجرام','فيسبوك','يوتيوب','واتساب','رقم','تليفون','كلموني','جروب'],
           a:'الإيميل الرسمي she.is.energy.info@gmail.com، وإنستجرام @she.is.energy_، وفيسبوك She is Energy، ويوتيوب @SheIsEnergy، وكوميونيتي واتساب. مفيش أرقام تليفونات، وكل التواصل من القنوات دي.',
-          link:{ href:'contact.html', lead:'كل روابط الحسابات وطرق التواصل على', t:'صفحة التواصل' },
+          link:{ href:'contact.html', lead:'كل الروابط في', t:'صفحة التواصل' },
           next:['deleteaccount','privacy'] },
 
         { id:'privacy', q:'بتعملوا إيه في بياناتي؟', k:['الخصوصيه','بياناتي','بيانات','خصوصيتي','بتخزنوا ايه','البيانات','سياسه الخصوصيه','الايميل بتاعي هيظهر'],
@@ -122,7 +122,7 @@
           next:['privacy','contact'] },
 
         { id:'team', q:'مين اللي ورا المبادرة؟', k:['مين ورا المبادره','مين اللي عاملها','الفريق','مين صاحبها','مين اسسها','مين اللي بيعملها','ورا المبادره'],
-          a:'«هي طاقة» مبادرة مجتمعية بيشتغل عليها فريق متطوعين، وكل التواصل الرسمي من الإيميل والحسابات اللي على صفحة التواصل. لأي سؤال عن الفريق أو شراكة، ابعتي على الإيميل الرسمي.',
+          a:'«هي طاقة» مبادرة مجتمعية بيشتغل عليها فريق متطوعين. لأي سؤال عن الفريق أو شراكة، ابعتي لنا ونرد عليكي.',
           link:{ href:'contact.html', lead:'كل قنوات التواصل على', t:'صفحة التواصل' },
           next:['about','volunteer'] },
 
@@ -159,7 +159,7 @@
       placeholder: 'Type your question…',
       send: 'Send',
       chipHead: 'Try asking:',
-      fallback: 'I do not have a written answer for that one, and I would rather not guess. Send us a message from the contact page or the official email, and the team will answer you.',
+      fallback: 'I do not have a written answer for that one, and I would rather not guess. The team would rather answer you properly than have me improvise.',
       fallbackLink: { href: 'contact.html', lead: 'You can also reach us from', t: 'the contact page' },
       chips: ['about', 'signup', 'courseswhen', 'team'],
       intents: [
@@ -200,7 +200,7 @@
           next:['verify','login','community'] },
 
         { id:'verify', q:'My confirmation email never came', k:['confirmation email','verify email','did not get the email','no email','spam','activate account','confirmation link'],
-          a:'The confirmation link goes to the email you signed up with, and you need to open it before your first login. If you cannot find it, check your spam or promotions folder, and if it is still missing email us at the official address and we will look into it.',
+          a:'The confirmation link goes to the email you signed up with, and you need to open it before your first login. If you cannot find it, check your spam or promotions folder, and if it is still missing let us know and we will look into it.',
           link:{ href:'contact.html', lead:'You can also reach us from', t:'the contact page' },
           next:['login','contact'] },
 
@@ -246,7 +246,7 @@
 
         { id:'contact', q:'How can I reach you?', k:['contact','email','instagram','facebook','youtube','whatsapp','phone','number','group'],
           a:'The official email is she.is.energy.info@gmail.com, Instagram @she.is.energy_, Facebook She is Energy, YouTube @SheIsEnergy, and the WhatsApp community. There are no phone numbers; everything goes through these channels.',
-          link:{ href:'contact.html', lead:'Every account link and contact route is on', t:'the contact page' },
+          link:{ href:'contact.html', lead:'All the links are on', t:'the contact page' },
           next:['deleteaccount','privacy'] },
 
         { id:'privacy', q:'What happens to my data?', k:['privacy','my data','what do you store','policy','email visible','data'],
@@ -259,7 +259,7 @@
           next:['privacy','contact'] },
 
         { id:'team', q:'Who is behind the initiative?', k:['who is behind','the team','founder','who made it','who runs it','runs the initiative','behind the initiative'],
-          a:'She Is Energy is a community initiative run by a volunteer team, and all official contact goes through the email and accounts on the contact page. For anything about the team or a partnership, email the official address.',
+          a:'She Is Energy is a community initiative run by a volunteer team. For anything about the team or a partnership, message us and we will answer.',
           link:{ href:'contact.html', lead:'Every contact route is on', t:'the contact page' },
           next:['about','volunteer'] },
 
