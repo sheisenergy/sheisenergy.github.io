@@ -95,13 +95,65 @@
         { q: L('إيه دليل إنك بتتقدمي؟', 'What shows you are progressing?'), options: { ar: ['عدد الكورسات', 'إنك تحلّي مشكلة كانت صعبة عليكي', 'عدد الشهادات'], en: ['The number of courses', 'Solving a problem that used to be hard', 'The number of certificates'] }, correct: 1, why: L('القدرة على الحل هي المقياس الحقيقي.', 'The ability to solve is the real measure.') }
       ],
       sources: ['nrea']
+    }    ,
+    {
+      id: 'u3-l2', minutes: 3,
+      title: L('مصطلحات وأرقام هتسمعيها', 'The terms and units you will hear'),
+      will: { ar: ['تفهمي الكيلوواط والكيلوواط ساعة', 'تفرقي بين الأنظمة المتصلة بالشبكة والمنفصلة', 'تعرفي يعني إيه عاكس (إنفرتر)'], en: ['Kilowatts and kilowatt-hours', 'On-grid versus off-grid systems', 'What an inverter does'] },
+      blocks: [
+        { h: L('القدرة مش الطاقة', 'Power is not energy'), p: L('الكيلوواط (kW) وحدة قدرة: يعني إيه السرعة اللي بتتولد بيها الكهربا في لحظة. الكيلوواط ساعة (kWh) وحدة طاقة: يعني إيه كمية الكهربا اللي اتولدت أو اتحرقت على مدار وقت. لوح بقدرة ٥ كيلوواط بيشتغل ساعة في الشمس بيدي ٥ كيلوواط ساعة. نفس اللوح في ساعتين بيدي ١٠. الحكاية كلها ضرب في الزمن.', 'The kilowatt (kW) is a unit of power: how fast electricity is produced at a moment. The kilowatt-hour (kWh) is a unit of energy: how much electricity was produced or used over time. A 5 kW array running for one hour in the sun gives 5 kWh. The same array over two hours gives 10. It is all a multiplication by time.') },
+        { h: L('الميجا والجيجا', 'Mega and giga'), p: L('ألف كيلوواط = ميجاوات (MW). ألف ميجاوات = جيجاوات (GW). لما تقرأي إن محطة بقدرة ١٦٥٠ ميجاوات، يعني ١.٦٥ جيجاوات، يعني ١٦٥٠٠٠٠ كيلوواط. الأرقام الكبيرة دي بتتقال في المشروعات الكبيرة، وفاتورة بيتك بتتحسب بالكيلوواط ساعة.', 'A thousand kilowatts is a megawatt (MW). A thousand megawatts is a gigawatt (GW). When you read that a plant is 1,650 MW, that is 1.65 GW, or 1,650,000 kW. Those big numbers belong to utility projects; your home bill is counted in kilowatt-hours.') },
+        { h: L('متصل بالشبكة ولا منفصل', 'On-grid or off-grid'), p: L('نظام متصل بالشبكة بياخد من الشبكة لما الشمس تقل، وبيبعت زيادة الإنتاج للشبكة. نظام منفصل (أوف جريد) بيعتمد على بطاريات، ومحتاج حساب أدق للاستهلاك. في المدن أغلب الأنظمة متصلة، وفي الأماكن البعيدة عن الشبكة المنفصل هو الحل.', 'An on-grid system draws from the grid when solar drops and can send surplus back. An off-grid system relies on batteries and needs a tighter calculation of consumption. In cities most systems are on-grid; where there is no grid, off-grid is the answer.') },
+        { h: L('العاكس (الإنفرتر)', 'The inverter'), p: L('الألواح بتطلع كهربا بتيار مستمر (DC)، والشبكة والأجهزة البيتية بتشتغل بتيار متردد (AC). العاكس هو اللي بيحول بين الاتنين، وده أهم جهاز بعد الألواح في أي نظام. لو العاكس وقع، النظام كله بيقف حتى لو الشمس موجودة.', 'Panels produce direct current (DC); the grid and home appliances run on alternating current (AC). The inverter converts between them, and it is the most important device after the panels. If the inverter fails, the whole system stops even with full sun.') }
+      ],
+      quiz: [
+        { q: L('لوح ٥ كيلوواط شغال ٣ ساعات في الشمس بيدي كام كيلوواط ساعة؟', 'A 5 kW array running 3 hours in the sun gives how many kWh?'), options: { ar: ['٥', '٨', '١٥'], en: ['5', '8', '15'] }, correct: 2, why: L('القدرة × الزمن: ٥ × ٣ = ١٥ كيلوواط ساعة.', 'Power × time: 5 × 3 = 15 kWh.') },
+        { q: L('الإنفرتر بيعمل إيه؟', 'What does the inverter do?'), options: { ar: ['بيحول التيار المستمر لمتردد', 'بيخزن الكهربا', 'بيبرد الألواح'], en: ['Converts DC to AC', 'Stores electricity', 'Cools the panels'] }, correct: 0, why: L('الألواح بتطلع DC والشبكة AC، والإنفرتر هو اللي بيحول.', 'Panels make DC, the grid is AC, and the inverter converts.') },
+        { q: L('أي نظام محتاج بطاريات أكتر؟', 'Which system needs more batteries?'), options: { ar: ['المتصل بالشبكة', 'المنفصل عن الشبكة', 'الاتنين زي بعض'], en: ['On-grid', 'Off-grid', 'Both the same'] }, correct: 1, why: L('المنفصل بيعتمد على البطاريات لأنه مش موصول بالشبكة.', 'Off-grid relies on batteries because there is no grid to fall back on.') }
+      ],
+      sources: ['nrea', 'irena']
     }
   ];
+
+
+  var Q = function (ar, en, optsAr, optsEn, correct, whyAr, whyEn) {
+    return { q: L(ar, en), options: { ar: optsAr, en: optsEn }, correct: correct, why: L(whyAr, whyEn) };
+  };
+  var quizzes = {
+    u1: [
+      Q('الطاقة المتجددة بتختلف عن الوقود الحفري في إيه؟', 'How does renewable energy differ from fossil fuel?', ['المصدر بيتجدد لوحده', 'إنها أغلى دايمًا', 'إنها مش بتتحول لكهربا'], ['The source renews itself', 'It is always more expensive', 'It cannot become electricity'], 0, 'المتجددة مصدرها بيتجدد، والحفري مخزون بيخلص.', 'Renewable sources renew; fossil is a stock that runs out.'),
+      Q('إنتاج اللوح الشمسي بيبقى أقوى إمتى؟', 'When is solar output highest?', ['في نص النهار', 'بالليل', 'وقت الشبورة'], ['Around midday', 'At night', 'In fog'], 0, 'الإنتاج بيتبع ضوء الشمس.', 'Output follows sunlight.'),
+      Q('إيه اللي بيميز الرياح عن الشمس؟', 'What sets wind apart from solar?', ['بتشتغل بالليل لو فيه رياح', 'مش محتاجة قياس', 'مفيهاش أجزاء متحركة'], ['It can run at night if there is wind', 'It needs no measurement', 'It has no moving parts'], 0, 'الرياح مش مرتبطة بضوء النهار.', 'Wind is not tied to daylight.'),
+      Q('قبل بناء أي مشروع، أهم خطوة إيه؟', 'Before building any project, what matters most?', ['قياس الشمس أو الرياح على مدار السنة', 'اختيار لون الألواح', 'تحديد عدد الزوار'], ['Measuring sun or wind across the year', 'Picking the panel colour', 'Counting visitors'], 0, 'القياس هو اللي بيحدد جدوى المشروع.', 'Measurement decides whether it makes sense.')
+    ],
+    u2: [
+      Q('حسب IRENA، إجمالي قدرة المتجددة في مصر سنة ٢٠٢٥ كان حوالي؟', 'Per IRENA, Egypt total renewable capacity in 2025 was about?', ['٩٢٥٨ ميجاوات', '٩٢٥ ميجاوات', '٩٢٥٨ جيجاوات'], ['9,258 MW', '925 MW', '9,258 GW'], 0, 'الرقم من إحصاءات IRENA لسنة ٢٠٢٥.', 'The figure is from IRENA 2025 statistics.'),
+      Q('بنبان في أسوان قدرتها الإجمالية؟', 'Benban in Aswan totals?', ['١٦٥٠ ميجاوات', '١٦٥ ميجاوات', '١٦٥٠ جيجاوات'], ['1,650 MW', '165 MW', '1,650 GW'], 0, '٣٢ محطة بإجمالي ١٦٥٠ ميجاوات.', '32 plants totalling 1,650 MW.'),
+      Q('المستهدف الرسمي لمشاركة المتجددة في الكهرباء؟', 'The official renewable share target?', ['٤٢٪', '١٢٪', '٧٢٪'], ['42%', '12%', '72%'], 0, 'هيئة الطاقة الجديدة والمتجددة بتذكر ٤٢٪.', 'NREA states 42%.'),
+      Q('أنسب مدخل لوظيفة في المجال بأقل خبرة؟', 'The easiest entry-level job in the sector?', ['تركيب وصيانة تحت إشراف', 'إدارة مشروعات', 'تصميم أنظمة معقدة'], ['Installation and maintenance under supervision', 'Project management', 'Complex system design'], 0, 'التركيب والصيانة بيقبلوا مبتدئين بتدريب عملي.', 'Installation and maintenance take beginners with hands-on training.')
+    ],
+    u3: [
+      Q('الكيلوواط ساعة بيقيس إيه؟', 'What does the kilowatt-hour measure?', ['الطاقة على مدار وقت', 'القدرة في لحظة', 'الجهد الكهربي'], ['Energy over time', 'Power at an instant', 'Voltage'], 0, 'kWh كمية طاقة، kW قدرة لحظية.', 'kWh is energy; kW is instantaneous power.'),
+      Q('ألف ميجاوات تساوي كام جيجاوات؟', 'A thousand megawatts equals how many gigawatts?', ['واحد', 'عشرة', 'مية'], ['One', 'Ten', 'A hundred'], 0, '١٠٠٠ ميجاوات = ١ جيجاوات.', '1,000 MW = 1 GW.'),
+      Q('أول حاجة تعمليها لو عايزة تبدأي؟', 'The first step if you want to start?', ['تفهمي فاتورة كهربا حقيقية', 'تشتري بطاريات', 'تقدمي على وظيفة إدارة'], ['Read a real electricity bill properly', 'Buy batteries', 'Apply for a management job'], 0, 'الفاتورة بتعرّفك على الوحدات والاستهلاك.', 'The bill teaches you units and consumption.'),
+      Q('إيه دليل التقدم الحقيقي؟', 'What shows real progress?', ['إنك تحلّي مشكلة كانت صعبة', 'عدد الكورسات', 'عدد الشهادات'], ['Solving a problem that used to be hard', 'The number of courses', 'The number of certificates'], 0, 'القدرة على الحل هي المقياس.', 'The ability to solve is the measure.')
+    ],
+    final: [
+      Q('الطاقة المتجددة معناها إن المصدر؟', 'Renewable energy means the source?', ['بيتجدد في الطبيعة', 'بيخلص بعد سنة', 'بيتصنع في مصنع'], ['Renews in nature', 'Runs out after a year', 'Is made in a factory'], 0, 'زي الشمس والرياح والماية.', 'Like sun, wind and water.'),
+      Q('الألواح الشمسية بتحول الضوء لكهربا عن طريق؟', 'Solar panels turn light into electricity through?', ['خلايا من السيليكون', 'توربينة', 'بطارية'], ['Silicon cells', 'A turbine', 'A battery'], 0, 'الخلايا بتحول الضوء مباشرة.', 'Cells convert light directly.'),
+      Q('ميزة الرياح الأساسية عن الشمس؟', 'Wind main advantage over solar?', ['ممكن تشتغل بالليل', 'أرخص دايمًا', 'مش محتاجة مكان'], ['It can run at night', 'It is always cheaper', 'It needs no land'], 0, 'لو فيه رياح، الإنتاج مستمر بالليل.', 'With wind, output continues at night.'),
+      Q('حسب NREA، القدرة المركبة من المتجددة بنهاية ٢٠٢٤/٢٠٢٥ كانت حوالي؟', 'Per NREA, installed renewables by end FY2024/2025 were about?', ['٨.٦ جيجاوات', '٨٦ جيجاوات', '٠.٨٦ جيجاوات'], ['8.6 GW', '86 GW', '0.86 GW'], 0, 'نشرة NREAmeter ذكرت ٨.٦ جيجاوات.', 'The NREAmeter bulletin states 8.6 GW.'),
+      Q('نسبة المتجددة من كهرباء مصر سنة ٢٠٢٥ حسب IRENA؟', 'Renewables share of Egypt electricity in 2025 per IRENA?', ['١٤.٦٪', '٤.٦٪', '٤٤.٦٪'], ['14.6%', '4.6%', '44.6%'], 0, 'الرقم من إحصاءات IRENA ٢٠٢٦.', 'From IRENA 2026 statistics.'),
+      Q('بنبان موجودة فين؟', 'Where is Benban?', ['أسوان', 'السويس', 'مرسى مطروح'], ['Aswan', 'Suez', 'Marsa Matruh'], 0, 'في الصحرا الغربية قرب أسوان.', 'In the Western Desert near Aswan.'),
+      Q('العاكس (الإنفرتر) وظيفته؟', 'The inverter converts?', ['تيار مستمر لمتردد', 'حرارة لكهربا', 'رياح لماية'], ['DC to AC', 'Heat to electricity', 'Wind to water'], 0, 'الألواح DC والشبكة AC.', 'Panels are DC, the grid is AC.'),
+      Q('النظام المنفصل عن الشبكة بيعتمد على؟', 'An off-grid system relies on?', ['بطاريات', 'الشبكة', 'غاز'], ['Batteries', 'The grid', 'Gas'], 0, 'مفيش شبكة يرجع لها، فالبطاريات أساسية.', 'There is no grid to fall back on, so batteries are essential.')
+    ]
+  };
 
   var units = [
     { n: 1, title: L('الأساسيات', 'The basics'), intro: L('الطاقة المتجددة يعني إيه، والفرق بين الشمس والرياح.', 'What renewable energy means, and how solar and wind differ.'), lessons: [lessons[0], lessons[1]] },
     { n: 2, title: L('مصر والمجال', 'Egypt and the field'), intro: L('أرقام مصر الرسمية، وأهم المشروعات، والشغل الموجود.', 'Egypt\'s official numbers, the main projects, and the jobs.'), lessons: [lessons[2], lessons[3]] },
-    { n: 3, title: L('البداية', 'Getting started'), intro: L('خطة قصيرة تبدأي بيها من النهاردة.', 'A short plan you can start today.'), lessons: [lessons[4]] }
+    { n: 3, title: L('البداية', 'Getting started'), intro: L('خطة قصيرة تبدأي بيها من النهاردة.', 'A short plan you can start today.'), lessons: [lessons[4], lessons[5]] }
   ];
 
   window.SIE_COURSE_RENEWABLE = {
@@ -109,9 +161,11 @@
     open: true,
     kicker: L('الكورس الأول', 'First course'),
     title: L('أساسيات الطاقة المتجددة', 'Renewable energy basics'),
-    desc: L('خمسة دروس قصيرة: يعني إيه طاقة متجددة، الفرق بين الشمس والرياح، وأرقام مصر الحقيقية في المجال، والشغل اللي موجود، وإزاي تبدأي. مع اختبار صغير في آخر كل درس.', 'Five short lessons: what renewable energy is, how solar and wind differ, Egypt\'s real numbers in the field, the jobs that exist, and how to start. With a small quiz at the end of each lesson.'),
+    desc: L('ستة دروس في ثلاث وحدات: يعني إيه طاقة متجددة، الفرق بين الشمس والرياح، أرقام مصر الرسمية في المجال، الشغل الموجود، وإزاي تبدأي. مع اختبار بعد كل وحدة واختبار نهائي على الكورس كله.', 'Six lessons in three units: what renewable energy is, how solar and wind differ, Egypt\'s official numbers in the field, the jobs that exist, and how to start. With a quiz after each unit and a final quiz across the whole course.'),
     level: L('مبتدئ', 'Beginner'),
     units: units,
+    quizzes: quizzes,
+    passMark: 70,
     sources: SRC
   };
 })();

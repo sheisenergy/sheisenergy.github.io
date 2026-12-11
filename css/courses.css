@@ -146,3 +146,10 @@ body > main > .section.lesson-sec{padding-top:132px}
 .lesson-sources li::before{content:"—";position:absolute;inset-inline-start:0;opacity:.5}
 .lesson-sources a{text-decoration:underline;color:var(--gold-dark);font-weight:600;word-break:break-word}
 #doneBtn:disabled,.complete-bar .btn:disabled{opacity:.5;cursor:not-allowed}
+
+/* ---------- الاختبار النهائي والشهادة ---------- */
+.final-block{margin-top:36px;border-top:2px solid var(--teal-soft);padding-top:24px}
+.quiz-passed{border-color:rgba(242,169,0,.55);background:rgba(242,169,0,.07)}
+.quiz-passed b{font-size:16px;font-weight:800}
+.cert-box{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;padding:14px 16px;border:1px dashed var(--teal-soft);border-radius:12px}
+.cert-box b{font-size:15px;font-weight:800}
