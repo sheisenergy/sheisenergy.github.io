@@ -51,7 +51,7 @@
   });
 
   // ---------- matching: score every topic, not just one phrase ----------
-  var ANSWER_MIN = 11;     // confident enough to answer
+  var ANSWER_MIN = 9;     // confident enough to answer
   var SUGGEST_MIN = 3;     // close enough to offer as a suggestion
 
   function tokensOf(t){
@@ -74,7 +74,7 @@
           if (q0 === w0){ bw = Math.max(bw, Math.min(w0.length, 14) + 4); continue; }
           if (w0.length >= 4 && q0.length >= 4){
             var d0 = editDist(w0, q0);
-            if (d0 === 1) bw = Math.max(bw, Math.min(w0.length, 14));
+            if (d0 === 1) bw = Math.max(bw, Math.min(w0.length, 14) + (w0.length <= 5 ? 7 : 0));
             else if (d0 === 2 && w0.length >= 7) bw = Math.max(bw, 5);
           }
         }
@@ -128,6 +128,7 @@
     if (top.s < ANSWER_MIN) return null;
     var second = r[1] ? r[1].s : 0;
     if (top.s < second * 1.25 && top.s < 22) return null;     // too close to call, offer choices
+    if (top.s < 15 && top.s < second * 1.6) return null;      // a weak, ambiguous match: offer choices instead of guessing
     return top.it;
   }
 
@@ -238,7 +239,34 @@
 
   var busy = false;
 
+  // ---------- "I do not get it": walk the same topic down a level ----------
+  var deepIdx = {};
+
+  function sequenceOf(it){
+    var s = [];
+    if (it.a && it.a.length) s.push(it.a[0]);
+    if (it.a && it.a[1]) s.push(it.a[1]);
+    if (it.ex && it.ex.length) s.push.apply(s, it.ex);
+    return s;
+  }
+
+  function deeper(text){
+    if (!lastId) return false;
+    var last = byId[lastId];
+    if (!last) return false;
+    var seq = sequenceOf(last);
+    var i = (deepIdx[lastId] || 0) + 1;
+    if (i >= seq.length) return null;      // nothing deeper to give
+    deepIdx[lastId] = i;
+    return { it: last, text: seq[i] };
+  }
+
   function resolve(text){
+    // "I do not get it" always deepens the answer that just came, before anything else
+    if (cfg.follow && cfg.follow.deeper && followType(norm(text)) === 'deeper' && lastId){
+      var d = deeper(text);
+      return d || { deeper: true };
+    }
     var hit = best(text);
     if (hit) return { it: hit };
     var t = norm(text);
@@ -273,10 +301,17 @@
     setTimeout(function(){
       var t = document.getElementById('botTyping');
       if (t) t.remove();
-      if (res && res.it) {
+      if (res && res.it && res.text) {
+        addBubble('bot', res.text, res.it.link);
+        renderChips(res.it.next);
+      } else if (res && res.it) {
         lastId = res.it.id;
+        deepIdx[res.it.id] = 0;
         addBubble('bot', pick(res.it), res.it.link);
         renderChips(res.it.next);
+      } else if (res && res.deeper) {
+        addBubble('bot', (cfg.ui && cfg.ui.noDeeper) || '', cfg.fallback.link);
+        renderChips(cfg.chips);
       } else {
         var near = nearMisses(text);
         if (near.length) {

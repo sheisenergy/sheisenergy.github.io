@@ -2,7 +2,7 @@
 // Same topics as the Arabic set, written from the site's own English copy.
 window.SIE_BOT = {
   lang: 'en',
-  ui: { suggest: 'Did you mean one of these?', placeholder: 'Type your question…', send: 'Send', chipHead: 'Try asking:' },
+  ui: { noDeeper: 'I do not have more detail than what is in the lesson; the team can go further.', suggest: 'Did you mean one of these?', placeholder: 'Type your question…', send: 'Send', chipHead: 'Try asking:' },
   chips: ['courseoverview', 'courseswhen', 'courseenroll', 'signup'],
   fallback: {
     a: [
@@ -18,7 +18,8 @@ window.SIE_BOT = {
     why: ['why'],
     how: ['how'],
     where: ['where'],
-    who: ['who']
+    who: ['who'],
+    deeper: ['do not understand','dont understand','do not get it','explain more','simpler','more detail','not clear','explain again','i am lost']
   },
   intents: [
     { id:'greet', q:'Hello', k:['hello','hi','hey','good morning','good evening','salam','assalam'],
@@ -60,13 +61,13 @@ window.SIE_BOT = {
          'I am part of the initiative site, built with the She Is Energy team to help visitors.'],
       next:['team','about'] },
 
-    { id:'about', q:'What is the initiative?', k:['what is the initiative','about the initiative','what is she is energy','who are you','tell me about','what is this initiative','initiative','she is energy','what is this'],
+    { id:'about', q:'What is the initiative?', k:['what is the initiative','about the initiative','what is she is energy','who are you','tell me about','what is this initiative','initiative','she is energy','what is this','what is this initiative','what is she is energy','tell me about the initiative','what is this site about','about this project'],
       a:[
          'She Is Energy is an Egyptian initiative opening the renewable energy field to Egypt girls: awareness of their right to it, learning resources, and equal chances in education, training and employment.',
          'In short: we help Egypt girls get into renewable energy through awareness, learning resources, and training and employment chances.'],
       next:['why','goals','signup'] },
 
-    { id:'why', q:'Why women and energy?', k:['why women','why girls','women right','stereotype','why focus on women'],
+    { id:'why', q:'Why women and energy?', k:['why women','why girls','women right','stereotype','why focus on women','why women','why girls only','why focus on women','why women in energy','women in this field'],
       a:[
          'Because women have a right to work in this field and pursue their ambitions, beyond stereotypes. Excluding them, even partly, costs the country talent and ideas.',
          'Diverse experience produces innovation that benefits the whole country, so the initiative ties women place in the field to sustainable energy.'],
@@ -78,22 +79,22 @@ window.SIE_BOT = {
          'We believe diverse experience produces innovation for the whole country. That is not sentiment, it is an investment.'],
       next:['goals','why'] },
 
-    { id:'goals', q:'What are your goals?', k:['goals','your goal','un goals','sdg','sustainable development'],
+    { id:'goals', q:'What are your goals?', k:['goals','your goal','un goals','sdg','sustainable development','your goals','what are your goals','what do you work on','the goal of the initiative','sdg 5 and 7'],
       a:['We connect women\u2019s empowerment with support for sustainable energy: UN Goal 5, gender equality, and UN Goal 7, affordable and clean energy.',
          'Our goal is to put women\u2019s empowerment next to sustainable energy: Goal 5 for gender equality and Goal 7 for affordable and clean energy.'],
       next:['sdg5','sdg7','about'] },
 
-    { id:'sdg5', q:'What is Goal 5?', k:['goal 5','sdg 5','gender equality'],
+    { id:'sdg5', q:'What is Goal 5?', k:['goal 5','sdg 5','gender equality','goal 5','gender equality','empowering women','sdg 5'],
       a:['UN Goal 5 is gender equality and empowering all women and girls. We link it to renewable energy, because women entering this field is part of real equality.',
          'Goal 5 means gender equality and empowering women and girls. Linking it to renewable energy means equal chances in this field too.'],
       next:['sdg7','goals'] },
 
-    { id:'sdg7', q:'What is Goal 7?', k:['goal 7','sdg 7','clean energy','sustainable energy'],
+    { id:'sdg7', q:'What is Goal 7?', k:['goal 7','sdg 7','clean energy','sustainable energy','goal 7','affordable clean energy','sdg 7'],
       a:['Goal 7 is affordable and clean energy. Renewable energy comes from sources that renew themselves, like the sun and the wind, instead of fuel that runs out.',
          'Goal 7 links energy being available, clean and fairly priced. The initiative believes that gets stronger when women are part of the field.'],
       next:['goals','whatisrenewable'] },
 
-    { id:'whatwedo', q:'What do you actually do?', k:['what do you do','activities','what you offer','your work'],
+    { id:'whatwedo', q:'What do you actually do?', k:['activities','what you offer','your work','your work','what you offer','activities'],
       a:[
          'Three things: awareness of women rightful place in the field, more learning resources, and equal chances in education, training and employment.',
          'Our work: awareness of women place in the field, more learning resources, and equal chances in education, training and employment.'],
@@ -115,7 +116,7 @@ window.SIE_BOT = {
          'It is free: signing up, the site and the community cost nothing. All we ask is that you join in and learn.'],
       next:['signup','courseswhen'] },
 
-    { id:'team', q:'Who is behind the initiative?', k:['who is behind','the team','founder','who made it','who runs it','who runs','who runs this','runs it','who is behind it'],
+    { id:'team', q:'Who is behind the initiative?', k:['who is behind','the team','founder','who made it','who runs it','who runs','who runs this','runs it','who is behind it','who is the team','your team','who manages','who leads','who is behind','the people behind'],
       a:['She Is Energy is a community initiative run by a volunteer team. For anything about the team or a partnership, message us and we will answer.',
          'A volunteer team runs the initiative, and all official contact goes through the channels on the contact page.'],
       link:{ lead:'Every contact route is on', t:'the contact page', href:'contact.html' },
@@ -152,34 +153,34 @@ window.SIE_BOT = {
          'Partnerships go through the initiative team. Send us the details of your idea at the official email.'],
       next:['contact','team'] },
 
-    { id:'contact', q:'How can I reach you?', k:['contact','how do i contact','phone number','call you','contact'],
+    { id:'contact', q:'How can I reach you?', k:['contact','how do i contact','phone number','call you','contact','how do i contact','phone number','call you','your email','how do i reach you','contact details','talk to a person','speak to someone'],
       a:[
          'Official email: she.is.energy.info@gmail.com, Instagram @she.is.energy_, Facebook, YouTube and the WhatsApp community. No phone numbers.',
          'Every route is official: email, Instagram, Facebook, YouTube and the WhatsApp community. No phone numbers.'],
       link:{ lead:'All the links are on', t:'the contact page', href:'contact.html' },
       next:['emailofficial','social'] },
 
-    { id:'emailofficial', q:'What is the official email?', k:['official email','your email','email address'],
+    { id:'emailofficial', q:'What is the official email?', k:['official email','your email','email address','official email','your email address','where do i write','email address'],
       a:['The official email is she.is.energy.info@gmail.com, used for questions and account deletion requests.',
          'You can write to she.is.energy.info@gmail.com and we will reply as soon as we can.'],
       next:['contact','deleteaccount'] },
 
-    { id:'social', q:'What are your social accounts?', k:['instagram','facebook','youtube','linkedin','social media'],
+    { id:'social', q:'What are your social accounts?', k:['instagram','facebook','youtube','linkedin','social media','instagram','facebook','youtube','social media','your page'],
       a:['Instagram @she.is.energy_, Facebook She is Energy, and YouTube @SheIsEnergy. All of them are linked on the contact page.',
          'The official accounts are Instagram, Facebook and YouTube, and every link is on the contact page.'],
       next:['whatsapp','contact'] },
 
-    { id:'whatsapp', q:'Is there a WhatsApp group?', k:['whatsapp','group chat','community group'],
+    { id:'whatsapp', q:'Is there a WhatsApp group?', k:['whatsapp','group chat','community group','whatsapp group','whatsapp community','join whatsapp'],
       a:['Yes, there is a WhatsApp community you can join from the contact page and ask freely.',
          'The WhatsApp community exists, and the join link is on the contact page.'],
       next:['contact','social'] },
 
-    { id:'news', q:'Where do I follow the news?', k:['news','updates','announcements','what is new'],
+    { id:'news', q:'Where do I follow the news?', k:['news','updates','announcements','what is new','news','updates','what is new','latest'],
       a:['Anything new is announced on the site and on the initiative official accounts. Follow Instagram or Facebook to hear first.',
          'Updates go out on the site and the initiative accounts. If you need something specific, email us.'],
       next:['social','coming'] },
 
-    { id:'app', q:'Is there a mobile app?', k:['mobile app','application','app store','google play','download app'],
+    { id:'app', q:'Is there a mobile app?', k:['mobile app','application','app store','google play','download app','app','application','mobile app','android','ios'],
       a:['There is no app for now. The site itself works on a phone and everything is available from it.',
          'No app yet. You open the same site in your phone browser.'],
       next:['mobileweb','platform'] },
@@ -215,24 +216,24 @@ window.SIE_BOT = {
          'The first course is on the site now. No other courses are announced.',
          'Nothing else is announced beyond the first course that is on the site.'],
       next:['courseswhen','botfuture'] }
-    ,{ id:'signup', q:'How do I sign up?', k:['sign up','signup','create an account','register','join','how do i join','new account','sign up','signup','account'],
+    ,{ id:'signup', q:'How do I sign up?', k:['sign up','signup','create an account','register','join','how do i join','new account','sign up','signup','account','how do i sign up','create an account','make an account','register','join the site','how do i register','new account'],
       a:[
          'Use "Create your account" under the Log in button at the top: username, email, and a password of at least 8 characters with a letter and a number. Then open the confirmation link we send before your first login.',
          'Sign up with a username, an email and a password, agree to the privacy policy, then open the confirmation link before you log in.'],
       fu:{ more:'verify' },
       next:['usernamerules','passwordrules','verify'] },
 
-    { id:'usernamerules', q:'What are the username rules?', k:['username rules','username','choose a username'],
+    { id:'usernamerules', q:'What are the username rules?', k:['username rules','username','choose a username','username','username rules','name rules','what username'],
       a:['A username uses English letters, numbers and _ only, 3 to 20 characters.',
          'Between 3 and 20 characters, English letters, numbers and _ only. No spaces and no Arabic letters.'],
       next:['signup','passwordrules'] },
 
-    { id:'passwordrules', q:'What are the password rules?', k:['password rules','password requirements','how long should the password'],
+    { id:'passwordrules', q:'What are the password rules?', k:['password rules','password requirements','how long should the password','password','password rules','strong password','how long password'],
       a:['At least 8 characters, with at least one letter and one number, typed twice when you sign up.',
          '8 characters or more with at least one letter and one number. If you forget it, there is a reset link to your email.'],
       next:['signup','forgot'] },
 
-    { id:'verify', q:'My confirmation email never came', k:['confirmation email','verify email','did not get the email','no email','spam','confirmation link','didnt arrive','confirmation email','verify email','email confirmation'],
+    { id:'verify', q:'My confirmation email never came', k:['confirmation email','verify email','did not get the email','no email','spam','confirmation link','didnt arrive','confirmation email','verify email','email confirmation','confirmation email','confirm my email','verify my account','no confirmation email','email not confirmed'],
       a:[
          'The confirmation link goes to the email you signed up with, and you open it before your first login. If it is missing, check spam, then message us.',
          'The confirmation goes to your email. Check spam if you cannot find it, and send us a message if it is still missing.'],
@@ -240,19 +241,19 @@ window.SIE_BOT = {
       link:{ lead:'You can also reach us from', t:'the contact page', href:'contact.html' },
       next:['login','forgot'] },
 
-    { id:'login', q:'I cannot log in', k:['cannot log in','cant log in','log in','sign in','password not working','login problem'],
+    { id:'login', q:'I cannot log in', k:['cannot log in','cant log in','log in','sign in','password not working','login problem','cannot log in','login not working','cannot sign in','password wrong','cannot get in'],
       a:['You log in with your email and password. If the password is not working, use the forgot-password link on the login page. If the problem is the email itself, message us.',
          'First make sure your email is confirmed, then use the forgot-password link if the password is not working. If it still fails, send us a message.'],
       fu:{ more:'forgot' },
       next:['forgot','verify','contact'] },
 
-    { id:'forgot', q:'I forgot my password', k:['forgot my password','forgot password','reset password','new password'],
+    { id:'forgot', q:'I forgot my password', k:['forgot my password','forgot password','reset password','new password','forgot password','reset password','forgot my password','new password'],
       a:['On the forgot-password page, enter your email and we will send you a link to set a new password. The link goes only to the email on your account.',
          'Use the forgot-password link on the login page, enter your email, and open the link to set a new password.'],
       fu:{ more:'resetlink' },
       next:['resetlink','login'] },
 
-    { id:'resetlink', q:'The reset link never arrived', k:['reset link not arrived','no reset email','send the link again','did not receive the link'],
+    { id:'resetlink', q:'The reset link never arrived', k:['reset link not arrived','no reset email','send the link again','did not receive the link','reset link not arrived','no link','did not get the link','password link'],
       a:['Check spam or promotions first, then request a new link from the same page. If the problem continues, message us.',
          'Request the link again from the forgot-password page and check spam. If it is still missing, send us a message.'],
       link:{ lead:'You can also reach us from', t:'the contact page', href:'contact.html' },
@@ -268,17 +269,17 @@ window.SIE_BOT = {
          'There is a remember-me box when you log in, so it is easier to get back in from that device.'],
       next:['login','logout'] },
 
-    { id:'logout', q:'How do I log out?', k:['log out','logout','sign out'],
+    { id:'logout', q:'How do I log out?', k:['log out','logout','sign out','log out','sign out','how do i log out'],
       a:['The log-out button sits at the bottom of your profile page, and it asks you to confirm first.',
          'On your profile page, at the very bottom, you will find log out with a confirmation.'],
       next:['profile','login'] },
 
-    { id:'profile', q:'What is on my profile?', k:['profile','my page','my account page'],
+    { id:'profile', q:'What is on my profile?', k:['profile','my page','my account page','my profile','my account','account settings','profile page'],
       a:['Your profile shows your photo and username, your latest 6 posts, and a log-out button at the end. Other members only see your username and photo.',
          'The profile has your photo, your username, your recent posts and log out. Your email is not shown to other members.'],
       next:['avatar','emailvisible'] },
 
-    { id:'avatar', q:'How do I change my photo?', k:['change my photo','profile photo','profile picture','upload a photo'],
+    { id:'avatar', q:'How do I change my photo?', k:['change my photo','profile photo','profile picture','upload a photo','profile photo','change my photo','upload a photo','profile picture'],
       a:['On the profile page there is a photo upload button, and you can change it any time.',
          'Open your profile and use the profile photo upload: pick an image from your device and it updates straight away.'],
       next:['profile','changeusername'] },
@@ -295,12 +296,12 @@ window.SIE_BOT = {
       link:{ lead:'You can also reach us from', t:'the contact page', href:'contact.html' },
       next:['profile','contact'] },
 
-    { id:'deleteaccount', q:'How do I delete my account?', k:['delete my account','delete account','remove my account','erase my data'],
+    { id:'deleteaccount', q:'How do I delete my account?', k:['delete my account','delete account','remove my account','erase my data','delete my account','remove my account','close my account','erase my account'],
       a:['Email she.is.energy.info@gmail.com from the same address you signed up with, and we will remove the account and all its data: posts, images and comments.',
          'To delete the account permanently, message us from the email you registered with and we will remove the account and everything tied to it.'],
       next:['privacy','contact'] },
 
-    { id:'privacy', q:'What happens to my data?', k:['privacy','my data','what do you store','privacy policy','data','privacy','my data'],
+    { id:'privacy', q:'What happens to my data?', k:['privacy','my data','what do you store','privacy policy','data','privacy','my data','privacy','is my data safe','privacy policy','who sees my data','data protection'],
       a:[
          'We collect your username, email and password. The password is stored encrypted and nobody on the team can read it, your email is not shown to members, and there are no ads and no selling of data.',
          'Your data: username, email, the encrypted password, and anything you write or upload. No ads, no ad tracking, no selling of data.'],
@@ -339,14 +340,14 @@ window.SIE_BOT = {
          'It is on the courses page, and registration is open.'],
       next:['coursestructure','certific','community'] },
 
-    { id:'coursestructure', q:'What does a course look like?', k:['course structure','how is a course','how many parts','parts','three parts','modules'],
+    { id:'coursestructure', q:'What does a course look like?', k:['course structure','how is a course','how many parts','parts','three parts','modules','course shape','how is the course split','number of lessons','how many lessons'],
       grp:'courses', fu:{ time:'courseswhen', cost:'free', more:'certific' },
       a:[
          '3 units, two lessons each, a quiz at the end of every lesson, a quiz per unit, and a final quiz.',
          '3 units of two lessons, a quiz at the end of each lesson, a quiz per unit, and a final quiz.'],
       next:['certific','practical','quizzes'] },
 
-    { id:'certific', q:'Is there a certificate?', k:['certificate','certification','70','certificat','certificate for','get a certificate'],
+    { id:'certific', q:'Is there a certificate?', k:['certificate','certification','70','certificat','certificate for','get a certificate','certificate','is there a certificate','course certificate'],
       grp:'courses', fu:{ more:'certifhow', time:'courseswhen', cost:'free' },
       a:[
          'There is no certificate in the course now. What is recorded is your progress and quiz results.',
@@ -367,14 +368,14 @@ window.SIE_BOT = {
          'From what renewables are, to solar and wind, to Egypt figures, to the job market, to sizing a system.'],
       next:['courseswhen','saveenergy','coursestructure'] },
 
-    { id:'courseduration', q:'How long is a course?', k:['course duration','how long','how many hours'],
+    { id:'courseduration', q:'How long is a course?', k:['course duration','how long','how many hours','course duration','how long is the course','how much time','time needed'],
       grp:'courses',
       a:[
-         'A lesson is 7 to 10 minutes of reading, about 52 minutes for the whole course, quizzes aside.',
-         'About 52 minutes of reading for the whole course, quizzes aside.'],
+         'A lesson is 7 to 10 minutes of reading, and the course is 6 lessons, quizzes aside.',
+         'Each lesson is 7 to 10 minutes of reading, quizzes aside.'],
       next:['coursestructure','courseswhen'] },
 
-    { id:'courselevel', q:'Is there a required level?', k:['level','beginners','experience needed','difficulty'],
+    { id:'courselevel', q:'Is there a required level?', k:['level','beginners','experience needed','difficulty','course level','is it beginner','do i need experience','is it hard'],
       grp:'courses',
       a:[
          'Beginner level, no prior experience needed.',
@@ -395,21 +396,21 @@ window.SIE_BOT = {
          'One video in lesson 1, the rest is written.'],
       next:['practical','coursestructure'] },
 
-    { id:'quizzes', q:'Are there quizzes?', k:['quiz','quizzes','tests','exams'],
+    { id:'quizzes', q:'Are there quizzes?', k:['quiz','quizzes','tests','exams','quizzes','the tests','lesson quiz','unit quiz','final quiz'],
       grp:'courses',
       a:[
          'Every lesson ends with a short quiz, every unit has a quiz, and there is a final quiz on the whole course.',
          'A quiz after every lesson, a quiz per unit, and a final quiz.'],
       next:['certific','coursestructure'] },
 
-    { id:'courseregister', q:'How do I register for a course?', k:['register for a course','course registration','join a course','enrol'],
+    { id:'courseregister', q:'How do I register for a course?', k:['register for a course','course registration','join a course','enrol','register for the course','enrol in the course','join the course','how do i start the course'],
       grp:'courses',
       a:[
          'From the courses page, open the course and press register. You need to be signed in.',
          'Sign in, open the courses page, and press register on Renewable energy basics.'],
       next:['courseswhen','signup'] },
 
-    { id:'progress', q:'Is my progress saved?', k:['progress saved','my progress','continue where i left'],
+    { id:'progress', q:'Is my progress saved?', k:['progress saved','my progress','continue where i left','my progress','where am i','progress saved','next lesson','lesson locked'],
       grp:'courses',
       a:[
          'Your progress is saved on your account, and the next lesson opens when you pass the one before.',
@@ -423,7 +424,7 @@ window.SIE_BOT = {
          'There is no certificate, so nothing on accreditation.'],
       next:['certific','courseswhen'] },
 
-    { id:'courselanguage', q:'Are the courses in Arabic?', k:['course language','in arabic','in english'],
+    { id:'courselanguage', q:'Are the courses in Arabic?', k:['course language','in arabic','in english','course language','is the course in english','arabic or english'],
       grp:'courses',
       a:[
          'The course is in Arabic.',
@@ -444,17 +445,17 @@ window.SIE_BOT = {
          'Renewable energy basics: 3 units, 6 lessons, beginner, with a video in lesson 1.'],
       next:['saveenergy','courseswhen'] },
 
-    { id:'community', q:'What is the community?', k:['community','posts','comments','share with others','community'],
+    { id:'community', q:'What is the community?', k:['community','posts','comments','share with others','community','the community','members area','the group','where people talk'],
       a:['The community is where learners share with each other: posts, comments and chat, asking questions and answering one another. It shows to signed-in members.',
          'In the community you share what you learn, ask questions and comment on other members posts. Access is for registered members.'],
       next:['post','visibility','signup'] },
 
-    { id:'post', q:'How do I post?', k:['make a post','write a post','post something','share a post'],
+    { id:'post', q:'How do I post?', k:['make a post','write a post','post something','share a post','write a post','make a post','how do i post','new post','publish a post'],
       a:['Once you have an account and are signed in, write your post on the community page and publish it, and you can add images.',
          'Posting needs a registered account. Open the community, write, and publish, and you can attach images.'],
       next:['signup','images','comment'] },
 
-    { id:'comment', q:'How do I comment?', k:['comment','reply to a post','leave a comment'],
+    { id:'comment', q:'How do I comment?', k:['comment','reply to a post','leave a comment','comment','write a comment','reply to a post'],
       a:['Commenting is available to signed-in members: open the post and write your comment.',
          'You can comment on any post once signed in, and all members can see the comments.'],
       next:['post','community'] },
@@ -464,12 +465,12 @@ window.SIE_BOT = {
          'Every post has like, comment and share, and sharing opens the post itself for whoever receives it.'],
       next:['community','post'] },
 
-    { id:'chatroom', q:'Is there a chat?', k:['the chat','public chat','group chat'],
+    { id:'chatroom', q:'Is there a chat?', k:['the chat','public chat','group chat','the chat','community chat','group chat','chat room'],
       a:['There is a public chat in the community where people ask and answer one another, and it refreshes every day.',
          'The public chat is part of the community and starts fresh every day at 6 AM.'],
       next:['chatreset','community'] },
 
-    { id:'chatreset', q:'Does the chat reset?', k:['chat reset','messages disappeared','chat cleared'],
+    { id:'chatreset', q:'Does the chat reset?', k:['chat reset','messages disappeared','chat cleared','chat resets','messages disappear','chat starts fresh','when does the chat reset'],
       a:['Yes, the community chat runs on a day that starts at 6 AM, then starts over, so it stays light and useful.',
          'The chat refreshes daily at 6 AM, and older messages are not kept in an archive on the site.'],
       next:['chatroom','community'] },
@@ -489,7 +490,7 @@ window.SIE_BOT = {
          'Deleting your post or comment is yours to do, with a confirmation before it happens.'],
       next:['community','deleteaccount'] },
 
-    { id:'images', q:'Can I add images?', k:['add images','upload images','photo with a post'],
+    { id:'images', q:'Can I add images?', k:['add images','upload images','photo with a post','upload a photo','how many photos'],
       a:['Yes, a post can carry images, up to 4 images per post.',
          'You can attach images to a post, with a maximum of 4 per post.'],
       next:['post','community'] },
@@ -527,47 +528,47 @@ window.SIE_BOT = {
          'There is no second version. I am the only bot on the site, answering from written replies.'],
       next:['botai','courseswhen'] },
 
-    { id:'whatisrenewable', q:'What is renewable energy?', k:['renewable energy','what is renewable','clean energy meaning'],
+    { id:'whatisrenewable', q:'What is renewable energy?', k:['renewable energy','what is renewable','clean energy meaning','what is renewable energy','meaning of renewable','clean energy','definition of renewable'],
       a:['Renewable energy comes from sources that renew themselves naturally, like the sun, the wind and water, instead of fuel that runs out.',
          'Renewable means the source does not run out: sun, wind, water and heat from inside the earth, unlike limited fossil fuel.'],
       next:['types','solar','wind'] },
 
-    { id:'types', q:'What types are there?', k:['types of energy','kinds of renewable','what types','energy types','renewable types','types'],
+    { id:'types', q:'What types are there?', k:['types of energy','kinds of renewable','what types','energy types','renewable types','types','types of energy','types of renewables','energy sources','classes of sources'],
       a:['The main types: solar, wind, hydro, biomass and geothermal.',
          'The basics: solar, wind, hydro, biomass and geothermal, each with its own uses.'],
       next:['solar','wind','hydro'] },
 
-    { id:'solar', q:'What about solar energy?', k:['solar','solar panels','sun energy'],
+    { id:'solar', q:'What about solar energy?', k:['solar','solar panels','sun energy','solar energy','solar panels','photovoltaic','solar systems'],
       a:['Solar energy comes from sunlight and is turned into electricity or heat with panels and solar collectors.',
          'Solar is one of the best known renewables: panels turn light into electricity, and heat warms water.'],
       next:['types','saveenergy'] },
 
-    { id:'wind', q:'What about wind energy?', k:['wind energy','wind turbines','wind power'],
+    { id:'wind', q:'What about wind energy?', k:['wind energy','wind turbines','wind power','wind energy','turbines','wind farms','wind power'],
       a:['Wind energy becomes electricity through wind turbines, and it is one of the fastest growing renewables.',
          'Turbines turn the movement of air into electricity, on land or offshore.'],
       next:['types','egyptenergy'] },
 
-    { id:'hydro', q:'What about hydropower?', k:['hydropower','hydro','dams'],
+    { id:'hydro', q:'What about hydropower?', k:['hydropower','hydro','dams','hydro','dams','water power','hydropower'],
       a:['Hydropower uses moving water, such as dams, to generate electricity, and it is one of the oldest renewables.',
          'Flowing or stored water behind a dam spins turbines, which is renewable electricity.'],
       next:['types','egyptenergy'] },
 
-    { id:'biomass', q:'What about biomass?', k:['biomass','organic waste energy'],
+    { id:'biomass', q:'What about biomass?', k:['biomass','organic waste energy','biomass','biogas','organic waste'],
       a:['Biomass energy comes from organic material such as agricultural or plant waste, converted to energy by controlled burning or processing.',
          'Organic waste can be an energy source, like biogas, and it counts as renewable when the source is replenished.'],
       next:['types','whatisrenewable'] },
 
-    { id:'geothermal', q:'What about geothermal energy?', k:['geothermal','heat from the earth'],
+    { id:'geothermal', q:'What about geothermal energy?', k:['geothermal','heat from the earth','geothermal','earth heat','ground heat'],
       a:['Geothermal energy comes from heat inside the earth, used for heating or electricity in certain regions.',
          'Earth heat is a renewable source, used for heating and in power plants where there is thermal activity.'],
       next:['types','whatisrenewable'] },
 
-    { id:'fossil', q:'How is it different from fossil fuel?', k:['fossil fuel','difference from','coal and oil'],
+    { id:'fossil', q:'How is it different from fossil fuel?', k:['fossil fuel','difference from','coal and oil','fossil fuel','coal and oil','natural gas','fuel that runs out'],
       a:['Fossil fuels such as coal, oil and gas are limited and produce emissions, while renewables renew and have a smaller climate impact.',
          'Renewables renew and do not run out at the speed we use them, while fossil fuel is limited and affects the climate.'],
       next:['whatisrenewable','sdg7'] },
 
-    { id:'saveenergy', q:'How do I save energy at home?', k:['save energy','energy consumption','electricity bill','cut my energy'],
+    { id:'saveenergy', q:'How do I save energy at home?', k:['save energy','energy consumption','electricity bill','cut my energy','save energy','lower my bill','use less electricity','energy saving'],
       a:[
          'Simple habits: switch off lights and idle devices, use efficient bulbs, and run the AC less. The course lesson on this goes deeper.',
          'Saving starts with habits: unplug devices, use LED bulbs, run appliances only when needed.'],
@@ -578,18 +579,18 @@ window.SIE_BOT = {
          'The field in Egypt keeps growing, which is what makes training and jobs in it matter, and that is exactly what the initiative works on.'],
       next:['jobs','study'] },
 
-    { id:'jobs', q:'Are there jobs in the field?', k:['jobs','job','get a job','work in the field','careers','employment'],
+    { id:'jobs', q:'Are there jobs in the field?', k:['jobs','job','get a job','work in the field','careers','employment','jobs in the field','work in energy','job opportunities','the labour market','career in energy'],
       a:[
          'The field has installation and maintenance, system design, data analysis and project management. The initiative works on widening training and employment chances for women in it.',
          'The chances are varied, technical and engineering and administrative, and the initiative wants them equal for women.'],
       next:['study','whatwedo'] },
 
-    { id:'study', q:'What should I study to enter the field?', k:['what to study','learn what','how to enter the field','where to start'],
+    { id:'study', q:'What should I study to enter the field?', k:['what to study','learn what','how to enter the field','where to start','what should i study','how do i learn','which specialisation','studying energy'],
       a:['The start is usually engineering (electrical or mechanical) or technical training in solar systems, plus short courses in installation and maintenance.',
          'You can start from the basics of energy and electricity, then hands-on training on solar systems. The courses here will help you start with practical steps.'],
       next:['courseswhen','jobs'] },
 
-    { id:'encourage', q:'I am tired and need encouragement', k:['i am tired','i feel stuck','i cannot continue','need motivation'],
+    { id:'encourage', q:'I am tired and need encouragement', k:['i am tired','i feel stuck','i cannot continue','need motivation','i cannot continue','i am tired','need encouragement','i feel i cannot do it'],
       a:['That is normal in the middle of anything new. A small step today beats a big plan that never starts, and we are here to help you keep going.',
          'Take a breath and start with one small thing. The initiative itself started with a step and grew one at a time.'],
       next:['courseswhen','about'] },
@@ -609,7 +610,7 @@ window.SIE_BOT = {
          'Thank you! Want to keep going with questions about the site or the courses?'],
       next:['about','courseswhen'] },
 
-    { id:'negative', q:'I do not like this', k:['i do not like this','this is bad','not good','disappointed'],
+    { id:'negative', q:'I do not like this', k:['i do not like this','this is bad','not good','disappointed','i do not like it','the site is bad','not happy','there is a problem'],
       a:['Sorry the experience is not working for you. Tell me what is off and I will try to help, and if you need a person, message us.',
          'Sorry something is not right. If you can share the details, I can point you to the right place or to the team.'],
       link:{ lead:'You can also reach us from', t:'the contact page', href:'contact.html' },
@@ -862,7 +863,7 @@ window.SIE_BOT = {
          'Want to start with the courses, the community, or signing up?'],
       next:['about','courseswhen','signup'] },
 
-    { id:'dontunderstand', q:'I do not understand', k:['do not understand','not clear','confusing'],
+    { id:'dontunderstand', q:'I do not understand', k:['do not understand','not clear','confusing','i do not understand','i do not get it','not clear','can you explain'],
       a:['No problem, tell me which part is unclear and I will put it simply.',
          'Simply: ask me about the initiative, the courses or your account and I will explain.'],
       next:['bothelp','about'] },
@@ -872,7 +873,7 @@ window.SIE_BOT = {
          'Of course. Type the question and I will answer again.'],
       next:['bothelp','about'] },
 
-    { id:'help', q:'Help me', k:['help me','i need help','can you help'],
+    { id:'help', q:'Help me', k:['help me','i need help','can you help','i need help','help me','what should i do','assist me'],
       a:[
          'I can help with the initiative, signing up and accounts, the course and its lessons, the community, privacy, and renewable energy.',
          'Ask me anything about the site: your account, the course, the community, or reaching the team.'],
@@ -898,12 +899,12 @@ window.SIE_BOT = {
          'No age, I am a bot on the site.'],
       next:['name','botwhat'] },
 
-    { id:'courseoverview', q:'What is in the course?', k:['what is in the course','about the course','course covers'],
+    { id:'courseoverview', q:'What is in the course?', k:['what is in the course','about the course','course covers','what is the course about','course content','what does the course cover','what will i learn','tell me about the course'],
       a:['Renewable energy basics: 3 units, 6 lessons, beginner level, in Arabic. From what renewable energy is to sizing a solar system with a full example.',
          '6 lessons in 3 units: definition and sources, solar and wind, Egypt and its figures, the job market, power and energy, and sizing a solar system.'],
       next:['courseunits','coursestructure'] },
 
-    { id:'courseunits', q:'What are the units?', k:['the units','how many units','course units'],
+    { id:'courseunits', q:'What are the units?', k:['the units','how many units','course units','how many units','the units','course units','course structure units'],
       a:['Unit 1 Foundations and technologies, unit 2 Renewables in Egypt and the job market, unit 3 Measurement and practical sizing.',
          'Three units: foundations, Egypt and the job market, and practical sizing. Two lessons each.'],
       next:['unit1','unit2','unit3'] },
@@ -953,7 +954,7 @@ window.SIE_BOT = {
          'The last lesson is practical: a worked sizing from the bill to panel count and inverter capacity.'],
       next:['lesson5','coursestructure'] },
 
-    { id:'coursevideo', q:'Is there a video in the course?', k:['course video','is there a video','the video'],
+    { id:'coursevideo', q:'Is there a video in the course?', k:['course video','is there a video','the video','video','course videos','video explanation','youtube course'],
       a:['Lesson 1 has a video on YouTube, at the top of the lesson page.',
          'One video, in lesson 1. The other lessons are written.'],
       next:['lesson1','videos'] },
@@ -963,17 +964,17 @@ window.SIE_BOT = {
          'You need an account and to register in the course. Lessons do not open before that.'],
       next:['signup','courseregister'] },
 
-    { id:'quizlesson', q:'How is the lesson quiz scored?', k:['lesson quiz','quiz scoring','pass mark'],
+    { id:'quizlesson', q:'How is the lesson quiz scored?', k:['lesson quiz','quiz scoring','pass mark','pass mark','did i pass','how is it scored','no answers shown'],
       a:['The lesson quiz is two multiple choice questions and the pass mark is 50%. No answers are shown: if it is not enough, review the lesson and try again.',
          'Nothing is revealed in the lesson quiz. You retake it until you pass, and passing opens the next lesson.'],
       next:['quizzes','lesson1'] },
 
-    { id:'quizunit', q:'How many attempts does a unit quiz allow?', k:['unit quiz','attempts','how many attempts'],
+    { id:'quizunit', q:'How many attempts does a unit quiz allow?', k:['unit quiz','attempts','how many attempts','unit quiz attempts','two attempts','required mark'],
       a:['A unit quiz has 10 questions, two attempts, and a 50% pass mark. If you pass you see what was right and wrong; if not, only the correct answers.',
          'Units: two attempts and a 50% pass mark. Full review after passing, correct answers only before that.'],
       next:['quizzes','quizfinal'] },
 
-    { id:'quizfinal', q:'What about the final quiz?', k:['final quiz','final exam'],
+    { id:'quizfinal', q:'What about the final quiz?', k:['final quiz','final exam','final quiz','the final test','end of course test'],
       a:['The final quiz has 10 questions across all three units, two attempts, a 70% pass mark, and it opens after the unit quizzes.',
          'The final covers the whole course: 10 questions, two attempts, 70% to pass.'],
       next:['quizunit','quizzes'] },
@@ -986,6 +987,269 @@ window.SIE_BOT = {
     { id:'coursestart', q:'Where do I start?', k:['where do i start the course','how do i start the course','first step in the course'],
       a:['Create an account, then register in Renewable energy basics from the courses page and start lesson 1.',
          'The start: an account, register in the course, then lesson 1 with its video.'],
-      next:['signup','courseenroll'] }
+      next:['signup','courseenroll'] },
+
+    { id:'con-u1-l1-0', q:'Definition', k:['Definition'],
+      a:['Renewable energy is energy drawn from sources that nature replenishes at a rate close to the rate of consumption, so they do not run out on a human timescale.',
+         'Renewable energy is energy drawn from sources that nature replenishes at a rate close to the rate of consumption, so they do not run out on a human timescale. The definition rests on the property of the source itself, not on its price or its environmental record: a source is renewable because it renews, even if it is costly or p…'],
+      ex:[
+         'The source itself renews, like the sun and the wind. It does not have to be cheap or impact-free; the point is that it does not run out.',
+         'Example: the sun rises every day whatever we consume, unlike coal, where the amount in the ground is fixed and falls as we burn it.'] },
+
+    { id:'con-u1-l1-1', q:'Classification', k:['Classification'],
+      a:['Renewable sources fall into five classes, each with a different conversion technology:',
+         'Renewable sources fall into five classes, each with a different conversion technology: Solar: photovoltaic converts light directly, thermal concentrates radiation to raise steam.'] },
+
+    { id:'con-u1-l1-2', q:'The structural difference from fossil fuel', k:['The structural difference from fossil fuel'],
+      a:['Coal, oil and gas are a geological stock formed over millions of years, and consumption depletes it once.',
+         'Coal, oil and gas are a geological stock formed over millions of years, and consumption depletes it once. Renewables are a flow, not a stock: the sun rises every day and the wind blows every season, and using them today does not reduce what arrives tomorrow.'],
+      ex:[
+         'Simply: fossil fuel is a stock underground that runs out; renewables are a flow that renews. So the first is managed by reserves, the second by installed capacity.',
+         'From the lesson: the sun rises daily and the wind blows every season, and using them today does not reduce what comes tomorrow.'] },
+
+    { id:'con-u1-l1-3', q:'Conversion into electricity', k:['Conversion into electricity'],
+      a:['Every renewable source ends in one of three paths: direct conversion of light to electricity in photovoltaic cells; mechanical conversion that drives a generator, as in wind, hydro and concentrated solar; or thermal conversion pro…',
+         'Every renewable source ends in one of three paths: direct conversion of light to electricity in photovoltaic cells; mechanical conversion that drives a generator, as in wind, hydro and concentrated solar; or thermal conversion producing steam that drives a turbine, as in geothermal and biomass…'],
+      ex:[
+         'Three paths only: light turned straight into electricity, motion turning a generator, or heat raising steam that turns a turbine.',
+         'Solar cells take the first, wind and hydro the second, geothermal and biomass the third.'] },
+
+    { id:'con-u1-l1-4', q:'Limits of the definition', k:['Limits of the definition'],
+      a:['Renewable is not the same as zero-impact.',
+         'Renewable is not the same as zero-impact. Making panels and turbines consumes energy and minerals, biomass is burned and so emits carbon, and dams alter a river.'] },
+
+    { id:'con-u1-l1-5', q:'Summary — renewables definition', k:['Summary — renewables definition'],
+      a:['Renewables are defined by the source renewing at close to the consumption rate.',
+         'Renewables are defined by the source renewing at close to the consumption rate. There are five classes, all ending in electricity through three conversion paths.'] },
+
+    { id:'con-u1-l2-0', q:'Physics of the photovoltaic cell', k:['Physics of the photovoltaic cell'],
+      a:['A solar cell is a silicon wafer with layers of opposite charge.',
+         'A solar cell is a silicon wafer with layers of opposite charge. When light strikes the surface, electrons are released and pushed in one direction by the internal field, producing direct current.'],
+      ex:[
+         'A silicon wafer: light hits it, electrons are released, and the internal field pushes them one way to give direct current.',
+         'Not all light becomes electricity: part reflects and part becomes heat, and efficiency is the share that becomes electricity.'] },
+
+    { id:'con-u1-l2-1', q:'The governing variable for solar', k:['The governing variable for solar'],
+      a:['Panel output follows the intensity and angle of the radiation reaching it.',
+         'Panel output follows the intensity and angle of the radiation reaching it. A site is therefore measured in effective sun hours per day, hours in which radiation equals the reference level used to rate panels, not in daylight hours.'],
+      ex:[
+         'What matters is not daylight hours but effective sun hours: the hours when radiation reaches the level panels are rated at.',
+         'Example: a fourteen-hour day can have only five effective sun hours, and those five are what enters the calculation.'] },
+
+    { id:'con-u1-l2-2', q:'How a wind turbine works', k:['How a wind turbine works'],
+      a:['Wind turns the turbine blades, and the turbine turns an electrical generator.',
+         'Wind turns the turbine blades, and the turbine turns an electrical generator. The power available from wind does not scale linearly with speed but with the cube of speed: doubling speed raises available power about eightfold.'],
+      ex:[
+         'Wind turns the blades, the blades turn a generator, and the generator makes electricity.',
+         'Available power follows the cube of speed: double the speed and available power rises about eight times.'] },
+
+    { id:'con-u1-l2-3', q:'Worked example — solar and wind', k:['Worked example — solar and wind'],
+      a:['The first example takes total capacity and land area as reported by IFC for Benban; the second assumes five effective sun hours per day, an illustrative assumption rather than a measured figure.'] },
+
+    { id:'con-u1-l2-4', q:'Limits of each technology', k:['Limits of each technology'],
+      a:['Solar stops at night and falls under cloud and dust, and it needs large land area per megawatt as the example shows.',
+         'Solar stops at night and falls under cloud and dust, and it needs large land area per megawatt as the example shows. Wind runs day and night whenever speed allows, but it needs a site with steady wind, emits noise, and needs more maintenance for moving parts than fixed panels.'] },
+
+    { id:'con-u1-l2-5', q:'Why they complement each other', k:['Why they complement each other'],
+      a:['Solar output peaks in daytime while wind output can continue at night, so having both on one grid reduces overall variability compared with relying on either alone.',
+         'Solar output peaks in daytime while wind output can continue at night, so having both on one grid reduces overall variability compared with relying on either alone. That is what complementarity means: not that the technologies are alike, but that their production timing differs.'],
+      ex:[
+         'Solar produces by day and wind can produce at night, so having both cuts overall variability.',
+         'They complement each other not because they are alike but because their production timing differs.'] },
+
+    { id:'con-u1-l2-6', q:'Summary — solar and wind', k:['Summary — solar and wind'],
+      a:['The photovoltaic cell converts part of the radiation, and efficiency measures that part.',
+         'The photovoltaic cell converts part of the radiation, and efficiency measures that part. The governing variable is effective sun hours for solar and the cube of speed for wind.'] },
+
+    { id:'con-u2-l1-0', q:'Institutional frame', k:['Institutional frame'],
+      a:['The official figure for renewable capacity comes from the New and Renewable Energy Authority in its periodic bulletin, and a parallel international figure comes from the International Renewable Energy Agency.',
+         'The official figure for renewable capacity comes from the New and Renewable Energy Authority in its periodic bulletin, and a parallel international figure comes from the International Renewable Energy Agency…'] },
+
+    { id:'con-u2-l1-1', q:'Installed capacity at end of FY2024/2025', k:['Installed capacity at end of FY2024/2025'],
+      a:['According to the Authority bulletin, installed renewable capacity reached about 8.6 GW by the end of FY2024/2025: 2.8 GW hydro, 3 GW wind, and 2.8 GW solar and biomass, with 3.1 GW under construction and 13.8 GW under development.'],
+      ex:[
+         'The official figure at end of FY2024/2025 is about 8.6 GW: 2.8 hydro, 3 wind, 2.8 solar and biomass.',
+         'With 3.1 GW under construction and 13.8 GW under development, per the Authority bulletin.'] },
+
+    { id:'con-u2-l1-2', q:'The international agency figures for 2025', k:['The international agency figures for 2025'],
+      a:['Per IRENA statistics for 2025, the total reached 9,258 MW: 3,267 MW solar, 3,028 MW wind and 2,832 MW hydro, with renewables at 14.6% of electricity, and more than 1.5 GW added during 2025 driven by solar and wind.'] },
+
+    { id:'con-u2-l1-3', q:'Reading the figures', k:['Reading the figures'],
+      a:['Figures are not read in isolation.',
+         'Figures are not read in isolation. The example below uses the international agency numbers as reported, adds their three largest components, and derives the solar share.'] },
+
+    { id:'con-u2-l1-4', q:'Reference projects', k:['Reference projects'],
+      a:['Benban in Aswan is the largest solar complex in Egypt: 32 plants totalling 1,650 MW over roughly 37 square kilometres, financed in part by institutions including the International Finance Corporation.',
+         'Benban in Aswan is the largest solar complex in Egypt: 32 plants totalling 1,650 MW over roughly 37 square kilometres, financed in part by institutions including the International Finance Corporation…'],
+      ex:[
+         'Benban in Aswan: 32 plants, 1,650 MW, over about 37 square kilometres.',
+         'On wind, the Gulf of Suez has operating farms, and the Ministry says the zone can host up to about 3,550 MW.'] },
+
+    { id:'con-u2-l1-5', q:'Target and gap', k:['Target and gap'],
+      a:['The Authority states a target of a 42% renewable share of electricity, against a reported 14.6% in the 2025 statistics.',
+         'The Authority states a target of a 42% renewable share of electricity, against a reported 14.6% in the 2025 statistics. The two figures come from different documents and different dates, and one is not subtracted from the other to obtain a required annual rate.'] },
+
+    { id:'con-u2-l1-6', q:'Summary — Egypt figures', k:['Summary — Egypt figures'],
+      a:['Read each official figure with its date and scope.',
+         'Read each official figure with its date and scope. Installed capacity at end of FY2024/2025 is about 8.6 GW per the Authority.'] },
+
+    { id:'con-u2-l2-0', q:'The value chain', k:['The value chain'],
+      a:['A renewable project is not a single event but a chain: site identification and measurement, design and sizing, finance and contracting, procurement and installation, operation and maintenance, then measurement and reporting.',
+         'A renewable project is not a single event but a chain: site identification and measurement, design and sizing, finance and contracting, procurement and installation, operation and maintenance, then measurement and reporting…'] },
+
+    { id:'con-u2-l2-1', q:'The roles', k:['The roles'],
+      a:['The common roles in the sector, with the minimum each requires:',
+         'The common roles in the sector, with the minimum each requires: Installation technician: reading drawings, measuring instruments, safety procedure.'] },
+
+    { id:'con-u2-l2-2', q:'Core competencies', k:['Core competencies'],
+      a:['A shared base across technical roles: electricity fundamentals (voltage, current, power), use of measuring instruments, calculation and percentages, reading a technical catalogue in English, and occupational safety.',
+         'A shared base across technical roles: electricity fundamentals (voltage, current, power), use of measuring instruments, calculation and percentages, reading a technical catalogue in English, and occupational safety. Missing any element limits movement between roles; having them allows movement within the chain.'] },
+
+    { id:'con-u2-l2-3', q:'Qualification routes', k:['Qualification routes'],
+      a:['Three practical routes: short vocational training at a specialist centre, on-the-job training inside an installation or maintenance crew, and structured self-study from reliable technical sources applied to a real case.',
+         'Three practical routes: short vocational training at a specialist centre, on-the-job training inside an installation or maintenance crew, and structured self-study from reliable technical sources applied to a real case…'] },
+
+    { id:'con-u2-l2-4', q:'How progress is measured', k:['How progress is measured'],
+      a:['Progress in this sector is measured by what a person can do unaided, not by the number of courses.',
+         'Progress in this sector is measured by what a person can do unaided, not by the number of courses. The practical test: can you read a bill and establish consumption, then size a system that covers it, then explain the difference between power and energy to a client, then document the work with numbers.'] },
+
+    { id:'con-u2-l2-5', q:'Summary — the job market', k:['Summary — the job market'],
+      a:['A project is a six-link chain, each with its own roles.',
+         'A project is a six-link chain, each with its own roles. Technical roles share one electrical, numerical and language base.'] },
+
+    { id:'con-u3-l1-0', q:'Power versus energy', k:['Power versus energy'],
+      a:['Power is the rate at which energy is produced or consumed at a moment, measured in watts.',
+         'Power is the rate at which energy is produced or consumed at a moment, measured in watts. Energy is the total over time, measured in watt-hours.'],
+      ex:[
+         'Power is a rate at an instant; energy is the total over time. Energy equals power times time.',
+         'Example: 5 kW of power for 5 hours gives 25 kWh of energy.'] },
+
+    { id:'con-u3-l1-1', q:'Multiples', k:['Multiples'],
+      a:['Units step in thousands, and knowing the multiples is a condition for reading any report:',
+         'Units step in thousands, and knowing the multiples is a condition for reading any report: Kilowatt = 1,000 watts. Kilowatt-hour = one kilowatt running for one hour.'] },
+
+    { id:'con-u3-l1-2', q:'Reading the bill', k:['Reading the bill'],
+      a:['A bill carries three numbers that must be kept apart: the consumption quantity in kilowatt-hours, the contracted capacity or peak load, and the tier boundaries at which the unit price changes.',
+         'A bill carries three numbers that must be kept apart: the consumption quantity in kilowatt-hours, the contracted capacity or peak load, and the tier boundaries at which the unit price changes…'],
+      ex:[
+         'Three figures on the bill: consumption in kWh, the contracted capacity or peak load, and the tariff tiers.',
+         'Consumption drives the solar sizing, capacity drives inverter and protection choice, and neither replaces the other.'] },
+
+    { id:'con-u3-l1-3', q:'The load profile', k:['The load profile'],
+      a:['Monthly consumption is not enough on its own.',
+         'Monthly consumption is not enough on its own. What is needed is the distribution of consumption across the hours of the day, because solar production falls in daylight while part of consumption may fall at night.'] },
+
+    { id:'con-u3-l1-4', q:'Worked example — power and energy', k:['Worked example — power and energy'],
+      a:['Assumptions: monthly consumption of 600 kWh, a 30-day month, and 40% of consumption in daylight hours.',
+         'Assumptions: monthly consumption of 600 kWh, a 30-day month, and 40% of consumption in daylight hours. These are illustrative values for the calculation steps and are replaced with the actual bill figures in practice.'] },
+
+    { id:'con-u3-l1-5', q:'Why the split matters', k:['Why the split matters'],
+      a:['If all consumption were in daylight, solar output would be used at once with no storage.',
+         'If all consumption were in daylight, solar output would be used at once with no storage. If most of it were at night, daytime output would either be exported to the grid or stored, and either changes the system design and cost.'] },
+
+    { id:'con-u3-l1-6', q:'Summary — power and energy', k:['Summary — power and energy'],
+      a:['Energy = power × time, and confusing them is the first source of sizing error.',
+         'Energy = power × time, and confusing them is the first source of sizing error. Multiples step by a thousand: kilo, mega, giga.'] },
+
+    { id:'con-u3-l2-0', q:'The sizing steps', k:['The sizing steps'],
+      a:['Correct sizing follows a fixed order, and skipping any step corrupts what follows:',
+         'Correct sizing follows a fixed order, and skipping any step corrupts what follows: Establish daily consumption in kilowatt-hours from the bill or from measurement.'],
+      ex:[
+         'Five steps in order: daily consumption, the daytime share, dividing by effective sun hours, adding losses, then choosing components and checking the area.',
+         'Order matters: skipping a step breaks the next. Panel count is not set before consumption and sun hours are known.'] },
+
+    { id:'con-u3-l2-1', q:'Example assumptions', k:['Example assumptions'],
+      a:['The example uses declared assumptions, each replaceable by a measured figure: a daily need of 12 kWh, five effective sun hours, total losses of 20%, and a 550 W panel for illustration.',
+         'The example uses declared assumptions, each replaceable by a measured figure: a daily need of 12 kWh, five effective sun hours, total losses of 20%, and a 550 W panel for illustration. Panel nameplate ratings vary between products and are read from the panel datasheet; the figure here only completes the calculation.'] },
+
+    { id:'con-u3-l2-3', q:'Checking the constraints', k:['Checking the constraints'],
+      a:['A calculated result is not a final decision.',
+         'A calculated result is not a final decision. Available area is checked against panel count and datasheet dimensions, mounting feasibility, orientation and shading are examined, and grid connection capacity, protection and earthing are reviewed.'] },
+
+    { id:'con-u3-l2-4', q:'Common sizing errors', k:['Common sizing errors'],
+      a:['Four errors recur: sizing on total consumption without separating day from night; ignoring losses, which yields a capacity below the need; confusing inverter rating with array rating; and neglecting shading, which cuts the output…',
+         'Four errors recur: sizing on total consumption without separating day from night; ignoring losses, which yields a capacity below the need; confusing inverter rating with array rating; and neglecting shading, which cuts the output of the affected panel by a large share, not a small one…'],
+      ex:[
+         'The most repeated error: sizing on total consumption without separating daytime from night.',
+         'Night consumption is not covered by daytime output without storage or grid.'] },
+
+    { id:'con-u3-l2-5', q:'From calculation to work', k:['From calculation to work'],
+      a:['The example above is a unit of work that repeats on any real case.',
+         'The example above is a unit of work that repeats on any real case. Whoever runs it three times on a real bill with different assumptions, then compares the result with an actual installation or a technical consultation, has built a base that can be shown to an employer.'] },
+
+    { id:'con-u3-l2-6', q:'Final summary — solar sizing', k:['Final summary — solar sizing'],
+      a:['Sizing is five steps in a fixed order, starting from daily consumption. Capacity = energy ÷ sun hours, then divided by (1 − losses).'] },
+
+    { id:'sorry', q:'Sorry', k:['sorry','my bad','apologies'],
+      a:['No problem, I am here if you need anything.',
+         'That is fine. Want to ask something else?',
+         'No worries at all, carry on.'],
+      next:['help','about'] },
+
+    { id:'okay', q:'Okay', k:['okay','ok','alright','fine'],
+      a:['Good. Want to carry on with the course?',
+         'Alright. Tell me where you want to start.',
+         'Fine, I am here for any question.'],
+      next:['courseoverview','courseenroll'] },
+
+    { id:'yes', q:'Yes', k:['yes','yeah','yep','sure'],
+      a:['Do you want to start with the course, signing up, or the community?',
+         'Great, tell me what you would like to know.',
+         'Sure, pick a topic and I will answer.'],
+      next:['courseoverview','signup','community'] },
+
+    { id:'no', q:'No', k:['no thanks','nope','not really'],
+      a:['Alright, I am here if you need anything.',
+         'Fine, have a good day.',
+         'No problem, ask any time.'],
+      next:['about','courseswhen'] },
+
+    { id:'wait', q:'Wait', k:['wait','one moment','hold on','a second'],
+      a:['Take your time.',
+         'Sure, I am not going anywhere.',
+         'Fine, I am here when you come back.'],
+      next:['help','courseoverview'] },
+
+    { id:'tired', q:'I am tired', k:['i am tired','exhausted','i cannot keep going','worn out'],
+      a:['Take a breath. The course is not a race, start with one lesson.',
+         'That is normal when there is a lot at once. One lesson is 7 minutes.',
+         'Rest is part of the work. Start when you are ready.'],
+      next:['lesson1','encourage'] },
+
+    { id:'scared', q:'I am scared', k:['i am scared','i am nervous','i am worried','afraid'],
+      a:['That is normal. Lesson 1 is 7 minutes, and I can explain anything that is unclear.',
+         'Starting something new is scary. Start with the definition, the maths gets easier after.',
+         'You do not need to know anything before you begin.'],
+      next:['lesson1','encourage'] },
+
+    { id:'newhere', q:'I am new here', k:['i am new here','first time here','just arrived','new here'],
+      a:['Welcome. Start with an account, then the course, and ask me anything unclear.',
+         'Welcome. Want the course explained, or signing up first?',
+         'Good to have you. I can answer any detail.'],
+      next:['signup','courseoverview'] },
+
+    { id:'congrats', q:'Congratulations', k:['congratulations','congrats','well done'],
+      a:['Thank you. Want to know anything about the initiative?',
+         'Thank you, I am here for any question.',
+         'Thanks! Keep going, I am with you.'],
+      next:['about','courseswhen'] },
+
+    { id:'goodluck', q:'Good luck', k:['good luck','best of luck'],
+      a:['And to you, ask me anything you need.',
+         'Thank you, good luck with the course.',
+         'Thanks, I am here for any explanation.'],
+      next:['lesson1','courseoverview'] },
+
+    { id:'idk', q:'I do not know', k:['i do not know where to start','not sure where to start','i have no idea'],
+      a:['No problem. Want to start with the course or with signing up?',
+         'Let us start simple: what the course contains.',
+         'You do not need to know, I will explain.'],
+      next:['courseoverview','signup'] },
+
+    { id:'thanksmore', q:'Thanks a lot', k:['thanks a lot','thank you so much','much appreciated'],
+      a:['You are welcome, that is my job.',
+         'Any time. If another question comes up I am here.',
+         'Any time. Carry on with whatever you like.'],
+      next:['courseoverview','contact'] }
   ]
 };
