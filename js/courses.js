@@ -32,7 +32,7 @@
     quizLockedUnit: 'This quiz opens after you finish the unit\'s lessons.', quizLockedFinal: 'The final quiz opens after you pass all three unit quizzes.',
     quizIntro2: 'Every question is multiple choice.', quizPassRule: 'Pass mark {n}%.', quizAlreadyPassed: 'You already passed this quiz.',
     quizPassed: 'Passed', quizFailed: 'Not enough correct answers — review the lesson and try again.', unitPassed: 'You passed the unit quiz.',
-    finalPassed: 'You finished the whole course.', certTitle: 'Certificate', certSoon: 'This course does not issue a certificate.', ready: 'Ready', passedTag: 'Passed', quizMissing: 'This quiz does not exist.'
+    finalPassed: 'You finished the whole course.', certTitle: 'Certificate', ready: 'Ready', passedTag: 'Passed', quizMissing: 'This quiz does not exist.'
   } : {
     register: 'سجّلي في الكورس', registered: 'مسجّلة', goProfile: 'روحي لبروفايلي',
     openCourse: 'افتحي الكورس', soon: 'قريبًا', soonBtn: 'التسجيل هيفتح قريبًا',
@@ -63,7 +63,7 @@
     quizLockedUnit: 'الاختبار بيفتح بعد ما تخلّصي دروس الوحدة.', quizLockedFinal: 'الاختبار النهائي بيفتح بعد ما تنجحي في اختبارات الوحدات التلاتة.',
     quizIntro2: 'كل الأسئلة اختيار من متعدد.', quizPassRule: 'النجاح من {n}٪.', quizAlreadyPassed: 'إنتي نجحتي في الاختبار ده قبل كده.',
     quizPassed: 'نجحتي', quizFailed: 'محتاجة تجاوبي صح أكتر — راجعي الدرس وجرّبي تاني.', unitPassed: 'نجحتي في اختبار الوحدة.',
-    finalPassed: 'خلصتي الكورس كله.', certTitle: 'الشهادة', certSoon: 'الكورس ده مش بيدي شهادة.', ready: 'جاهز', passedTag: 'نجحتي', quizMissing: 'الاختبار ده مش موجود.'
+    finalPassed: 'خلصتي الكورس كله.', certTitle: 'الشهادة', ready: 'جاهز', passedTag: 'نجحتي', quizMissing: 'الاختبار ده مش موجود.'
   };
   var AR = '٠١٢٣٤٥٦٧٨٩';
   function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return AR[+d]; }); }
@@ -594,7 +594,7 @@
         '<p class="mc-meta">' + num(p.done) + ' ' + esc(T.of) + ' ' + num(p.total) + ' ' + esc(T.lessonsDone) + '</p>' +
         '<div class="cat-foot">' + (nx ? '<a class="btn btn-solid btn-sm" href="lesson.html?c=' + esc(c.slug) + '&l=' + esc(nx.id) + '">' + esc(T.continueBtn) + '</a>' : '') +
         '<a class="btn btn-outline btn-sm" href="course.html?c=' + esc(c.slug) + '">' + esc(T.coursePage) + '</a></div>' +
-        (quizPassed(c.slug, 'final') ? '<div class="cert-box"><b>' + esc(T.certTitle) + '</b><span class="soon-chip">' + esc(T.certSoon) + '</span></div>' : '') + '</div>';
+        '</div>';
     }).join('');
   }
 
