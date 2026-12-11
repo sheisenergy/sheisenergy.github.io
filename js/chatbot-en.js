@@ -100,7 +100,7 @@ window.SIE_BOT = {
 
     { id:'newinitiative', q:'When did the initiative start?', k:['when did it start','is it new','how old is the initiative','just started'],
       a:['The initiative is young and grows with every new member, which you can see in the community growing day by day. No dates are published on the site, so ask us if you need details.',
-         'We are at the beginning: the platform is live and the community is growing, while the courses and the smart chatbot are still being prepared.'],
+         'We are at the beginning: the platform is live, the community is growing, and the first course is already out.'],
       next:['platform','coming','about'] },
 
     { id:'where', q:'Where are you based?', k:['where are you','location','based','in egypt','address'],
@@ -183,8 +183,8 @@ window.SIE_BOT = {
       next:['mobileweb','platform'] },
 
     { id:'platform', q:'What is on the platform?', k:['platform','what is on the site','features','the platform'],
-      a:['The platform brings everything together: the community is live now, and the courses with their parts, quizzes and certificates plus the smart chatbot are still being prepared.',
-         'On the platform: an account, a profile, a community with posts and chat, courses being prepared, and a chatbot that answers questions.'],
+      a:['The platform brings everything together: the community is live now, the first course is live with its units and quizzes, and the chatbot is live.',
+         'On the platform: an account, a profile, a community with posts and chat, the first course live now, and a chatbot that answers questions.'],
       next:['pages','courseswhen','community'] },
 
     { id:'pages', q:'What pages does the site have?', k:['what pages','sections','site pages','what is on the website'],
@@ -208,12 +208,12 @@ window.SIE_BOT = {
       next:['app','platform'] },
 
     { id:'coming', q:'What is coming next?', k:['what is coming','next','your plans','coming soon'],
-      a:['What is coming: the courses with their parts, quizzes and certificates, and the smart version of the chatbot that will answer from the course content.',
-         'We are working on the courses and on the smart chatbot, and the community is live and growing now.'],
+      a:['What is coming: more courses after the first, the certificate design, and the smart version of the chatbot that will answer from the course content.',
+         'We are working on more courses and on the smart chatbot; the first course is live now.'],
       next:['courseswhen','botfuture'] }
     ,{ id:'signup', q:'How do I sign up?', k:['sign up','signup','create an account','register','join','how do i join','new account','sign up','signup','account'],
       a:[
-         'Use the sign-up button at the top: username, email, and a password of at least 8 characters with a letter and a number. Then open the confirmation link we send before your first login.',
+         'Use "Create your account" under the Log in button at the top: username, email, and a password of at least 8 characters with a letter and a number. Then open the confirmation link we send before your first login.',
          'Sign up with a username, an email and a password, agree to the privacy policy, then open the confirmation link before you log in.'],
       fu:{ more:'verify' },
       next:['usernamerules','passwordrules','verify'] },
@@ -331,8 +331,8 @@ window.SIE_BOT = {
     { id:'courseswhen', q:'When are the courses?', k:['when are the courses','when courses','courses coming','the courses','courses','course','no courses'],
       grp:'courses', fu:{ cost:'free', more:'coursestructure' },
       a:[
-         'The courses are still being prepared. The community is live now, and we will announce the launch on the site and our accounts.',
-         'The courses are in preparation. The announcement will be on the site and the initiative accounts.'],
+         'The first course, Renewable energy basics, is live now: 3 units and 6 lessons, with a quiz after each unit and a final quiz. Register from the courses page and the content opens from your profile.',
+         'The first course is out and the rest are being prepared. Any new course is announced on the site and the initiative accounts.'],
       next:['coursestructure','certific','community'] },
 
     { id:'coursestructure', q:'What does a course look like?', k:['course structure','how is a course','how many parts','parts','three parts','modules'],
@@ -357,7 +357,7 @@ window.SIE_BOT = {
       grp:'courses', fu:{ time:'courseswhen', more:'coursestructure' },
       a:[
          'The first announced topic is a course on cutting your energy use, practical and useful day to day. The rest are being prepared by the team.',
-         'The topics are practical, and the first published example is cutting energy use. The content comes from the initiative team and is still being prepared.'],
+         'The topics are practical. The first course, Renewable energy basics, is live; the rest are being prepared by the initiative team.'],
       next:['courseswhen','saveenergy','coursestructure'] },
 
     { id:'courseduration', q:'How long is a course?', k:['course duration','how long','how many hours'],
@@ -744,13 +744,13 @@ window.SIE_BOT = {
       next:['videos','coursestructure'] },
 
     { id:'whowrites', q:'Who writes the courses?', k:['who writes','who prepares the courses','course author'],
-      a:['The course content comes from the initiative team and is still being prepared.',
+      a:['The course content comes from the initiative team; the first course is live and more are being prepared.',
          'The initiative team prepares the courses.'],
       next:['team','coursetopics'] },
 
     { id:'morecourses', q:'Will there be more courses?', k:['more courses','other courses','new courses'],
       a:['The first announced topic is saving energy at home. The rest are being prepared by the team.',
-         'The site names a first course about saving energy, and the rest are still being prepared.'],
+         'The first course, Renewable energy basics, is live, and the rest are being prepared.'],
       next:['firstcourse','coursetopics'] },
 
     { id:'coursenotify', q:'How will I know when the courses open?', k:['how will i know','notify me','when they open'],
